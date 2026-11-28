@@ -361,3 +361,7 @@ html.pg main { position: relative; z-index: 1; }
   .wr-hero.tall .wr-words, .wr-hero.cine .wr-words { order: 2; position: relative; z-index: 1; margin-top: -30vw; }
   .wr-hero.cine .wr-words { margin-top: -22vw; }
 }
+
+/* a stats panel with long figures ($38.5M) sets them a size down, so they stay inside their columns */
+.ar-stats.long dt { font-size: clamp(34px, 3.5vw, 60px); letter-spacing: -.045em; }
+@media (max-width: 820px) { .ar-stats.long dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; } .ar-stats.long dl > div:nth-child(3) { padding-left: 0; border-left: 0; } }
