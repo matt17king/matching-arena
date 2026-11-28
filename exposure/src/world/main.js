@@ -46,44 +46,57 @@ function buildBoard(bd, el) {
   });
   const xs = all.map(q => q[0]), ys = all.map(q => q[1]), box = { x0: Math.min(...xs), y0: Math.max(0, Math.min(...ys)), x1: Math.max(...xs), y1: Math.max(...ys) };
   Object.assign(cv.style, { left: box.x0 + '%', top: box.y0 + '%', width: (box.x1 - box.x0) + '%', height: (box.y1 - box.y0) + '%' });
-  return { ...bd, panels, cv, ctx: cv.getContext('2d'), box, imgs: bd.ads.map(() => new Image()), on: false, timer: 0, step: 0, next: 0, took: -1, raf: 0 };
+  return { ...bd, panels, cv, ctx: cv.getContext('2d'), box, imgs: bd.ads.map(() => new Image()), flats: new Map(), on: false, timer: 0, step: 0, next: 0, took: -1, raf: 0 };
 }
-function sizeBoard(w) { // the canvas holds as many dots as the screen shows it at
-  const d = Math.min(2, devicePixelRatio || 1), cw = Math.max(2, Math.round((w.box.x1 - w.box.x0) / 100 * pw * d)), ch = Math.max(2, Math.round((w.box.y1 - w.box.y0) / 100 * ph * d));
-  if (w.cv.width !== cw || w.cv.height !== ch) { w.cv.width = cw; w.cv.height = ch; } paintBoard(w, performance.now());
+function sizeBoard(w) { // the canvas holds as many dots as the screen shows it at (a little fewer on a phone, to keep it quick)
+  const d = Math.min(coarse ? 1.5 : 2, devicePixelRatio || 1), cw = Math.max(2, Math.round((w.box.x1 - w.box.x0) / 100 * pw * d)), ch = Math.max(2, Math.round((w.box.y1 - w.box.y0) / 100 * ph * d));
+  if (w.cv.width !== cw || w.cv.height !== ch) { w.cv.width = cw; w.cv.height = ch; } w.panels.forEach(p => (p.dirty = true)); paintBoard(w, performance.now());
 }
+// An advert is first laid out flat, once, at the size it will be shown: cropped to fill one panel, or to fill the whole
+// board. Painting then only copies thin columns out of that small flat picture, which is what keeps the motion smooth.
+const FLAT = matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
+function flat(w, L, pn) {
+  const im = w.imgs[L.idx]; if (!im.naturalWidth) return null;
+  const key = L.whole ? `${L.idx}w` : `${L.idx}p${pn.rect[2]}x${pn.rect[3]}`; let c = w.flats.get(key);
+  if (!c) { const tw = L.whole ? w.size[0] : pn.rect[2], th = L.whole ? w.size[1] : pn.rect[3], sc = Math.max(tw / im.naturalWidth, th / im.naturalHeight);
+    c = document.createElement('canvas'); c.width = tw * FLAT; c.height = th * FLAT; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(im, (im.naturalWidth - tw / sc) / 2, (im.naturalHeight - th / sc) / 2, tw / sc, th / sc, 0, 0, c.width, c.height); w.flats.set(key, c); }
+  return c;
+}
+const inOut = x => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 function paintBoard(w, now) {
-  const { ctx, cv, box } = w, [BW, BH] = w.size, kx = cv.width / (box.x1 - box.x0), ky = cv.height / (box.y1 - box.y0), STEP = 2;
-  ctx.clearRect(0, 0, cv.width, cv.height);
+  const { ctx, cv, box } = w, BW = w.size[0], kx = cv.width / (box.x1 - box.x0), ky = cv.height / (box.y1 - box.y0), STEP = 2;
   for (const pn of w.panels) {
+    if (!pn.old && !pn.dirty) continue;   // a panel that is not changing keeps what is already painted
     const [rx, ry, rw, rh] = pn.rect, xa = (pn.left - box.x0) * kx, xb = (pn.right - box.x0) * kx;
-    const raw = pn.old ? clamp((now - pn.t0) / pn.dur) : 1, p = 1 - (1 - raw) ** 3; if (raw >= 1) pn.old = null;
+    const raw = pn.old ? clamp((now - pn.t0) / pn.dur) : 1, p = inOut(raw); if (raw >= 1) pn.old = null;
+    const A = pn.cur && flat(w, pn.cur, pn), B = pn.old && flat(w, pn.old, pn); if (!pn.old) pn.dirty = !A;
+    const sw = rw * FLAT / (xb - xa) * STEP;
     for (let cx = Math.floor(xa); cx < xb; cx += STEP) {
-      const u = clamp((cx + STEP / 2 - xa) / (xb - xa)), xp = pn.left + (pn.right - pn.left) * u, yt = (edgeAt(pn.top, xp) - box.y0) * ky, yb = (edgeAt(pn.bottom, xp) - box.y0) * ky, H = yb - yt;
+      const u = clamp((cx + STEP / 2 - xa) / (xb - xa)), xp = pn.left + (pn.right - pn.left) * u, yt = (edgeAt(pn.top, xp) - box.y0) * ky, H = (edgeAt(pn.bottom, xp) - box.y0) * ky - yt;
       // where this column sits on the whole board, for an advert that is spread across every panel
-      const bx = w.wide && pn.rect[0] >= w.wide[2] ? clamp(w.wide[2] + (xp - w.wide[0]) / (w.wide[1] - w.wide[0]) * (w.wide[3] - w.wide[2]), rx, rx + rw) : rx + u * rw;
+      const bx = w.wide && rx >= w.wide[2] ? clamp(w.wide[2] + (xp - w.wide[0]) / (w.wide[1] - w.wide[0]) * (w.wide[3] - w.wide[2]), rx, rx + rw) : rx + u * rw;
       // one column of a layer: the part of the advert between f0 and f1 of the panel's height, drawn between d0 and d1
-      const col = (L, f0 = 0, f1 = 1, d0 = 0, d1 = 1) => {
-        const im = L && L.im; if (!im || !im.naturalWidth || f1 <= f0) return;
-        const tw = L.whole ? BW : rw, th = L.whole ? BH : rh, sc = Math.max(tw / im.naturalWidth, th / im.naturalHeight), ox = (im.naturalWidth - tw / sc) / 2, oy = (im.naturalHeight - th / sc) / 2;
-        const sw = Math.max(0.5, rw / sc / (xb - xa) * STEP), sx = clamp(ox + (L.whole ? bx : u * rw) / sc - sw / 2, 0, im.naturalWidth - sw), top = L.whole ? ry : 0;
-        ctx.drawImage(im, sx, oy + (top + f0 * rh) / sc, sw, (f1 - f0) * rh / sc, cx, yt + d0 * H, STEP + 0.6, (d1 - d0) * H + 0.6);
+      const col = (c, L, f0 = 0, f1 = 1, d0 = 0, d1 = 1) => {
+        if (!c || f1 <= f0) return; const sx = clamp((L.whole ? bx : u * rw) * FLAT - sw / 2, 0, c.width - sw), top = L.whole ? ry : 0;
+        ctx.drawImage(c, sx, (top + f0 * rh) * FLAT, sw, (f1 - f0) * rh * FLAT, cx, yt + d0 * H, STEP + 0.6, (d1 - d0) * H + 0.6);
       };
-      if (!pn.old) col(pn.cur);
-      else if (pn.how === 'rise') { col(pn.old); col(pn.cur, 0, p, 1 - p, 1); }
-      else if (pn.how === 'drop') { col(pn.old); col(pn.cur, 1 - p, 1, 0, p); }
-      else if (pn.how === 'slide') col(u < p ? pn.cur : pn.old);
-      else if (pn.how === 'fold') { col(pn.old); col(pn.cur, 0.5 - p / 2, 0.5 + p / 2, 0.5 - p / 2, 0.5 + p / 2); }
-      else if (pn.how === 'sweep') { const q = clamp((raw * 1.3 - bx / BW) / 0.3), e = 1 - (1 - q) ** 3; if (e < 1) col(pn.old); col(pn.cur, 0, e, 0, e); }   // a wave that crosses the whole board
-      else { col(pn.old); ctx.globalAlpha = p; col(pn.cur); ctx.globalAlpha = 1; }
+      if (!pn.old) col(A, pn.cur);
+      else if (pn.how === 'rise') { col(B, pn.old, 0, 1 - p, 0, 1 - p); col(A, pn.cur, 0, p, 1 - p, 1); }
+      else if (pn.how === 'drop') { col(B, pn.old, p, 1, p, 1); col(A, pn.cur, 1 - p, 1, 0, p); }
+      else if (pn.how === 'slide') { if (u < p) col(A, pn.cur); else col(B, pn.old); }
+      else if (pn.how === 'fold') { col(B, pn.old); col(A, pn.cur, 0.5 - p / 2, 0.5 + p / 2, 0.5 - p / 2, 0.5 + p / 2); }
+      else if (pn.how === 'sweep') { const e = inOut(clamp((raw * 1.35 - bx / BW) / 0.35)); if (e < 1) col(B, pn.old, e, 1, e, 1); col(A, pn.cur, 0, e, 0, e); }   // a wave that crosses the whole board
+      else { col(B, pn.old); ctx.globalAlpha = p; col(A, pn.cur); ctx.globalAlpha = 1; }
     }
   }
 }
 const kick = w => { if (w.raf) return; w.raf = requestAnimationFrame(function f() { w.raf = 0; paintBoard(w, performance.now()); if (w.panels.some(p => p.old)) w.raf = requestAnimationFrame(f); }); };
 // put an advert on a panel. `whole` lays it across the entire board (a takeover); otherwise it fills this panel alone.
 function setAd(w, pn, idx, how, whole, delay = 0) {
-  pn.old = how ? pn.cur : null; pn.cur = { im: w.imgs[idx], whole }; pn.how = how || ''; pn.t0 = performance.now() + delay * 1000; pn.dur = how === 'sweep' ? 1500 : 1000;
-  pn.ad = whole ? -2 : idx; pn.shows = idx; kick(w);
+  pn.old = how ? pn.cur : null; pn.cur = { idx, whole }; pn.how = how || ''; flat(w, pn.cur, pn);   // laid out before the clock starts, so the work never lands mid-move
+  pn.t0 = performance.now() + delay * 1000; pn.dur = how === 'sweep' ? 1900 : 1300;
+  pn.ad = whole ? -2 : idx; pn.shows = idx; pn.dirty = true; kick(w);
 }
 const WAYS = ['rise', 'slide', 'drop', 'fold', 'fade'];
 function boardTick(w) {
@@ -91,20 +104,20 @@ function boardTick(w) {
   const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (!w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
   w.step++;
   if (w.took >= 0) {   // a takeover is up: break it back into separate adverts, one panel after another
-    w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), WAYS[(w.step + k) % WAYS.length], false, k * 0.16));
+    w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), 'rise', false, k * 0.14));
     w.timer = setTimeout(() => boardTick(w), 4200);
   } else if (w.step % 7 === 0) {   // one advert takes the whole board, in a wave from left to right
     const idx = free(); w.took = idx; w.panels.forEach(p => setAd(w, p, idx, 'sweep', true));
     w.timer = setTimeout(() => boardTick(w), 6500);
   } else {   // otherwise one panel changes, in turn
     const p = w.panels[(w.step * 2) % w.panels.length]; setAd(w, p, free(), WAYS[w.step % WAYS.length], false);
-    w.timer = setTimeout(() => boardTick(w), 2600);
+    w.timer = setTimeout(() => boardTick(w), 3000);
   }
 }
 // only the room on screen runs its board; with reduced motion it shows one advert per panel and stays put
 function board(r, on) {
   const w = r.wall; if (!w) return;
-  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => kick(w); im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
+  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => { w.panels.forEach(p => (p.dirty = true)); kick(w); }; im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
     w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; sizeBoard(w); }
   clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
 }
