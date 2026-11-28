@@ -113,7 +113,7 @@ ${hero || `<section class="pg-hero" data-theme="raven" data-blob=".28,.9,1,.12" 
 // a credit for an image that isn't Matt's: [who, link]
 const credit = c => c ? ` <span class="ar-credit">Image: ${c[1] ? `<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>` : esc(c[0])}</span>` : '';
 const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const toc = list => `<nav class="ar-toc" aria-label="In this piece"><p class="mono">In this piece</p><ol>${list.filter(([k]) => k === 'h' || k === 'rank').map(([k, v]) => k === 'rank' ? `<li><a href="#${slug(v.n + '-' + v.t)}">${v.t}</a></li>` : `<li><a href="#${slug(v)}">${v}</a></li>`).join('')}</ol></nav>`;
+const toc = list => `<nav class="ar-toc" aria-label="In this piece"><p class="mono">In this piece</p><ol>${list.filter(([k]) => k === 'h' || k === 'rank').map(([k, v]) => k === 'rank' ? `<li><a class="rk" data-n="${pad(v.n)}" href="#${slug(v.n + '-' + v.t)}">${v.t}</a></li>` : `<li><a href="#${slug(v)}">${v}</a></li>`).join('')}</ol></nav>`;
 const blocks = (list, R = '../../') => list.map(([k, v]) => k === 'h' ? `<h2 class="ar-h" id="${slug(v)}" data-r="fade">${v}</h2>`
   : k === 'stat' ? `<figure class="ar-stat" data-r="fade"><b>${esc(v[0])}</b><figcaption>${v[1]}${v[2] ? `<span class="mono">${esc(v[2])}</span>` : ''}</figcaption></figure>`
   : k === 'stats' ? `<figure class="ar-stats${v[2].some(([n]) => String(n).length > 4) ? ' long' : ''}" data-r="fade"><figcaption class="mono"><span>${esc(v[0])}</span><span>${esc(v[1] || '')}</span></figcaption><dl>${v[2].map(([n, what], i) => `<div style="--i:${i}"><dt>${esc(n)}</dt><dd>${esc(what)}</dd></div>`).join('')}</dl></figure>`

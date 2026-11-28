@@ -381,3 +381,5 @@ html.pg main { position: relative; z-index: 1; }
 .ar-rank-go { color: var(--ink); text-decoration: none; justify-self: start; border-bottom: 1px solid var(--bz); padding-bottom: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 820px) { .ar-rank { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ar-rank-n { position: static; font-size: 64px; } }
+/* in the contents, a ranked entry shows its place in the ranking, and the sections after the list go unnumbered */
+.ar-toc a.rk::before { content: attr(data-n); color: var(--bz); } .ar-toc:has(a.rk) a:not(.rk)::before { content: "—"; }
