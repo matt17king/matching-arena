@@ -26,46 +26,66 @@ const rooms = ROOMS.map((r, i) => {
   const el = document.createElement('section'); el.className = 'wd-room'; el.setAttribute('aria-label', r.name); el.inert = true;
   el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
     + (r.screens || []).map((sc, k) => `<button class="wd-screen" type="button" data-screen="${k}" aria-label="Play the video on ${esc(sc.label)} full screen"><video muted loop playsinline preload="none" poster="../video/${sc.poster}"></video><i aria-hidden="true"></i></button><span class="wd-screen-hint mono" aria-hidden="true" style="left:${(sc.quad[0][0] + sc.quad[2][0]) / 2}%;top:${(sc.quad[0][1] + sc.quad[2][1]) / 2}%">Watch full screen</span>`).join('')
-    + (r.board ? r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
+    + (r.board ? '<canvas class="wd-board" aria-hidden="true"></canvas>' + r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
     + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + '</div>';
   stage.append(el);
-  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, $$('.wd-panel', el)) : null };
+  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, el) : null };
 });
-/* ---------- the board: a wall of advertising screens. Each panel is cut into upright strips, and each strip is pinned to
-   its own piece of the wall, so a panel on a curved building bends with it. Every strip holds the same advert, shifted so
-   the strips join up into one picture; for a takeover they are shifted further, so the whole board joins up into one. */
-function buildBoard(bd, btns) {
+/* ---------- the board: a wall of advertising screens, painted onto one canvas laid over the building. Each panel is
+   drawn a thin column at a time: for every column across the panel, the advert's matching column is stretched between the
+   panel's top and bottom edges at that point. So the picture bends with a curved wall and there are no joins in it. */
+const edgeAt = (pts, x) => { let k = 0; while (k < pts.length - 2 && x > pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1]; return a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0] || 1)); };
+function buildBoard(bd, el) {
+  const btns = $$('.wd-panel', el), cv = $('.wd-board', el), all = [];
   const panels = bd.panels.map((pn, k) => {
-    const n = pn.top ? Math.max(8, Math.round(pn.rect[2] / 24)) : 1, [, , w, h] = pn.rect, sw = w / n, strips = [];
-    for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'wd-strip'; s.style.width = (sw + 1.6) + 'px'; s.style.height = h + 'px'; btns[k].append(s); strips.push(s); }
-    return { ...pn, b: btns[k], n, sw, strips, ad: -1 };
+    const top = pn.top || [pn.quad[0], pn.quad[1]], bottom = pn.bottom || [pn.quad[3], pn.quad[2]], pts = [...top, ...[...bottom].reverse()]; all.push(...pts);
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.max(0, Math.min(...ys)), y1 = Math.max(...ys), b = btns[k];
+    // the button is the panel's own shape, so a tap lands on the screen it was aimed at
+    Object.assign(b.style, { left: x0 + '%', top: y0 + '%', width: (x1 - x0) + '%', height: (y1 - y0) + '%', clipPath: `polygon(${pts.map(([x, y]) => `${((x - x0) / (x1 - x0) * 100).toFixed(2)}% ${((Math.max(0, y) - y0) / (y1 - y0) * 100).toFixed(2)}%`).join(',')})` });
+    return { ...pn, top, bottom, b, left: (top[0][0] + bottom[0][0]) / 2, right: (top[top.length - 1][0] + bottom[bottom.length - 1][0]) / 2, cur: null, old: null, how: '', t0: 0, dur: 1000, ad: -1, shows: 0 };
   });
-  return { ...bd, panels, on: false, timer: 0, step: 0, next: 0, took: -1 };
+  const xs = all.map(q => q[0]), ys = all.map(q => q[1]), box = { x0: Math.min(...xs), y0: Math.max(0, Math.min(...ys)), x1: Math.max(...xs), y1: Math.max(...ys) };
+  Object.assign(cv.style, { left: box.x0 + '%', top: box.y0 + '%', width: (box.x1 - box.x0) + '%', height: (box.y1 - box.y0) + '%' });
+  return { ...bd, panels, cv, ctx: cv.getContext('2d'), box, imgs: bd.ads.map(() => new Image()), on: false, timer: 0, step: 0, next: 0, took: -1, raf: 0 };
 }
-// where a strip sits in the picture: a flat panel's four corners, or, on a curved wall, the piece of its top and bottom edges the strip spans
-function stripQuad(pn, i) {
-  if (!pn.top) return pn.quad;
-  const along = (pts, u) => { const x = pts[0][0] + (pts[pts.length - 1][0] - pts[0][0]) * u; let k = 0; while (k < pts.length - 2 && x > pts[k + 1][0]) k++;
-    const [a, b] = [pts[k], pts[k + 1]]; return [x, a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0] || 1))]; };
-  const u0 = i / pn.n, u1 = (i + 1) / pn.n; return [along(pn.top, u0), along(pn.top, u1), along(pn.bottom, u1), along(pn.bottom, u0)];
+function sizeBoard(w) { // the canvas holds as many dots as the screen shows it at
+  const d = Math.min(2, devicePixelRatio || 1), cw = Math.max(2, Math.round((w.box.x1 - w.box.x0) / 100 * pw * d)), ch = Math.max(2, Math.round((w.box.y1 - w.box.y0) / 100 * ph * d));
+  if (w.cv.width !== cw || w.cv.height !== ch) { w.cv.width = cw; w.cv.height = ch; } paintBoard(w, performance.now());
 }
-const adSrc = a => (a.img ? `../photos/${a.img}` : `../video/${a.poster}`);
+function paintBoard(w, now) {
+  const { ctx, cv, box } = w, [BW, BH] = w.size, kx = cv.width / (box.x1 - box.x0), ky = cv.height / (box.y1 - box.y0), STEP = 2;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (const pn of w.panels) {
+    const [rx, ry, rw, rh] = pn.rect, xa = (pn.left - box.x0) * kx, xb = (pn.right - box.x0) * kx;
+    const raw = pn.old ? clamp((now - pn.t0) / pn.dur) : 1, p = 1 - (1 - raw) ** 3; if (raw >= 1) pn.old = null;
+    for (let cx = Math.floor(xa); cx < xb; cx += STEP) {
+      const u = clamp((cx + STEP / 2 - xa) / (xb - xa)), xp = pn.left + (pn.right - pn.left) * u, yt = (edgeAt(pn.top, xp) - box.y0) * ky, yb = (edgeAt(pn.bottom, xp) - box.y0) * ky, H = yb - yt;
+      // where this column sits on the whole board, for an advert that is spread across every panel
+      const bx = w.wide && pn.rect[0] >= w.wide[2] ? clamp(w.wide[2] + (xp - w.wide[0]) / (w.wide[1] - w.wide[0]) * (w.wide[3] - w.wide[2]), rx, rx + rw) : rx + u * rw;
+      // one column of a layer: the part of the advert between f0 and f1 of the panel's height, drawn between d0 and d1
+      const col = (L, f0 = 0, f1 = 1, d0 = 0, d1 = 1) => {
+        const im = L && L.im; if (!im || !im.naturalWidth || f1 <= f0) return;
+        const tw = L.whole ? BW : rw, th = L.whole ? BH : rh, sc = Math.max(tw / im.naturalWidth, th / im.naturalHeight), ox = (im.naturalWidth - tw / sc) / 2, oy = (im.naturalHeight - th / sc) / 2;
+        const sw = Math.max(0.5, rw / sc / (xb - xa) * STEP), sx = clamp(ox + (L.whole ? bx : u * rw) / sc - sw / 2, 0, im.naturalWidth - sw), top = L.whole ? ry : 0;
+        ctx.drawImage(im, sx, oy + (top + f0 * rh) / sc, sw, (f1 - f0) * rh / sc, cx, yt + d0 * H, STEP + 0.6, (d1 - d0) * H + 0.6);
+      };
+      if (!pn.old) col(pn.cur);
+      else if (pn.how === 'rise') { col(pn.old); col(pn.cur, 0, p, 1 - p, 1); }
+      else if (pn.how === 'drop') { col(pn.old); col(pn.cur, 1 - p, 1, 0, p); }
+      else if (pn.how === 'slide') col(u < p ? pn.cur : pn.old);
+      else if (pn.how === 'fold') { col(pn.old); col(pn.cur, 0.5 - p / 2, 0.5 + p / 2, 0.5 - p / 2, 0.5 + p / 2); }
+      else if (pn.how === 'sweep') { const q = clamp((raw * 1.3 - bx / BW) / 0.3), e = 1 - (1 - q) ** 3; if (e < 1) col(pn.old); col(pn.cur, 0, e, 0, e); }   // a wave that crosses the whole board
+      else { col(pn.old); ctx.globalAlpha = p; col(pn.cur); ctx.globalAlpha = 1; }
+    }
+  }
+}
+const kick = w => { if (w.raf) return; w.raf = requestAnimationFrame(function f() { w.raf = 0; paintBoard(w, performance.now()); if (w.panels.some(p => p.old)) w.raf = requestAnimationFrame(f); }); };
 // put an advert on a panel. `whole` lays it across the entire board (a takeover); otherwise it fills this panel alone.
 function setAd(w, pn, idx, how, whole, delay = 0) {
-  const a = w.ads[idx], [x, y, pw_, ph_] = pn.rect; pn.ad = whole ? -2 : idx; pn.shows = idx;
-  if (pn.n > 1 && how === 'slide') how = 'rise';   // on a curved panel a sideways wipe would run strip by strip: it ripples upwards instead
-  const lag = whole ? 0.5 / pn.n : how === 'rise' || how === 'drop' ? 0.45 / pn.n : 0;
-  pn.strips.forEach((s, i) => {
-    const l = document.createElement('i'); l.className = 'wd-ad' + (how ? ' ' + how : ''); l.style.animationDelay = (delay + i * lag).toFixed(3) + 's';
-    const im = new Image(); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = adSrc(a);
-    if (whole) { im.style.width = w.size[0] + 'px'; im.style.height = w.size[1] + 'px'; im.style.left = -(x + i * pn.sw) + 'px'; im.style.top = -y + 'px'; }
-    else { im.style.width = pw_ + 'px'; im.style.height = ph_ + 'px'; im.style.left = -(i * pn.sw) + 'px'; im.style.top = '0'; }
-    l.append(im); s.append(l);
-    const old = [...s.children].slice(0, -1); if (old.length) setTimeout(() => old.forEach(o => o.remove()), how ? 1600 + delay * 1000 : 0);
-  });
-  pn.b.classList.toggle('vid', !!a.video && !whole);
+  pn.old = how ? pn.cur : null; pn.cur = { im: w.imgs[idx], whole }; pn.how = how || ''; pn.t0 = performance.now() + delay * 1000; pn.dur = how === 'sweep' ? 1500 : 1000;
+  pn.ad = whole ? -2 : idx; pn.shows = idx; kick(w);
 }
-const WAYS = ['rise', 'drop', 'slide', 'fold', 'flash'];
+const WAYS = ['rise', 'slide', 'drop', 'fold', 'fade'];
 function boardTick(w) {
   if (!w.on) return;
   const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (!w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
@@ -73,9 +93,8 @@ function boardTick(w) {
   if (w.took >= 0) {   // a takeover is up: break it back into separate adverts, one panel after another
     w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), WAYS[(w.step + k) % WAYS.length], false, k * 0.16));
     w.timer = setTimeout(() => boardTick(w), 4200);
-  } else if (w.step % 7 === 0) {   // one advert takes the whole board, sweeping across it
-    const idx = free(); w.took = idx; const order = [...w.panels].sort((a, b) => a.rect[0] - b.rect[0] || a.rect[1] - b.rect[1]);
-    order.forEach((p, k) => setAd(w, p, idx, 'sweep', true, k * 0.22));
+  } else if (w.step % 7 === 0) {   // one advert takes the whole board, in a wave from left to right
+    const idx = free(); w.took = idx; w.panels.forEach(p => setAd(w, p, idx, 'sweep', true));
     w.timer = setTimeout(() => boardTick(w), 6500);
   } else {   // otherwise one panel changes, in turn
     const p = w.panels[(w.step * 2) % w.panels.length]; setAd(w, p, free(), WAYS[w.step % WAYS.length], false);
@@ -85,7 +104,8 @@ function boardTick(w) {
 // only the room on screen runs its board; with reduced motion it shows one advert per panel and stays put
 function board(r, on) {
   const w = r.wall; if (!w) return;
-  if (on && !w.filled) { w.filled = true; w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; }
+  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => kick(w); im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
+    w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; sizeBoard(w); }
   clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
 }
 const fetched = (img, src) => new Promise(res => { img.addEventListener('load', () => res(true), { once: true }); img.addEventListener('error', () => res(false), { once: true }); img.src = src; });
@@ -153,7 +173,7 @@ if (sky && (params.has('test') || !/(^|\.)bymattking\.com$/.test(location.hostna
 /* ---------- screens: a video laid onto a screen in the picture. The video is a flat 640 × 360 box; a perspective
    transform pins its four corners to the screen's four corners, so it sits on the TV at whatever angle the TV is drawn. */
 const SW = 640, SH = 360;
-function pin(q, SW = 640, SH = 360) { // q: four corners in pixels, clockwise from top left. Returns the matrix3d that carries the box onto them.
+function pin(q) { // q: four corners in pixels, clockwise from top left. Returns the matrix3d that carries the box onto them.
   const src = [[0, 0], [SW, 0], [SW, SH], [0, SH]], A = [], B = [];
   for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(u, v); }
   for (let i = 0; i < 8; i++) { // solve the eight unknowns by elimination
@@ -178,7 +198,7 @@ function fit() {
   if (W < 2 || H < 2) return;   // not laid out yet: wait for the next measure rather than size the picture to nothing
   const s = Math.max(W / IW, H / IH); pw = IW * s; ph = IH * s;
   rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph]));
-    if (r.wall) for (const pn of r.wall.panels) pn.strips.forEach((s, i) => (s.style.transform = pin(stripQuad(pn, i).map(([x, y]) => [x / 100 * pw, y / 100 * ph]), pn.sw + 1.6, pn.rect[3]))); });
+    if (r.wall) sizeBoard(r.wall); });
   root.classList.toggle('wd-pan', pw - W > 24 || ph - H > 24); root.classList.toggle('wd-far', pw > W * 1.3);
 }
 // The picture is sized from the screen, so it has to be measured again whenever the screen's size settles. Phones do not

@@ -13,7 +13,8 @@
 // A room can have a `board`: a wall of advertising screens, as at Piccadilly Circus. `size` is the whole board laid flat,
 // in its own units. Each of its `panels` has a `rect` on that flat board [x, y, w, h] and a `quad` in the picture (four
 // corners as percentages, as for a screen). A panel on a curved wall has `top` and `bottom` instead: the points its top
-// and bottom edges pass through, left to right. `ads` are what it shows: `img` (in public/photos) or `video` with its `poster` (in public/video), and
+// and bottom edges pass through, left to right. `wide` [from %, to %, from, to] ties the picture's width to the board's
+// across the curved panels, so an advert spread over all of them lines up from one to the next. `ads` are what it shows: `img` (in public/photos) or `video` with its `poster` (in public/video), and
 // the card it opens: `k`, `t`, `p`, `link`. The panels each show a different advert and swap in turn; every so often one
 // advert takes over the whole board. A new advert is one more entry in `ads`.
 // A room with `sky` is relit for London's real time and weather (see sky.js). Its `lights` are the lamps that come up as it
@@ -187,13 +188,13 @@ const MONACO = [
 ];
 const PICCADILLY = [
   { id: 'piccadilly', name: 'The lights', img: 'piccadilly.webp', focus: [72, 40], alt: 'Piccadilly Circus at dusk after rain: the statue on its steps, a red bus and a black cab, and a curved wall of giant advertising screens',
-    board: { size: [840, 440], label: 'the Piccadilly lights',
+    board: { size: [840, 440], label: 'the Piccadilly lights', wide: [75.2, 96.05, 370, 840],
       panels: [
         { rect: [0, 0, 170, 440], quad: [[59.55, -3.2], [67.1, -3.2], [66.8, 35.6], [59.45, 29.4]] },
         { rect: [170, 0, 200, 440], quad: [[67.1, 3.7], [75.25, 9.05], [74.85, 42.9], [66.85, 35.75]] },
-        { rect: [370, 0, 470, 250], top: [[75.25, 9.05], [76, 9.86], [78, 10.57], [80, 10.99], [82, 11.34], [84, 11.56], [86, 11.7], [88, 11.7], [90, 11.51], [92, 11.23], [94, 10.7], [96.05, 9.72]],
-          bottom: [[75.1, 27.78], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [86, 31.59], [88, 31.59], [90, 31.34], [92, 30.81], [94, 30.02], [95.75, 28.94]] },
-        { rect: [370, 250, 235, 190], top: [[75.1, 27.78], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [85.85, 31.59]],
+        { rect: [370, 0, 470, 250], top: [[74.95, 8.95], [76, 9.86], [78, 10.57], [80, 10.99], [82, 11.34], [84, 11.56], [86, 11.7], [88, 11.7], [90, 11.51], [92, 11.23], [94, 10.7], [96.05, 9.72]],
+          bottom: [[74.95, 27.7], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [86, 31.59], [88, 31.59], [90, 31.34], [92, 30.81], [94, 30.02], [95.75, 28.94]] },
+        { rect: [370, 250, 235, 190], top: [[74.95, 27.7], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [85.85, 31.59]],
           bottom: [[74.8, 42.92], [76, 44.09], [78, 45.43], [80, 46.33], [82, 47.1], [84, 47.54], [85.7, 47.76]] },
         { rect: [605, 250, 235, 190], top: [[85.85, 31.59], [88, 31.59], [90, 31.34], [92, 30.81], [94, 30.02], [95.6, 29.05]],
           bottom: [[85.7, 47.76], [88, 47.54], [90, 47.13], [92, 46.51], [94, 45.43], [95.15, 44.62]] },
