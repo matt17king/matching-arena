@@ -26,10 +26,66 @@ const rooms = ROOMS.map((r, i) => {
   const el = document.createElement('section'); el.className = 'wd-room'; el.setAttribute('aria-label', r.name); el.inert = true;
   el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
     + (r.screens || []).map((sc, k) => `<button class="wd-screen" type="button" data-screen="${k}" aria-label="Play the video on ${esc(sc.label)} full screen"><video muted loop playsinline preload="none" poster="../video/${sc.poster}"></video><i aria-hidden="true"></i></button><span class="wd-screen-hint mono" aria-hidden="true" style="left:${(sc.quad[0][0] + sc.quad[2][0]) / 2}%;top:${(sc.quad[0][1] + sc.quad[2][1]) / 2}%">Watch full screen</span>`).join('')
+    + (r.board ? r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
     + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + '</div>';
   stage.append(el);
-  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })) };
+  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, $$('.wd-panel', el)) : null };
 });
+/* ---------- the board: a wall of advertising screens. Each panel is cut into upright strips, and each strip is pinned to
+   its own piece of the wall, so a panel on a curved building bends with it. Every strip holds the same advert, shifted so
+   the strips join up into one picture; for a takeover they are shifted further, so the whole board joins up into one. */
+function buildBoard(bd, btns) {
+  const panels = bd.panels.map((pn, k) => {
+    const n = pn.top ? Math.max(4, Math.round(pn.rect[2] / 45)) : 1, [, , w, h] = pn.rect, sw = w / n, strips = [];
+    for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'wd-strip'; s.style.width = (sw + 0.6) + 'px'; s.style.height = h + 'px'; btns[k].append(s); strips.push(s); }
+    return { ...pn, b: btns[k], n, sw, strips, ad: -1 };
+  });
+  return { ...bd, panels, on: false, timer: 0, step: 0, next: 0, took: -1 };
+}
+// where a strip sits in the picture: a flat panel's four corners, or, on a curved wall, the piece of its top and bottom edges the strip spans
+function stripQuad(pn, i) {
+  if (!pn.top) return pn.quad;
+  const along = (pts, u) => { const x = pts[0][0] + (pts[pts.length - 1][0] - pts[0][0]) * u; let k = 0; while (k < pts.length - 2 && x > pts[k + 1][0]) k++;
+    const [a, b] = [pts[k], pts[k + 1]]; return [x, a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0] || 1))]; };
+  const u0 = i / pn.n, u1 = (i + 1) / pn.n; return [along(pn.top, u0), along(pn.top, u1), along(pn.bottom, u1), along(pn.bottom, u0)];
+}
+const adSrc = a => (a.img ? `../photos/${a.img}` : `../video/${a.poster}`);
+// put an advert on a panel. `whole` lays it across the entire board (a takeover); otherwise it fills this panel alone.
+function setAd(w, pn, idx, how, whole, delay = 0) {
+  const a = w.ads[idx], [x, y, pw_, ph_] = pn.rect; pn.ad = whole ? -2 : idx; pn.shows = idx;
+  pn.strips.forEach((s, i) => {
+    const l = document.createElement('i'); l.className = 'wd-ad' + (how ? ' ' + how : ''); l.style.animationDelay = (delay + i * (whole ? 0.035 : 0.02)).toFixed(3) + 's';
+    const im = new Image(); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = adSrc(a);
+    if (whole) { im.style.width = w.size[0] + 'px'; im.style.height = w.size[1] + 'px'; im.style.left = -(x + i * pn.sw) + 'px'; im.style.top = -y + 'px'; }
+    else { im.style.width = pw_ + 'px'; im.style.height = ph_ + 'px'; im.style.left = -(i * pn.sw) + 'px'; im.style.top = '0'; }
+    l.append(im); s.append(l);
+    const old = [...s.children].slice(0, -1); if (old.length) setTimeout(() => old.forEach(o => o.remove()), how ? 1600 + delay * 1000 : 0);
+  });
+  pn.b.classList.toggle('vid', !!a.video && !whole);
+}
+const WAYS = ['rise', 'drop', 'slide', 'fold', 'flash'];
+function boardTick(w) {
+  if (!w.on) return;
+  const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (!w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
+  w.step++;
+  if (w.took >= 0) {   // a takeover is up: break it back into separate adverts, one panel after another
+    w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), WAYS[(w.step + k) % WAYS.length], false, k * 0.16));
+    w.timer = setTimeout(() => boardTick(w), 4200);
+  } else if (w.step % 7 === 0) {   // one advert takes the whole board, sweeping across it
+    const idx = free(); w.took = idx; const order = [...w.panels].sort((a, b) => a.rect[0] - b.rect[0] || a.rect[1] - b.rect[1]);
+    order.forEach((p, k) => setAd(w, p, idx, 'sweep', true, k * 0.22));
+    w.timer = setTimeout(() => boardTick(w), 6500);
+  } else {   // otherwise one panel changes, in turn
+    const p = w.panels[(w.step * 2) % w.panels.length]; setAd(w, p, free(), WAYS[w.step % WAYS.length], false);
+    w.timer = setTimeout(() => boardTick(w), 2600);
+  }
+}
+// only the room on screen runs its board; with reduced motion it shows one advert per panel and stays put
+function board(r, on) {
+  const w = r.wall; if (!w) return;
+  if (on && !w.filled) { w.filled = true; w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; }
+  clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
+}
 const fetched = (img, src) => new Promise(res => { img.addEventListener('load', () => res(true), { once: true }); img.addEventListener('error', () => res(false), { once: true }); img.src = src; });
 function load(r) { // the picture, and with it the room's light mask. Resolves once both are in; the room is then painted for the hour.
   if (!r.loaded) r.loaded = Promise.all([fetched(r.img, `../rooms/${r.file}`), r.sky && sky ? fetched((r.maskImg = new Image()), `../rooms/masks/${r.id}.png`) : false]).then(([a, b]) => { r.ready = a && b; r.el.style.setProperty('--bg', `url("${r.img.currentSrc || r.img.src}")`); paint(r); });
@@ -95,7 +151,7 @@ if (sky && (params.has('test') || !/(^|\.)bymattking\.com$/.test(location.hostna
 /* ---------- screens: a video laid onto a screen in the picture. The video is a flat 640 × 360 box; a perspective
    transform pins its four corners to the screen's four corners, so it sits on the TV at whatever angle the TV is drawn. */
 const SW = 640, SH = 360;
-function pin(q) { // q: four corners in pixels, clockwise from top left. Returns the matrix3d that carries the box onto them.
+function pin(q, SW = 640, SH = 360) { // q: four corners in pixels, clockwise from top left. Returns the matrix3d that carries the box onto them.
   const src = [[0, 0], [SW, 0], [SW, SH], [0, SH]], A = [], B = [];
   for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(u, v); }
   for (let i = 0; i < 8; i++) { // solve the eight unknowns by elimination
@@ -119,7 +175,8 @@ function fit() {
   W = stage.clientWidth; H = stage.clientHeight;
   if (W < 2 || H < 2) return;   // not laid out yet: wait for the next measure rather than size the picture to nothing
   const s = Math.max(W / IW, H / IH); pw = IW * s; ph = IH * s;
-  rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph])); });
+  rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph]));
+    if (r.wall) for (const pn of r.wall.panels) pn.strips.forEach((s, i) => (s.style.transform = pin(stripQuad(pn, i).map(([x, y]) => [x / 100 * pw, y / 100 * ph]), pn.sw + 0.6, pn.rect[3]))); });
   root.classList.toggle('wd-pan', pw - W > 24 || ph - H > 24); root.classList.toggle('wd-far', pw > W * 1.3);
 }
 // The picture is sized from the screen, so it has to be measured again whenever the screen's size settles. Phones do not
@@ -174,7 +231,7 @@ function show(i, dir) {
   closeCard(); const from = rooms[cur], to = rooms[i]; if (dir == null) dir = i > cur ? 1 : -1; cur = i;
   warm(to); paint(to); load(to).then(() => load(rooms[wrap(i + 1)])); load(rooms[wrap(i - 1)]);
   to.c.x = to.focus[0] / 100; to.c.y = to.focus[1] / 100; place(to);
-  from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered);
+  from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered); board(from, false); board(to, entered);
   if (!reduced && from !== to) {
     // the old room smears away in the direction of travel; the new one arrives from the other side
     const o = { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' };
@@ -195,14 +252,14 @@ shade.addEventListener('click', () => closeMenu());
    and hands the time back when it closes. */
 const cinema = $('[data-cinema]'), cinemaV = $('[data-cinema-video]'); let cinemaOf = null;
 function openCinema(t) {
-  closeCard(); cinemaOf = t; t.v.pause(); cinemaV.src = `../video/${t.video}`; cinemaV.poster = `../video/${t.poster}`;
+  closeCard(); cinemaOf = t; t.v.pause(); board(rooms[cur], false); cinemaV.src = `../video/${t.video}`; cinemaV.poster = `../video/${t.poster}`;
   const at = t.v.currentTime || 0; cinemaV.addEventListener('loadedmetadata', () => { try { cinemaV.currentTime = at; } catch {} }, { once: true });
   cinema.hidden = false; cinema.getBoundingClientRect(); root.classList.add('wd-watching'); cinemaV.play().catch(() => {}); $('[data-cinema-close]').focus({ preventScroll: true });
 }
 function closeCinema() {
   if (!cinemaOf) return; const t = cinemaOf; cinemaOf = null; root.classList.remove('wd-watching'); cinemaV.pause();
   try { if (t.v.getAttribute('src')) t.v.currentTime = cinemaV.currentTime; } catch {}
-  cinemaV.removeAttribute('src'); cinemaV.load(); cinema.hidden = true; if (rooms[cur].tvs.includes(t)) screens(rooms[cur], true); t.b.focus({ preventScroll: true });
+  cinemaV.removeAttribute('src'); cinemaV.load(); cinema.hidden = true; if (rooms[cur].tvs.includes(t)) screens(rooms[cur], true); board(rooms[cur], true); t.b.focus({ preventScroll: true });
 }
 $('[data-cinema-close]').addEventListener('click', closeCinema);
 cinema.addEventListener('click', e => { if (e.target === cinema) closeCinema(); });
@@ -248,7 +305,7 @@ async function openCard(t, btn) {
     + `<div class="wd-card-head"><p class="mono wd-card-k">${esc(t.k)}</p><h2 class="wd-card-t" id="wd-card-t">${esc(t.t)}</h2>${t.stat ? `<p class="wd-card-stat"><b>${esc(t.stat[0])}</b><span class="mono">${esc(t.stat[1])}</span></p>` : ''}</div>`
     + `<div class="wd-card-foot"><p class="wd-card-p">${esc(t.p)}</p>${href ? `<a class="btn" href="${out(href)}"><span>${esc(label_)}</span><i aria-hidden="true">→</i></a>` : ''}</div>`;
   card.classList.toggle('tall', !!tall); card.classList.toggle('wide', !!dim && !tall); card.scrollTop = 0;
-  $$('.wd-dot.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
+  $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
   card.hidden = false; card.getBoundingClientRect(); root.classList.add('wd-carded'); card.focus({ preventScroll: true });
   card.classList.toggle('modelled', !!t.model);
   if (t.model) {
@@ -258,12 +315,17 @@ async function openCard(t, btn) {
 }
 function closeCard(refocus) {
   asked++;
-  if (!root.classList.contains('wd-carded')) return; root.classList.remove('wd-carded'); $$('.wd-dot.open').forEach(d => d.classList.remove('open'));
+  if (!root.classList.contains('wd-carded')) return; root.classList.remove('wd-carded'); $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open'));
   endShow(); setTimeout(() => { if (!root.classList.contains('wd-carded')) card.hidden = true; }, reduced ? 0 : 500);
   if (refocus && opener) opener.focus({ preventScroll: true }); opener = null;
 }
 stage.addEventListener('click', e => {
   const sb = e.target.closest('.wd-screen'); if (sb) return openCinema(rooms[cur].tvs[+sb.dataset.screen]);
+  const pb = e.target.closest('.wd-panel'); if (pb) { // a screen on the board: its advert opens as a card, or plays if it is a film
+    const w = rooms[cur].wall, a = w.ads[w.panels[+pb.dataset.panel].shows];
+    if (a.video) return openCinema({ v: document.createElement('video'), b: pb, video: a.video, poster: a.poster });
+    if (pb.classList.contains('open')) return closeCard(true);
+    return openCard({ k: a.k || '', t: a.t || '', p: a.p || '', link: a.link, photo: a.img ? [a.img, a.t || 'Advert'] : null }, pb); }
   const b = e.target.closest('.wd-dot'); if (!b) return; const t = rooms[cur].things[+b.dataset.thing];
   if (t.spotify) return music.hidden ? openMusic(t.spotify) : closeMusic();
   if (t.game) return openGame(t.game, b);
@@ -281,7 +343,7 @@ addEventListener('keydown', e => {
 /* ---------- the way in: the page opens straight into the first room, which comes up out of the dark once its picture has loaded */
 function go() {
   if (entered) return; entered = true; root.classList.add('wd-in');
-  rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true);
+  rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true); board(rooms[cur], true);
   load(rooms[wrap(cur + 1)]); load(rooms[wrap(cur - 1)]);
 }
 
