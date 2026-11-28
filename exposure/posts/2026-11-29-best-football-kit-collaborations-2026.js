@@ -59,6 +59,7 @@ export default {
       steal: `Debut it where everyone is already watching, then make them wait.`,
       link: ['Read the full piece', '../man-city-cp-company-kit/'] }],
     ['rank', { n: 1, k: 'FC Barcelona × Spotify × Tyler, The Creator · October', t: 'A rapper takes over El Clásico',
+      img: ['kits-barca-golf-wang-store.jpg', 'A Barcelona shirt with GOLF across the chest on a mannequin next to a white GOLF Barça T-shirt, in the club shop', ['FC Barcelona, Spotify and GOLF WANG, via nss sports', 'https://www.nss-sports.com/en/lifestyle/47294/golf-wang-tyler-the-creator-barcelona-clasico']],
       p: [`For the biggest club game in the world, Barcelona's sponsor gave up its space on the front of the shirt. In its place went GOLF, the logo of Tyler, The Creator's label. The men wore it against Real Madrid on 25 October and the women wore it the day before.`,
         `Spotify has done these swaps before, but this was the first time the artist was given full control of the campaign, and Tyler directed the film himself. Only 1,899 match shirts were made, a nod to the year the club was founded.`,
         `Everything on this list is in this one: music, fashion, scarcity, the men's and women's teams together, and the biggest stage available.`],
