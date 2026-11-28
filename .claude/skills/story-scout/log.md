@@ -2,6 +2,10 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-28 (evening run, second of the day)
+- Nothing new worth a piece. FURIA Novorizontino still the lead (second source: Esports Charts; club keeps football control)
+- Noted: SV Wehen Wiesbaden fan-designed 100th anniversary kit with Errea, debuts 29 Nov; Umbro x G2 Esports collection (18 Nov, older)
+
 ## 2026-11-28 (morning run)
 - Suggested 1: Esports team FURIA takes over the brand of Brazilian top-flight club Novorizontino, renamed FURIA Novorizontino for 2027 (26 Nov)
 - Suggested 2: Arsenal's fan tifo group, set up after the mocked cannon display, drops a dig at City for a display that lifts the home crowd (reported 27 Nov; match Sun 29 Nov)
