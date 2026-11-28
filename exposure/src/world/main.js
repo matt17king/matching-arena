@@ -26,10 +26,101 @@ const rooms = ROOMS.map((r, i) => {
   const el = document.createElement('section'); el.className = 'wd-room'; el.setAttribute('aria-label', r.name); el.inert = true;
   el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
     + (r.screens || []).map((sc, k) => `<button class="wd-screen" type="button" data-screen="${k}" aria-label="Play the video on ${esc(sc.label)} full screen"><video muted loop playsinline preload="none" poster="../video/${sc.poster}"></video><i aria-hidden="true"></i></button><span class="wd-screen-hint mono" aria-hidden="true" style="left:${(sc.quad[0][0] + sc.quad[2][0]) / 2}%;top:${(sc.quad[0][1] + sc.quad[2][1]) / 2}%">Watch full screen</span>`).join('')
+    + (r.board ? '<canvas class="wd-board" aria-hidden="true"></canvas>' + r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
     + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + '</div>';
   stage.append(el);
-  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })) };
+  return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, el) : null };
 });
+/* ---------- the board: a wall of advertising screens, painted onto one canvas laid over the building. Each panel is
+   drawn a thin column at a time: for every column across the panel, the advert's matching column is stretched between the
+   panel's top and bottom edges at that point. So the picture bends with a curved wall and there are no joins in it. */
+const edgeAt = (pts, x) => { let k = 0; while (k < pts.length - 2 && x > pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1]; return a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0] || 1)); };
+function buildBoard(bd, el) {
+  const btns = $$('.wd-panel', el), cv = $('.wd-board', el), all = [];
+  const panels = bd.panels.map((pn, k) => {
+    const top = pn.top || [pn.quad[0], pn.quad[1]], bottom = pn.bottom || [pn.quad[3], pn.quad[2]], pts = [...top, ...[...bottom].reverse()]; all.push(...pts);
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.max(0, Math.min(...ys)), y1 = Math.max(...ys), b = btns[k];
+    // the button is the panel's own shape, so a tap lands on the screen it was aimed at
+    Object.assign(b.style, { left: x0 + '%', top: y0 + '%', width: (x1 - x0) + '%', height: (y1 - y0) + '%', clipPath: `polygon(${pts.map(([x, y]) => `${((x - x0) / (x1 - x0) * 100).toFixed(2)}% ${((Math.max(0, y) - y0) / (y1 - y0) * 100).toFixed(2)}%`).join(',')})` });
+    return { ...pn, top, bottom, b, left: (top[0][0] + bottom[0][0]) / 2, right: (top[top.length - 1][0] + bottom[bottom.length - 1][0]) / 2, cur: null, old: null, how: '', t0: 0, dur: 1000, ad: -1, shows: 0 };
+  });
+  const xs = all.map(q => q[0]), ys = all.map(q => q[1]), box = { x0: Math.min(...xs), y0: Math.max(0, Math.min(...ys)), x1: Math.max(...xs), y1: Math.max(...ys) };
+  Object.assign(cv.style, { left: box.x0 + '%', top: box.y0 + '%', width: (box.x1 - box.x0) + '%', height: (box.y1 - box.y0) + '%' });
+  return { ...bd, panels, cv, ctx: cv.getContext('2d'), box, imgs: bd.ads.map(() => new Image()), flats: new Map(), on: false, timer: 0, step: 0, next: 0, took: -1, raf: 0 };
+}
+function sizeBoard(w) { // the canvas holds as many dots as the screen shows it at (a little fewer on a phone, to keep it quick)
+  const d = Math.min(coarse ? 1.5 : 2, devicePixelRatio || 1), cw = Math.max(2, Math.round((w.box.x1 - w.box.x0) / 100 * pw * d)), ch = Math.max(2, Math.round((w.box.y1 - w.box.y0) / 100 * ph * d));
+  if (w.cv.width !== cw || w.cv.height !== ch) { w.cv.width = cw; w.cv.height = ch; } w.panels.forEach(p => (p.dirty = true)); paintBoard(w, performance.now());
+}
+// An advert is first laid out flat, once, at the size it will be shown: cropped to fill one panel, or to fill the whole
+// board. Painting then only copies thin columns out of that small flat picture, which is what keeps the motion smooth.
+const FLAT = matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
+function flat(w, L, pn) {
+  const im = w.imgs[L.idx]; if (!im.naturalWidth) return null;
+  const key = L.whole ? `${L.idx}w` : `${L.idx}p${pn.rect[2]}x${pn.rect[3]}`; let c = w.flats.get(key);
+  if (!c) { const tw = L.whole ? w.size[0] : pn.rect[2], th = L.whole ? w.size[1] : pn.rect[3], sc = Math.max(tw / im.naturalWidth, th / im.naturalHeight);
+    c = document.createElement('canvas'); c.width = tw * FLAT; c.height = th * FLAT; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(im, (im.naturalWidth - tw / sc) / 2, (im.naturalHeight - th / sc) / 2, tw / sc, th / sc, 0, 0, c.width, c.height); w.flats.set(key, c); }
+  return c;
+}
+const inOut = x => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+function paintBoard(w, now) {
+  const { ctx, cv, box } = w, BW = w.size[0], kx = cv.width / (box.x1 - box.x0), ky = cv.height / (box.y1 - box.y0), STEP = 2;
+  for (const pn of w.panels) {
+    if (!pn.old && !pn.dirty) continue;   // a panel that is not changing keeps what is already painted
+    const [rx, ry, rw, rh] = pn.rect, xa = (pn.left - box.x0) * kx, xb = (pn.right - box.x0) * kx;
+    const raw = pn.old ? clamp((now - pn.t0) / pn.dur) : 1, p = inOut(raw); if (raw >= 1) pn.old = null;
+    const A = pn.cur && flat(w, pn.cur, pn), B = pn.old && flat(w, pn.old, pn); if (!pn.old) pn.dirty = !A;
+    const sw = rw * FLAT / (xb - xa) * STEP;
+    for (let cx = Math.floor(xa); cx < xb; cx += STEP) {
+      const u = clamp((cx + STEP / 2 - xa) / (xb - xa)), xp = pn.left + (pn.right - pn.left) * u, yt = (edgeAt(pn.top, xp) - box.y0) * ky, H = (edgeAt(pn.bottom, xp) - box.y0) * ky - yt;
+      // where this column sits on the whole board, for an advert that is spread across every panel
+      const bx = w.wide && rx >= w.wide[2] ? clamp(w.wide[2] + (xp - w.wide[0]) / (w.wide[1] - w.wide[0]) * (w.wide[3] - w.wide[2]), rx, rx + rw) : rx + u * rw;
+      // one column of a layer: the part of the advert between f0 and f1 of the panel's height, drawn between d0 and d1
+      const col = (c, L, f0 = 0, f1 = 1, d0 = 0, d1 = 1) => {
+        if (!c || f1 <= f0) return; const sx = clamp((L.whole ? bx : u * rw) * FLAT - sw / 2, 0, c.width - sw), top = L.whole ? ry : 0;
+        ctx.drawImage(c, sx, (top + f0 * rh) * FLAT, sw, (f1 - f0) * rh * FLAT, cx, yt + d0 * H, STEP + 0.6, (d1 - d0) * H + 0.6);
+      };
+      if (!pn.old) col(A, pn.cur);
+      else if (pn.how === 'rise') { col(B, pn.old, 0, 1 - p, 0, 1 - p); col(A, pn.cur, 0, p, 1 - p, 1); }
+      else if (pn.how === 'drop') { col(B, pn.old, p, 1, p, 1); col(A, pn.cur, 1 - p, 1, 0, p); }
+      else if (pn.how === 'slide') { if (u < p) col(A, pn.cur); else col(B, pn.old); }
+      else if (pn.how === 'fold') { col(B, pn.old); col(A, pn.cur, 0.5 - p / 2, 0.5 + p / 2, 0.5 - p / 2, 0.5 + p / 2); }
+      else if (pn.how === 'sweep') { const e = inOut(clamp((raw * 1.35 - bx / BW) / 0.35)); if (e < 1) col(B, pn.old, e, 1, e, 1); col(A, pn.cur, 0, e, 0, e); }   // a wave that crosses the whole board
+      else { col(B, pn.old); ctx.globalAlpha = p; col(A, pn.cur); ctx.globalAlpha = 1; }
+    }
+  }
+}
+const kick = w => { if (w.raf) return; w.raf = requestAnimationFrame(function f() { w.raf = 0; paintBoard(w, performance.now()); if (w.panels.some(p => p.old)) w.raf = requestAnimationFrame(f); }); };
+// put an advert on a panel. `whole` lays it across the entire board (a takeover); otherwise it fills this panel alone.
+function setAd(w, pn, idx, how, whole, delay = 0) {
+  pn.old = how ? pn.cur : null; pn.cur = { idx, whole }; pn.how = how || ''; flat(w, pn.cur, pn);   // laid out before the clock starts, so the work never lands mid-move
+  pn.t0 = performance.now() + delay * 1000; pn.dur = how === 'sweep' ? 1900 : 1300;
+  pn.ad = whole ? -2 : idx; pn.shows = idx; pn.dirty = true; kick(w);
+}
+const WAYS = ['rise', 'slide', 'drop', 'fold', 'fade'];
+function boardTick(w) {
+  if (!w.on) return;
+  const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (!w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
+  w.step++;
+  if (w.took >= 0) {   // a takeover is up: break it back into separate adverts, one panel after another
+    w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), 'rise', false, k * 0.14));
+    w.timer = setTimeout(() => boardTick(w), 4200);
+  } else if (w.step % 7 === 0) {   // one advert takes the whole board, in a wave from left to right
+    const idx = free(); w.took = idx; w.panels.forEach(p => setAd(w, p, idx, 'sweep', true));
+    w.timer = setTimeout(() => boardTick(w), 6500);
+  } else {   // otherwise one panel changes, in turn
+    const p = w.panels[(w.step * 2) % w.panels.length]; setAd(w, p, free(), WAYS[w.step % WAYS.length], false);
+    w.timer = setTimeout(() => boardTick(w), 3000);
+  }
+}
+// only the room on screen runs its board; with reduced motion it shows one advert per panel and stays put
+function board(r, on) {
+  const w = r.wall; if (!w) return;
+  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => { w.panels.forEach(p => (p.dirty = true)); kick(w); }; im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
+    w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; sizeBoard(w); }
+  clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
+}
 const fetched = (img, src) => new Promise(res => { img.addEventListener('load', () => res(true), { once: true }); img.addEventListener('error', () => res(false), { once: true }); img.src = src; });
 function load(r) { // the picture, and with it the room's light mask. Resolves once both are in; the room is then painted for the hour.
   if (!r.loaded) r.loaded = Promise.all([fetched(r.img, `../rooms/${r.file}`), r.sky && sky ? fetched((r.maskImg = new Image()), `../rooms/masks/${r.id}.png`) : false]).then(([a, b]) => { r.ready = a && b; r.el.style.setProperty('--bg', `url("${r.img.currentSrc || r.img.src}")`); paint(r); });
@@ -119,7 +210,8 @@ function fit() {
   W = stage.clientWidth; H = stage.clientHeight;
   if (W < 2 || H < 2) return;   // not laid out yet: wait for the next measure rather than size the picture to nothing
   const s = Math.max(W / IW, H / IH); pw = IW * s; ph = IH * s;
-  rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph])); });
+  rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph]));
+    if (r.wall) sizeBoard(r.wall); });
   root.classList.toggle('wd-pan', pw - W > 24 || ph - H > 24); root.classList.toggle('wd-far', pw > W * 1.3);
 }
 // The picture is sized from the screen, so it has to be measured again whenever the screen's size settles. Phones do not
@@ -174,7 +266,7 @@ function show(i, dir) {
   closeCard(); const from = rooms[cur], to = rooms[i]; if (dir == null) dir = i > cur ? 1 : -1; cur = i;
   warm(to); paint(to); load(to).then(() => load(rooms[wrap(i + 1)])); load(rooms[wrap(i - 1)]);
   to.c.x = to.focus[0] / 100; to.c.y = to.focus[1] / 100; place(to);
-  from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered);
+  from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered); board(from, false); board(to, entered);
   if (!reduced && from !== to) {
     // the old room smears away in the direction of travel; the new one arrives from the other side
     const o = { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' };
@@ -195,14 +287,14 @@ shade.addEventListener('click', () => closeMenu());
    and hands the time back when it closes. */
 const cinema = $('[data-cinema]'), cinemaV = $('[data-cinema-video]'); let cinemaOf = null;
 function openCinema(t) {
-  closeCard(); cinemaOf = t; t.v.pause(); cinemaV.src = `../video/${t.video}`; cinemaV.poster = `../video/${t.poster}`;
+  closeCard(); cinemaOf = t; t.v.pause(); board(rooms[cur], false); cinemaV.src = `../video/${t.video}`; cinemaV.poster = `../video/${t.poster}`;
   const at = t.v.currentTime || 0; cinemaV.addEventListener('loadedmetadata', () => { try { cinemaV.currentTime = at; } catch {} }, { once: true });
   cinema.hidden = false; cinema.getBoundingClientRect(); root.classList.add('wd-watching'); cinemaV.play().catch(() => {}); $('[data-cinema-close]').focus({ preventScroll: true });
 }
 function closeCinema() {
   if (!cinemaOf) return; const t = cinemaOf; cinemaOf = null; root.classList.remove('wd-watching'); cinemaV.pause();
   try { if (t.v.getAttribute('src')) t.v.currentTime = cinemaV.currentTime; } catch {}
-  cinemaV.removeAttribute('src'); cinemaV.load(); cinema.hidden = true; if (rooms[cur].tvs.includes(t)) screens(rooms[cur], true); t.b.focus({ preventScroll: true });
+  cinemaV.removeAttribute('src'); cinemaV.load(); cinema.hidden = true; if (rooms[cur].tvs.includes(t)) screens(rooms[cur], true); board(rooms[cur], true); t.b.focus({ preventScroll: true });
 }
 $('[data-cinema-close]').addEventListener('click', closeCinema);
 cinema.addEventListener('click', e => { if (e.target === cinema) closeCinema(); });
@@ -248,7 +340,7 @@ async function openCard(t, btn) {
     + `<div class="wd-card-head"><p class="mono wd-card-k">${esc(t.k)}</p><h2 class="wd-card-t" id="wd-card-t">${esc(t.t)}</h2>${t.stat ? `<p class="wd-card-stat"><b>${esc(t.stat[0])}</b><span class="mono">${esc(t.stat[1])}</span></p>` : ''}</div>`
     + `<div class="wd-card-foot"><p class="wd-card-p">${esc(t.p)}</p>${href ? `<a class="btn" href="${out(href)}"><span>${esc(label_)}</span><i aria-hidden="true">→</i></a>` : ''}</div>`;
   card.classList.toggle('tall', !!tall); card.classList.toggle('wide', !!dim && !tall); card.scrollTop = 0;
-  $$('.wd-dot.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
+  $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
   card.hidden = false; card.getBoundingClientRect(); root.classList.add('wd-carded'); card.focus({ preventScroll: true });
   card.classList.toggle('modelled', !!t.model);
   if (t.model) {
@@ -258,12 +350,17 @@ async function openCard(t, btn) {
 }
 function closeCard(refocus) {
   asked++;
-  if (!root.classList.contains('wd-carded')) return; root.classList.remove('wd-carded'); $$('.wd-dot.open').forEach(d => d.classList.remove('open'));
+  if (!root.classList.contains('wd-carded')) return; root.classList.remove('wd-carded'); $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open'));
   endShow(); setTimeout(() => { if (!root.classList.contains('wd-carded')) card.hidden = true; }, reduced ? 0 : 500);
   if (refocus && opener) opener.focus({ preventScroll: true }); opener = null;
 }
 stage.addEventListener('click', e => {
   const sb = e.target.closest('.wd-screen'); if (sb) return openCinema(rooms[cur].tvs[+sb.dataset.screen]);
+  const pb = e.target.closest('.wd-panel'); if (pb) { // a screen on the board: its advert opens as a card, or plays if it is a film
+    const w = rooms[cur].wall, a = w.ads[w.panels[+pb.dataset.panel].shows];
+    if (a.video) return openCinema({ v: document.createElement('video'), b: pb, video: a.video, poster: a.poster });
+    if (pb.classList.contains('open')) return closeCard(true);
+    return openCard({ k: a.k || '', t: a.t || '', p: a.p || '', link: a.link, photo: a.img ? [a.img, a.t || 'Advert'] : null }, pb); }
   const b = e.target.closest('.wd-dot'); if (!b) return; const t = rooms[cur].things[+b.dataset.thing];
   if (t.spotify) return music.hidden ? openMusic(t.spotify) : closeMusic();
   if (t.game) return openGame(t.game, b);
@@ -281,7 +378,7 @@ addEventListener('keydown', e => {
 /* ---------- the way in: the page opens straight into the first room, which comes up out of the dark once its picture has loaded */
 function go() {
   if (entered) return; entered = true; root.classList.add('wd-in');
-  rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true);
+  rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true); board(rooms[cur], true);
   load(rooms[wrap(cur + 1)]); load(rooms[wrap(cur - 1)]);
 }
 

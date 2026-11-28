@@ -10,6 +10,13 @@
 // A room can have `screens`: a video (in public/video, with a still `poster` beside it) laid onto a screen in the picture.
 // `quad` is the screen's four corners as percentages of the picture: top left, top right, bottom right, bottom left.
 // It plays silently in the room and opens full screen, with sound, when clicked.
+// A room can have a `board`: a wall of advertising screens, as at Piccadilly Circus. `size` is the whole board laid flat,
+// in its own units. Each of its `panels` has a `rect` on that flat board [x, y, w, h] and a `quad` in the picture (four
+// corners as percentages, as for a screen). A panel on a curved wall has `top` and `bottom` instead: the points its top
+// and bottom edges pass through, left to right. `wide` [from %, to %, from, to] ties the picture's width to the board's
+// across the curved panels, so an advert spread over all of them lines up from one to the next. `ads` are what it shows: `img` (in public/photos) or `video` with its `poster` (in public/video), and
+// the card it opens: `k`, `t`, `p`, `link`. The panels each show a different advert and swap in turn; every so often one
+// advert takes over the whole board. A new advert is one more entry in `ads`.
 // A room with `sky` is relit for London's real time and weather (see sky.js). Its `lights` are the lamps that come up as it
 // gets dark: [across %, down %, reach as a % of the picture's width, strength, colour]. `outdoor` marks a room under the sky.
 // The room needs a mask in public/rooms/masks, built by tools/masks.py.
@@ -179,6 +186,42 @@ const MONACO = [
         link: ['Read the play', '../writing/alcaraz-travis-scott-nike/'] },
     ] },
 ];
+const PICCADILLY = [
+  { id: 'piccadilly', name: 'The lights', img: 'piccadilly.webp', focus: [72, 40], alt: 'Piccadilly Circus at dusk after rain: the statue on its steps, a red bus and a black cab, and a curved wall of giant advertising screens',
+    board: { size: [840, 440], label: 'the Piccadilly lights', wide: [75.2, 96.05, 370, 840],
+      panels: [
+        { rect: [0, 0, 170, 440], quad: [[59.55, -3.2], [67.1, -3.2], [66.8, 35.6], [59.45, 29.4]] },
+        { rect: [170, 0, 200, 440], quad: [[67.1, 3.7], [75.25, 9.05], [74.85, 42.9], [66.85, 35.75]] },
+        { rect: [370, 0, 470, 250], top: [[74.95, 8.95], [76, 9.86], [78, 10.57], [80, 10.99], [82, 11.34], [84, 11.56], [86, 11.7], [88, 11.7], [90, 11.51], [92, 11.23], [94, 10.7], [96.05, 9.72]],
+          bottom: [[74.95, 27.7], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [86, 31.59], [88, 31.59], [90, 31.34], [92, 30.81], [94, 30.02], [95.75, 28.94]] },
+        { rect: [370, 250, 235, 190], top: [[74.95, 27.7], [78, 29.39], [80, 30.29], [82, 30.89], [84, 31.34], [85.85, 31.59]],
+          bottom: [[74.8, 42.92], [76, 44.09], [78, 45.43], [80, 46.33], [82, 47.1], [84, 47.54], [85.7, 47.76]] },
+        { rect: [605, 250, 235, 190], top: [[85.85, 31.59], [88, 31.59], [90, 31.34], [92, 30.81], [94, 30.02], [95.6, 29.05]],
+          bottom: [[85.7, 47.76], [88, 47.54], [90, 47.13], [92, 46.51], [94, 45.43], [95.15, 44.62]] },
+      ],
+      // placeholders until the real adverts are in: swap these for the campaigns
+      ads: [
+        { img: 'foden-couture.jpg', k: 'The Couture Club', t: 'Phil Foden', p: "At The Couture Club, the menswear didn't move until footballers posted it. Then it sold out.", link: ['Read the idea', '../thinking/idols-sell-influencers-inform/'] },
+        { img: 'yamal-couture.jpg', k: 'The Couture Club', t: 'Lamine Yamal', p: "Lamine Yamal in a Couture Club twinset, on the brand's own feed.", link: ['See who else', '../#company'] },
+        { img: 'man-city-couture.jpg', k: 'The Couture Club × Man City', t: 'Fashion meets football', p: 'Carrying The Couture Club into the Manchester City training ground.', link: ['See the record', '../#record'] },
+        { video: 'tv.mp4', poster: 'tv.jpg', k: 'On screen', t: 'The reel' },
+        { img: 'radio.jpg', k: 'Podcasts · radio', t: 'On the mic', p: 'Sport, fashion and culture, and why fans fall for stories, not fixtures.', link: ['Invite me on', '../book/?for=podcast'] },
+        { img: 'padel-tournament.jpg', k: 'The format is the product', t: 'Padel', p: 'Padel took tennis, shrank the court and put the walls in play.', link: ['Read the idea', '../thinking/the-side-door/'] },
+      ] },
+    things: [
+      { at: [52.8, 43.4], label: 'The cab', k: 'Book Matt', t: 'Where to?',
+        p: 'Podcasts, talks, panels, brand collaborations and press comment all start here.', link: ['Book Matt', '../book/'] },
+      { at: [11.6, 80], label: 'The news stand', k: 'In the press', t: 'On the stand',
+        p: "What's been written about the work, and about 80 Four, the agency I co-founded.", link: ['Read the press', '../#press'] },
+      { at: [16, 42], label: 'The shop window', k: 'The Couture Club', t: 'In the window',
+        p: "At The Couture Club, influencers sold the womenswear. The menswear didn't move until footballers posted it. Then it sold out.",
+        stat: ['+600%', 'Reach, with Molly-Mae Hague & Phil Foden'], photo: ['foden-couture.jpg', 'Phil Foden in The Couture Club store'], link: ['Read the idea', '../thinking/idols-sell-influencers-inform/'] },
+      { at: [48.6, 86.4], label: 'The guitar', k: 'Music × gaming', t: 'A song you have to find',
+        p: 'Central Cee hid a new song on GTA VI\'s radio for fans to find. Music is one of the side doors into sport.', link: ['Read the play', '../writing/central-cee-gta-vi/'] },
+      { at: [67.4, 53.6], label: 'The bus', k: 'Speaking', t: 'Next stop',
+        p: 'Talks and panels on how sport finds its next fans.', link: ['See the talks', '../speaking/'] },
+    ] },
+];
 
 // The places, in the order Explore lists them. `name` and `place` make the line in the header. The one marked `hub` is the
 // jet: from it you choose where to land. A new place is another entry here.
@@ -187,4 +230,5 @@ export const LOCATIONS = [
   { id: 'jet', name: 'The jet', place: 'In the air', hub: true, rooms: JET },
   { id: 'miami', name: 'The villa', place: 'Miami', rooms: MIAMI },
   { id: 'monaco', name: 'The yacht', place: 'Monaco', rooms: MONACO },
+  { id: 'piccadilly', name: 'The lights', place: 'Piccadilly Circus', rooms: PICCADILLY },
 ];

@@ -200,3 +200,11 @@ html.wd-exploring .wd-music { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wd-show { transition: none; } }
 .wd-show-hint .wd-coarse { display: none; } @media (pointer: coarse) { .wd-show-hint .wd-coarse { display: inline; } .wd-show-hint .wd-fine { display: none; } }
+
+/* ---- the board: a wall of advertising screens. One canvas lies over the building and is painted with the adverts; the
+   buttons over it are the shapes of the screens, for tapping. ---- */
+.wd-board { position: absolute; pointer-events: none; opacity: 0; transition: opacity 1.2s ease .6s; filter: brightness(1.06) contrast(1.05) saturate(1.1); }
+.wd-in .wd-board { opacity: 1; }
+.wd-panel { all: unset; position: absolute; cursor: pointer; transition: background-color .3s ease; }
+.wd-panel:hover, .wd-panel:focus-visible { background: rgb(255 255 255 / .12); } .wd-panel.open { background: rgb(255 255 255 / .16); }
+@media (prefers-reduced-motion: reduce) { .wd-board, .wd-panel { transition: none; } }
