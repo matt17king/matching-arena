@@ -36,8 +36,8 @@ const rooms = ROOMS.map((r, i) => {
    the strips join up into one picture; for a takeover they are shifted further, so the whole board joins up into one. */
 function buildBoard(bd, btns) {
   const panels = bd.panels.map((pn, k) => {
-    const n = pn.top ? Math.max(4, Math.round(pn.rect[2] / 45)) : 1, [, , w, h] = pn.rect, sw = w / n, strips = [];
-    for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'wd-strip'; s.style.width = (sw + 0.6) + 'px'; s.style.height = h + 'px'; btns[k].append(s); strips.push(s); }
+    const n = pn.top ? Math.max(8, Math.round(pn.rect[2] / 24)) : 1, [, , w, h] = pn.rect, sw = w / n, strips = [];
+    for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'wd-strip'; s.style.width = (sw + 1.6) + 'px'; s.style.height = h + 'px'; btns[k].append(s); strips.push(s); }
     return { ...pn, b: btns[k], n, sw, strips, ad: -1 };
   });
   return { ...bd, panels, on: false, timer: 0, step: 0, next: 0, took: -1 };
@@ -53,8 +53,10 @@ const adSrc = a => (a.img ? `../photos/${a.img}` : `../video/${a.poster}`);
 // put an advert on a panel. `whole` lays it across the entire board (a takeover); otherwise it fills this panel alone.
 function setAd(w, pn, idx, how, whole, delay = 0) {
   const a = w.ads[idx], [x, y, pw_, ph_] = pn.rect; pn.ad = whole ? -2 : idx; pn.shows = idx;
+  if (pn.n > 1 && how === 'slide') how = 'rise';   // on a curved panel a sideways wipe would run strip by strip: it ripples upwards instead
+  const lag = whole ? 0.5 / pn.n : how === 'rise' || how === 'drop' ? 0.45 / pn.n : 0;
   pn.strips.forEach((s, i) => {
-    const l = document.createElement('i'); l.className = 'wd-ad' + (how ? ' ' + how : ''); l.style.animationDelay = (delay + i * (whole ? 0.035 : 0.02)).toFixed(3) + 's';
+    const l = document.createElement('i'); l.className = 'wd-ad' + (how ? ' ' + how : ''); l.style.animationDelay = (delay + i * lag).toFixed(3) + 's';
     const im = new Image(); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = adSrc(a);
     if (whole) { im.style.width = w.size[0] + 'px'; im.style.height = w.size[1] + 'px'; im.style.left = -(x + i * pn.sw) + 'px'; im.style.top = -y + 'px'; }
     else { im.style.width = pw_ + 'px'; im.style.height = ph_ + 'px'; im.style.left = -(i * pn.sw) + 'px'; im.style.top = '0'; }
@@ -176,7 +178,7 @@ function fit() {
   if (W < 2 || H < 2) return;   // not laid out yet: wait for the next measure rather than size the picture to nothing
   const s = Math.max(W / IW, H / IH); pw = IW * s; ph = IH * s;
   rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph]));
-    if (r.wall) for (const pn of r.wall.panels) pn.strips.forEach((s, i) => (s.style.transform = pin(stripQuad(pn, i).map(([x, y]) => [x / 100 * pw, y / 100 * ph]), pn.sw + 0.6, pn.rect[3]))); });
+    if (r.wall) for (const pn of r.wall.panels) pn.strips.forEach((s, i) => (s.style.transform = pin(stripQuad(pn, i).map(([x, y]) => [x / 100 * pw, y / 100 * ph]), pn.sw + 1.6, pn.rect[3]))); });
   root.classList.toggle('wd-pan', pw - W > 24 || ph - H > 24); root.classList.toggle('wd-far', pw > W * 1.3);
 }
 // The picture is sized from the screen, so it has to be measured again whenever the screen's size settles. Phones do not
