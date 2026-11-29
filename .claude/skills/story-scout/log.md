@@ -2,6 +2,12 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-29 (extra, culture not football)
+- Suggested 1: GTA VI: The Album deluxe, 23 surprise tracks led by Travis Scott (23 Nov) and the Vice City blimp: a game launched like an album
+- Suggested 2: Sillybandz fakes its own closure for Black Friday, then apologises (28 Nov): the fake-goodbye trend backfiring
+- Suggested 3: KitKat "Kit=Code" counts = signs in developers' code and tells them to take a break (week of 23 Nov)
+- Runner-up: Lisa of Blackpink headlining Fortnite Festival (29 Nov, date unconfirmed); Scott Pilgrim in Fortnite (29 Nov)
+
 ## 2026-11-29 (morning run)
 - Suggested 1: FC Cincinnati fans' tifo for Fiona, the city zoo's hippo, before a playoff win over Nashville (28 Nov; she died 19 Nov)
 - Suggested 2: Arsenal's fan-led tifo v Man City: 200kg, hung from the Emirates roof, the dig at City dropped (match today, 29 Nov; write after it's seen)
