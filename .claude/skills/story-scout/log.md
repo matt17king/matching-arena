@@ -2,6 +2,26 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-29 (extra, fashion)
+- Suggested 1: Palace x Burberry tennis collection (November; streetwear and luxury meet on court)
+- Suggested 2: Louis Vuitton's athlete roster: Alysa Liu joins Alcaraz, Wembanyama, Horigome, Wang Chuqin (luxury buys sport, not date-checked). Picked, written 29 Nov
+- Suggested 3: Halfdays x Guest in Residence (Gigi Hadid's label) ski collab sold out; Halfdays planning an athlete programme
+- Runner-up: Stine Goya x Umbro 90s capsule; C.P. Company x Roa Hiking; A$AP Rocky x PUMA Suede '94 sold through (12 Nov); Kallmeyer outfits World Team Tennis
+- Rejected by Matt: Sillybandz, GTA VI deluxe album, KitKat Kit=Code
+
+## 2026-11-29 (extra, culture not football)
+- Suggested 1: GTA VI: The Album deluxe, 23 surprise tracks led by Travis Scott (23 Nov) and the Vice City blimp: a game launched like an album
+- Suggested 2: Sillybandz fakes its own closure for Black Friday, then apologises (28 Nov): the fake-goodbye trend backfiring
+- Suggested 3: KitKat "Kit=Code" counts = signs in developers' code and tells them to take a break (week of 23 Nov)
+- Runner-up: Lisa of Blackpink headlining Fortnite Festival (29 Nov, date unconfirmed); Scott Pilgrim in Fortnite (29 Nov)
+
+## 2026-11-29 (morning run)
+- Suggested 1: FC Cincinnati fans' tifo for Fiona, the city zoo's hippo, before a playoff win over Nashville (28 Nov; she died 19 Nov)
+- Suggested 2: Arsenal's fan-led tifo v Man City: 200kg, hung from the Emirates roof, the dig at City dropped (match today, 29 Nov; write after it's seen)
+- Suggested 3: Aston Villa's Christmas film with Unai Emery and "Aston" the bear, sold as a toy (26 Nov)
+- Runner-up: FURIA Novorizontino (still unpicked, 26 Nov)
+- Avoided: Besiktas fans' banner and clashes in Georgia (political)
+
 ## 2026-11-28 (evening run, second of the day)
 - Nothing new worth a piece. FURIA Novorizontino still the lead (second source: Esports Charts; club keeps football control)
 - Noted: SV Wehen Wiesbaden fan-designed 100th anniversary kit with Errea, debuts 29 Nov; Umbro x G2 Esports collection (18 Nov, older)
