@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-29 (morning run)
+- Suggested 1: FC Cincinnati fans' tifo for Fiona, the city zoo's hippo, before a playoff win over Nashville (28 Nov; she died 19 Nov)
+- Suggested 2: Arsenal's fan-led tifo v Man City: 200kg, hung from the Emirates roof, the dig at City dropped (match today, 29 Nov; write after it's seen)
+- Suggested 3: Aston Villa's Christmas film with Unai Emery and "Aston" the bear, sold as a toy (26 Nov)
+- Runner-up: FURIA Novorizontino (still unpicked, 26 Nov)
+- Avoided: Besiktas fans' banner and clashes in Georgia (political)
+
 ## 2026-11-28 (evening run, second of the day)
 - Nothing new worth a piece. FURIA Novorizontino still the lead (second source: Esports Charts; club keeps football control)
 - Noted: SV Wehen Wiesbaden fan-designed 100th anniversary kit with Errea, debuts 29 Nov; Umbro x G2 Esports collection (18 Nov, older)
