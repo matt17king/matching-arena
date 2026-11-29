@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-29 (extra, fashion)
+- Suggested 1: Palace x Burberry tennis collection (November; streetwear and luxury meet on court)
+- Suggested 2: Louis Vuitton's athlete roster: Alysa Liu joins Alcaraz, Wembanyama, Horigome, Wang Chuqin (luxury buys sport, not date-checked)
+- Suggested 3: Halfdays x Guest in Residence (Gigi Hadid's label) ski collab sold out; Halfdays planning an athlete programme
+- Runner-up: Stine Goya x Umbro 90s capsule; C.P. Company x Roa Hiking; A$AP Rocky x PUMA Suede '94 sold through (12 Nov); Kallmeyer outfits World Team Tennis
+- Rejected by Matt: Sillybandz, GTA VI deluxe album, KitKat Kit=Code
+
 ## 2026-11-29 (extra, culture not football)
 - Suggested 1: GTA VI: The Album deluxe, 23 surprise tracks led by Travis Scott (23 Nov) and the Vice City blimp: a game launched like an album
 - Suggested 2: Sillybandz fakes its own closure for Black Friday, then apologises (28 Nov): the fake-goodbye trend backfiring
