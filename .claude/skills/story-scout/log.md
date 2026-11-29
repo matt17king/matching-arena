@@ -4,7 +4,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-11-29 (extra, fashion)
 - Suggested 1: Palace x Burberry tennis collection (November; streetwear and luxury meet on court)
-- Suggested 2: Louis Vuitton's athlete roster: Alysa Liu joins Alcaraz, Wembanyama, Horigome, Wang Chuqin (luxury buys sport, not date-checked)
+- Suggested 2: Louis Vuitton's athlete roster: Alysa Liu joins Alcaraz, Wembanyama, Horigome, Wang Chuqin (luxury buys sport, not date-checked). Picked, written 29 Nov
 - Suggested 3: Halfdays x Guest in Residence (Gigi Hadid's label) ski collab sold out; Halfdays planning an athlete programme
 - Runner-up: Stine Goya x Umbro 90s capsule; C.P. Company x Roa Hiking; A$AP Rocky x PUMA Suede '94 sold through (12 Nov); Kallmeyer outfits World Team Tennis
 - Rejected by Matt: Sillybandz, GTA VI deluxe album, KitKat Kit=Code
