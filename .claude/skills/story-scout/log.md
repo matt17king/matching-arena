@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-11-30 (morning run)
+- Suggested 1: adidas x Marvel: Doctor Doom and Ant-Man basketball shoes on Anthony Edwards' signature model; Fantastic Four pair by prize draw only (23 Nov)
+- Suggested 2: Abu Dhabi Grand Prix as a four-night festival: J-Lo, Imagine Dragons, Kings of Leon, Lewis Capaldi, Bocelli, concerts included in the race ticket (3-6 Dec)
+- Suggested 3: Netflix puts a Tyson Fury documentary out two weeks before it streams Fury v Joshua live (doc 27 Nov, fight 11 Dec, Cardiff). Picked, written 30 Nov
+- Runner-up: Arsenal's fan-led tifo v Man City (29 Nov): no post-match coverage found yet
+- Runner-up: FURIA Novorizontino (26 Nov, still unpicked)
+
 ## 2026-11-29 (extra, fashion)
 - Suggested 1: Palace x Burberry tennis collection (November; streetwear and luxury meet on court)
 - Suggested 2: Louis Vuitton's athlete roster: Alysa Liu joins Alcaraz, Wembanyama, Horigome, Wang Chuqin (luxury buys sport, not date-checked). Picked, written 29 Nov
