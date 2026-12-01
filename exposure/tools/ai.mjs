@@ -11,8 +11,8 @@ const pad = n => String(n).padStart(2, '0');
 
 /* ---------- what Matt does. `id` is the anchor on the services page. */
 const SERVICES = [
-  { id: 'websites', n: '01', name: 'Websites', line: 'Personal brands, portfolios and business sites people remember.',
-    p: 'Most websites look the same. I design and build ones that move, tell a story and make people want to work with you: personal brand sites, portfolios, and full business sites with articles, bookings and a shop window for your work. My own is the proof.',
+  { id: 'websites', n: '01', name: 'Websites', line: 'I make your website your favourite website.',
+    p: 'I make your website your favourite website. Most look the same. I design and build ones that move, tell a story and make people want to work with you: personal brand sites, portfolios, and full business sites with articles, bookings and a shop window for your work. My own is the proof.',
     get: ['Design and build, start to finish', 'Fast on phones, easy to find on Google', 'A private link to watch it take shape', 'Yours to own, with no monthly platform fee from me'],
     good: 'Founders, personal brands, agencies, clubs and anyone whose site no longer looks like them.' },
   { id: 'systems', n: '02', name: 'Systems', line: 'Better than the spreadsheet everyone is scared to touch.',
