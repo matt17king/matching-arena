@@ -2,6 +2,12 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-01 (morning run)
+- Suggested 1: Man City's C.P. Company kit goes on sale with a different crest from the one the players wore (UEFA rule; on sale 1 Dec; fan criticism). Follow-up to the 26 Nov piece
+- Suggested 2: Spotify Wrapped 2026 teased 30 Nov, expected 2 Dec: what sport can learn from a year-in-review people share for free
+- Suggested 3: Sports brands signing music stars: Gymshark x Megan Thee Stallion, PUMA x CA7RIEL & Paco Amoroso (trend piece, older)
+- Still unpicked: Abu Dhabi GP as a four-night festival (3-6 Dec); FURIA Novorizontino
+
 ## 2026-11-30 (morning run)
 - Suggested 1: adidas x Marvel: Doctor Doom and Ant-Man basketball shoes on Anthony Edwards' signature model; Fantastic Four pair by prize draw only (23 Nov)
 - Suggested 2: Abu Dhabi Grand Prix as a four-night festival: J-Lo, Imagine Dragons, Kings of Leon, Lewis Capaldi, Bocelli, concerts included in the race ticket (3-6 Dec)
