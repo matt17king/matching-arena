@@ -85,16 +85,16 @@ const CASES = [
 const LIVE = CASES.filter(c => !c.soon);
 
 const STEPS = [
-  ['Talk', 'A half-hour call. You tell me what\'s slow, what\'s missing or what you wish existed. No jargon needed.'],
-  ['Blueprint', 'I send back one page: what I\'d build, what it will do for you, how long it takes and what it costs.'],
-  ['Build', 'You get a private link on day one and watch it take shape. You say what to change; I change it.'],
-  ['Launch', 'It goes live when you say "go". Then I hand over everything, show your team how it works and stay on call.'],
+  ['Talk', 'Half an hour. Tell me what\'s slow, missing or annoying.'],
+  ['Plan', 'One page back: what I\'d build, how long, how much.'],
+  ['Build', 'You get a private link and watch it take shape.'],
+  ['Launch', 'It goes live when you say go. I show your team how it works.'],
 ];
 const PRINCIPLES = [
-  ['Plain words', 'If I can\'t explain it simply, it isn\'t ready. You\'ll never need a glossary to work with me.'],
-  ['See it before it\'s live', 'Everything is built on a private link first. Nothing reaches your customers until you\'ve approved it.'],
-  ['People stay in charge', 'AI does the legwork. A person makes the call. Every tool I build keeps a human hand on the final step.'],
-  ['Yours to keep', 'You own what I build: the code, the content and the accounts. No lock-in, no hostage-taking.'],
+  ['Plain English', 'If I can\'t explain it simply, it isn\'t ready.'],
+  ['See it first', 'You watch it being built on a private link. Nothing goes live until you say so.'],
+  ['You stay in charge', 'AI does the legwork. A person makes the call.'],
+  ['Yours to keep', 'You own everything I build. No lock-in.'],
 ];
 const FAQ = [
   ['Do I need to understand AI to work with you?', 'No. You need to know your business and what you want to be better. I handle the rest and explain it in plain words.'],
@@ -189,6 +189,31 @@ const VISUAL = {
     <div class="sl s1"><p class="mono">Q4 review</p><b>The year<br>in <em>numbers.</em></b><span>Prepared for the board</span></div></div>`,
   advice: `<div class="plan" role="img" aria-label="A one-page plan listing three places AI will pay off first"><p class="mono">One page · your business</p><h4>Where AI pays off first</h4>${[['1', 'The Monday report, built by hand', '6 hrs a week'], ['2', 'First drafts of every campaign email', '2 days faster'], ['3', 'Answering the same ten questions', 'Always on']].map(([n, t, v]) => `<div><b>${n}</b><span>${t}</span><span>${v}</span></div>`).join('')}</div>`,
 };
+/* ---------- the home page's small pieces */
+// what's slowing you down? -> what you need, in plain English, with a real example. [problem, answer, what it is, example, service id, link]
+const PICK = [
+  ['My website doesn\'t look like us', 'A website people remember', 'I design it and build it. You watch it take shape on a private link, and it goes live when you say so.', 'bymattking.com, my own site. Designed and built with AI, start to finish.', 'websites', 'work/bymattking/', 'See the case study'],
+  ['We run everything on spreadsheets', 'A proper system', 'Your spreadsheet becomes one clean screen. It does the sums and flags what needs attention. Built once, with nothing to pay each time you use it.', 'Kitbag. A marketing team\'s weekly emails, posts and banners, made in minutes.', 'systems', 'work/kitbag/', 'See the case study'],
+  ['We do the same task every week', 'An AI helper that does it for you', 'A helper with one job. It does the legwork overnight, shows you where it got its facts, and waits for you to approve it.', 'The story scout. Every morning at 07:42 it finds three stories and checks its own facts.', 'agents', 'work/story-scout/', 'See the case study'],
+  ['We need more pictures and content', 'Campaign imagery, without the shoot', 'Product and campaign pictures made with AI, directed like a real shoot, so twenty pictures look like one set.', 'The virtual world. Eleven rooms, all made with AI, all in one look.', 'imagery', 'work/virtual-world/', 'See the case study'],
+  ['We pay for AI and barely use it', 'Teaching and setup', 'I show your team how to use it properly, then set it up to know your brand and your way of working, so it gets things right first time.', 'It\'s how I work myself, and how one person does the work of a team.', 'advice', 'services/#advice', 'How it works'],
+  ['Honestly? I don\'t know', 'A half-hour chat', 'Tell me what\'s slow, annoying or missing. I\'ll tell you, in plain English, whether AI can help and what I\'d build. No jargon. No pressure.', 'Most people start here.', null, 'contact/', 'Start the conversation'],
+];
+// the words people are afraid to ask about
+const WORDS = [
+  ['AI', 'Software you can talk to in normal words. It can read, write, sort, design and build.'],
+  ['AI agent', 'A helper with one job. It gets on with it without being asked each time.'],
+  ['Prompt', 'What you type to ask for something. A good brief, basically.'],
+  ['Automation', 'A job that runs itself. Every morning, every Monday, every time an email arrives.'],
+  ['Built with AI', 'I used AI to make it. Once it\'s made, it runs without AI and costs nothing to use.'],
+  ['Runs on AI', 'It asks an AI service every time it works. That costs a little each time.'],
+];
+// things actually built, small and specific
+const BUILT = [
+  ['Website', 'A personal site with scroll-led pages and 20 articles'], ['3D', 'Trophies and a match ball you can spin in your browser'], ['Interactive', 'Piccadilly Circus, with adverts that rotate and open when tapped'],
+  ['AI helper', 'A morning scout that finds stories and checks its own facts'], ['System', 'An asset creator for emails, social posts and banners'], ['Booking', 'A booking form designed like a boarding pass'],
+  ['Imagery', 'Eleven rooms: a penthouse, a jet, a villa and a yacht'], ['Layout', 'A top-ten article format with a takeaway on every entry'], ['Design', 'A CV, social banners and share images'], ['Film', 'Screen-recorded walk-throughs for social'],
+];
 const OUT = [];
 /* ---------- home */
 OUT.push(['', shell({
@@ -199,60 +224,61 @@ OUT.push(['', shell({
   <img class="hero-pic" src="/photos/about-portrait.webp" srcset="/photos/about-portrait-sm.webp 900w, /photos/about-portrait.webp 1600w" sizes="(max-width: 820px) 120vw, 60vw" width="1600" height="1600" alt="Matt King, in black and white" fetchpriority="high" decoding="async">
   <p class="mono kick" data-rv><i aria-hidden="true"></i>Matt King · AI partner for businesses</p>
   <h1 class="h1" data-w>I build what your business is <em>missing.</em></h1>
-  <p class="lead" data-rv style="--d:.5s">Websites, systems and AI agents, designed and built by one person. Live in days, explained in plain words.</p>
-  <p class="hero-cta" data-rv style="--d:.6s"><a class="btn lg acc" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="work/"><span>See the work</span></a></p>
-  <ul class="hero-facts" data-rv style="--d:.7s">${[['Days, not months', 'From first call to live'], ['A fixed price', 'Agreed before I start'], ['Yours to keep', 'No lock-in, ever']].map(([t, d]) => `<li><b>${t}</b><span class="mono">${d}</span></li>`).join('')}</ul>
+  <p class="lead" data-rv style="--d:.5s">Websites, systems and AI helpers. Built in days. Explained in plain English.</p>
+  <p class="hero-cta" data-rv style="--d:.6s"><a class="btn lg acc" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="#start"><span>Not sure what you need?</span></a></p>
+  <ul class="hero-facts" data-rv style="--d:.7s">${[['Days, not months', 'From first call to live'], ['A fixed price', 'Agreed before I start'], ['No jargon', 'Ever']].map(([t, d]) => `<li><b>${t}</b><span class="mono">${d}</span></li>`).join('')}</ul>
 </section>
 
 <section class="say" data-say aria-label="In short">
   <div class="say-in">
-    <p class="mono kick"><i aria-hidden="true"></i>In short</p>
-    <p class="say-t">Most businesses know AI could help. Few know where to start. I find the place it pays off, build it, and hand it over <em>working.</em></p>
+    <p class="mono kick"><i aria-hidden="true"></i>First things first</p>
+    <p class="say-t">You don't need to understand AI. You need someone who does, and who'll explain it like a <em>normal person.</em></p>
   </div>
 </section>
 
-<div class="tick" aria-hidden="true"><div>${Array(2).fill(['Personal brand sites', 'Portfolios', 'Dashboards', 'AI agents', 'Booking systems', 'Campaign imagery', 'Internal tools', 'Automations', '3D worlds', 'Training']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
+<section class="sec" id="start">
+  ${head('Start here', 'What\'s slowing <em>you down?</em>', 'Pick the one that sounds like you.')}
+  <div class="pick" data-pick data-rv>
+    <div class="pick-q" role="tablist" aria-label="What's slowing you down?">${PICK.map(([q], i) => `<button type="button" role="tab" id="pq-${i}" aria-controls="pa-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="mono">${pad(i + 1)}</span>${esc(q)}</button>`).join('')}</div>
+    <div class="pick-a">${PICK.map(([, ans, what, eg, , href, go], i) => `<div role="tabpanel" id="pa-${i}" aria-labelledby="pq-${i}"${i ? ' hidden' : ''}>
+      <p class="mono">You need</p><h3>${esc(ans)}</h3><p class="pick-w">${esc(what)}</p>
+      <p class="pick-e"><span class="mono">One I made earlier</span>${esc(eg)}</p>
+      <p class="pick-go"><a class="btn acc" href="contact/"><span>Talk to me about this</span><i aria-hidden="true">→</i></a><a class="btn ghost" href="${href}"><span>${go}</span></a></p>
+    </div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec dark" id="words">
+  ${head('AI in plain English', 'Six words, <em>explained.</em>', 'Nobody was born knowing this. If a word isn\'t here, ask me. There are no silly questions.')}
+  <dl class="words">${WORDS.map(([w, d]) => `<div data-rv><dt>${w}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+</section>
 
 <section class="sec" id="what">
-  ${head('What I build', 'Six things, done <em>properly.</em>')}
-  <div class="stack">${SERVICES.map((s, i) => `<article class="card" id="s-${s.id}" style="--n:${i}">
-    <div class="card-t"><p class="card-n" aria-hidden="true">${s.n}</p><h3>${s.name}</h3><p class="card-l">${esc(s.line)}</p><ul>${s.get.slice(0, 3).map(g => `<li>${esc(g)}</li>`).join('')}</ul><a class="btn ghost sm" href="services/#${s.id}"><span>More on ${s.name.toLowerCase().replace('ai ', 'AI ')}</span><i aria-hidden="true">→</i></a></div>
-    <div class="card-v">${VISUAL[s.id]}</div>
-  </article>`).join('')}</div>
+  ${head('What I build', 'Six things. Or the one <em>you invent.</em>', 'If it lives on a screen, I can probably build it.')}
+  <div class="tiles">${SERVICES.map(s => `<a class="tile" href="services/#${s.id}" data-rv><span class="tile-n" aria-hidden="true">${s.n}</span><h3>${s.name}</h3><p>${esc(s.line)}</p><i aria-hidden="true">→</i></a>`).join('')}</div>
+  <div class="see">
+    <div class="see-c" data-rv><p class="mono">See it · Systems</p><h3>Your spreadsheet, <em>grown up.</em></h3>${VISUAL.systems}</div>
+    <div class="see-c" data-rv><p class="mono">See it · AI helpers</p><h3>A night's work, <em>while you sleep.</em></h3>${VISUAL.agents}</div>
+  </div>
 </section>
 
 <section class="sec" id="cost">
-  ${head('Good to know', 'Built with AI. Not <em>billed by AI.</em>', 'A lot of businesses are spending more on AI than they need to. There are two kinds of thing I can build, and knowing the difference saves you money.')}
+  ${head('Good to know', 'Built with AI. Not <em>billed by AI.</em>', 'Two kinds of build. Knowing the difference saves you money.')}
   <div class="two">
-    <div class="two-c a" data-rv>
-      <p class="mono">One-off builds</p>
-      <h3>Made with AI. Runs without it.</h3>
-      <p>I use AI to build it, the way a builder uses power tools. Once it's finished, it works without them. You pay once, and it's free to use from then on.</p>
-      <ul>${['Websites', 'Dashboards and systems', 'Asset creators', 'Presentation templates'].map(t => `<li>${t}</li>`).join('')}</ul>
-      <p class="two-f"><b>£0</b><span class="mono">to run, each time you use it</span></p>
-    </div>
-    <div class="two-c b" data-rv>
-      <p class="mono">AI agents</p>
-      <h3>Thinks for itself, every time.</h3>
-      <p>Some jobs need judgement each time: reading, researching, writing. That means calling an AI service whenever it runs, which costs a little. Worth it when the job needs it, and I'll tell you the cost up front.</p>
-      <ul>${['Research and monitoring', 'First drafts', 'Sorting and answering'].map(t => `<li>${t}</li>`).join('')}</ul>
-      <p class="two-f"><b>Pennies</b><span class="mono">per job, agreed before we start</span></p>
-    </div>
-  </div>
-  <div class="eg" data-rv>
-    <p class="mono kick"><i aria-hidden="true"></i>An example</p>
-    <p class="big">Ask an AI image generator for a matchday banner and it paints a new picture every time. You pay each time, and it might get the badge slightly wrong. <a href="work/kitbag/">Kitbag</a>, which I built, doesn't paint anything. It takes your real photos, logos and fonts and drops them into templates you've already approved. Exact, on brand, and free to make.</p>
+    <div class="two-c a" data-rv><p class="mono">One-off builds</p><h3>Made with AI. Runs without it.</h3><p>Like a builder using power tools. Once it's built, the tools go home.</p><ul>${['Websites', 'Systems', 'Asset creators', 'Decks'].map(t => `<li>${t}</li>`).join('')}</ul><p class="two-f"><b>£0</b><span class="mono">in AI costs to run</span></p></div>
+    <div class="two-c b" data-rv><p class="mono">AI helpers</p><h3>Thinks for itself, every time.</h3><p>For jobs that need judgement: reading, researching, writing. A small cost each time, agreed up front.</p><ul>${['Research', 'First drafts', 'Sorting', 'Answering'].map(t => `<li>${t}</li>`).join('')}</ul><p class="two-f"><b>Pennies</b><span class="mono">per job</span></p></div>
   </div>
 </section>
 
 <section class="sec" id="work">
-  ${head('Selected work', 'Proof, not <em>promises.</em>', 'Every one of these was designed, built and shipped with AI, and checked by a person before it went live.')}
+  ${head('Proof', 'Things I\'ve <em>actually built.</em>', 'Not ideas. Not mock-ups. Live, working, in use.')}
+  <div class="strip" data-rv><div>${BUILT.map(([k, t], i) => `<article><span class="mono">${pad(i + 1)} · ${k}</span><p>${esc(t)}</p></article>`).join('')}</div></div>
   <div class="cases lead-1">${LIVE.slice(0, 3).map((c, i) => caseCard(c, '', i)).join('')}</div>
   <p class="more"><a class="btn ghost" href="work/"><span>All the work</span><i aria-hidden="true">→</i></a></p>
 </section>
 
 <section class="sec dark" id="how">
-  ${head('How it works', 'From a chat to a launch, in <em>four steps.</em>')}
+  ${head('How it works', 'Four steps. <em>That\'s it.</em>')}
   ${steps()}
 </section>
 
@@ -262,16 +288,15 @@ OUT.push(['', shell({
     <div class="me-t">
       <p class="mono kick" data-rv><i aria-hidden="true"></i>About me</p>
       <h2 class="h2" data-w>A marketer who <em>builds.</em></h2>
-      <p class="big" data-rv>I've spent my career in sport and fashion marketing, writing the brief and waiting six weeks for someone to make it. So I learned to build it myself.</p>
-      <p data-rv>Now I build for other businesses, and teach their teams to use AI well. That's why what I make is simple to use and looks the part. I know what a founder, a marketing team or a busy leader needs, because I've been all three. My own site is the proof: I designed and built every part of it with AI.</p>
-      <div class="me-facts" data-rv>${[['Day job', 'Global sports marketing leader'], ['Builds', 'Websites, systems, AI agents, imagery'], ['Works with', 'Founders, brands, agencies, in-house teams'], ['Believes', 'AI is the pit crew, not the driver']].map(([k, v]) => `<div><p class="mono">${k}</p><p>${v}</p></div>`).join('')}</div>
+      <p class="big" data-rv>I spent years writing the brief and waiting six weeks for someone to make it. So I learned to build it myself.</p>
+      <ul class="me-pts" data-rv>${['I\'ve been the client. I know what you actually need.', 'I build with AI every day, not just talk about it.', 'I explain things the way I\'d want them explained to me.'].map(t => `<li>${t}</li>`).join('')}</ul>
       <p class="me-cta" data-rv><a class="btn" href="about/"><span>More about me</span><i aria-hidden="true">→</i></a><a class="btn ghost" href="${MAIN}/"><span>See my other site</span><i aria-hidden="true">↗</i></a></p>
     </div>
   </div>
 </section>
 
 <section class="sec" id="rules">
-  ${head('Working with me', 'Four <em>promises.</em>')}
+  ${head('You\'re in good hands', 'Four <em>promises.</em>')}
   <div class="rules">${PRINCIPLES.map(([t, d]) => `<div data-rv><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </section>`,
 })]);

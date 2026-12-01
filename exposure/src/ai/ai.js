@@ -69,3 +69,10 @@ if (form) {
     } catch { btn.disabled = false; note.textContent = 'That didn\'t send. Please try again in a moment.'; }
   });
 }
+
+/* ---------- what's slowing you down? pick a problem and its answer is shown */
+const pick = $('[data-pick]');
+if (pick) { const tabs = $$('[role="tab"]', pick), panes = $$('[role="tabpanel"]', pick);
+  const go = (i, focus) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); panes.forEach((p, k) => (p.hidden = k !== i)); if (focus) tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => go(i)); t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go((i + d + tabs.length) % tabs.length, true); } }); });
+}
