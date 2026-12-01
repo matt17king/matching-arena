@@ -15,9 +15,9 @@ const SERVICES = [
     p: 'I make your website your favourite website. Most look the same. I design and build ones that move, tell a story and make people want to work with you: personal brand sites, portfolios, and full business sites with articles, bookings and a shop window for your work. My own is the proof.',
     get: ['Design and build, start to finish', 'Fast on phones, easy to find on Google', 'A private link to watch it take shape', 'Yours to own, with no monthly platform fee from me'],
     good: 'Founders, personal brands, agencies, clubs and anyone whose site no longer looks like them.' },
-  { id: 'systems', n: '02', name: 'Systems', line: 'Better than the spreadsheet everyone is scared to touch.',
-    p: 'The tracker with forty tabs. The report someone rebuilds by hand every Monday. I turn them into a proper system: one clean screen your team enjoys opening, that does the sums, flags what needs attention and never breaks when someone sorts a column.',
-    get: ['A working system your team opens in a browser', 'Your existing spreadsheets brought across, nothing lost', 'Dashboards that show what matters at a glance', 'Built around your brand, and how your team already works'],
+  { id: 'systems', n: '02', name: 'Systems', line: 'Built once. Saves time every day. No monthly AI bill.',
+    p: 'The tracker with forty tabs. The report someone rebuilds by hand every Monday. The banners your team resizes one by one. I turn them into a proper system: one clean screen that does the job in a click. I use AI to build it, but it doesn\'t need AI to run, so there is nothing to pay each time you use it.',
+    get: ['A one-off build, with no ongoing AI costs', 'Your existing spreadsheets brought across, nothing lost', 'Dashboards that show what matters at a glance', 'Built around your brand, and how your team already works'],
     good: 'Operations, sales, marketing and finance teams running the business out of spreadsheets.' },
   { id: 'agents', n: '03', name: 'AI agents', line: 'A small team that works nights, with you in charge.',
     p: 'AI agents are assistants with one job each: one researches, one checks the facts, one writes, one finds the pictures. I build them to work together on a schedule, show their sources, and wait for a person to approve anything that goes out.',
@@ -27,10 +27,14 @@ const SERVICES = [
     p: 'Product and campaign imagery, e-commerce shots, headshots, 3D scenes and short films, made with AI and art-directed like a real shoot: a clear brief, a consistent look, and as many rounds as it takes to get it right.',
     get: ['Campaign and e-commerce imagery in your brand\'s look', 'Consistent sets, so twenty pictures feel like one shoot', '3D rooms and objects you can use on the web', 'Short films and moving posters for social'],
     good: 'Brands and e-commerce teams that need more pictures than a shoot budget allows.' },
-  { id: 'advice', n: '05', name: 'Advice and training', line: 'Find where AI helps, and where it doesn\'t.',
-    p: 'A clear look at your business to find the handful of places AI will save real time or make real money, followed by hands-on sessions that get your team using it with confidence.',
-    get: ['A short list of where AI will pay off first', 'Workshops built around your own work', 'Guardrails: what to use it for, and what to keep human', 'Someone to call when the tools change again'],
-    good: 'Leadership teams who know they should be doing something and want a straight answer on what.' },
+  { id: 'decks', n: '05', name: 'Presentations', line: 'Beautiful decks, in a fraction of the time.',
+    p: 'Pitch decks, board updates, proposals and reports that look designed, because they are. I can make them for you, or set your team up so that a rough set of notes becomes a finished, on-brand deck in minutes.',
+    get: ['Decks designed around your brand', 'A master template your whole team can use', 'A set-up that turns notes into slides', 'Charts and numbers that are easy to read'],
+    good: 'Founders pitching, sales teams, and anyone who loses a day a week to PowerPoint.' },
+  { id: 'advice', n: '06', name: 'Teaching and setup', line: 'Use AI better, and stop paying for it badly.',
+    p: 'Most teams are paying for AI and getting a fraction of what it can do. I show your team how to use it properly, and set it up around your business: saved instructions (in Claude these are called skills) that teach it your brand, your tone and your way of working, so it gets things right first time.',
+    get: ['Hands-on sessions built around your own work', 'AI tools set up with your brand, tone and templates', 'A clear view of what you\'re spending, and what to cut', 'Guardrails: what to use it for, and what to keep human'],
+    good: 'Teams who have the tools but aren\'t getting much from them, and leaders who want a straight answer on where to start.' },
 ];
 
 /* ---------- the work. `shots` are pictures in public/ai; `mock` draws one in CSS where there is no picture to show.
@@ -65,14 +69,15 @@ const CASES = [
       'Nothing goes live until a person says so.'],
     facts: [['07:42', 'Every morning'], ['3', 'Ideas, ranked, with sources'], ['1', 'Word to publish: "go"']],
     link: [MAIN + '/writing/', 'Read what it helped make'] },
-  { slug: 'kitbag', name: 'Kitbag', kind: 'Internal tool', year: '2026', services: ['systems'], mock: 'kitbag',
-    line: 'One brief in. Emails, social posts and banners out.',
-    brief: 'A marketing team making the same kinds of assets every week, by hand, across several markets. They needed the routine work to take minutes, and to come out on brand every time.',
-    did: ['One place to write the brief once.',
-      'Separate makers for email, social and banners, each built around the team\'s own templates and tone.',
-      'Outputs ready to check, edit and export, so people stay in charge of what goes out.',
-      'Built alongside the team who use it, and shaped by what they asked for.'],
-    facts: [['3', 'Makers: email, social, banners'], ['1', 'Brief to start them all'], ['100%', 'Checked by a person before it ships']],
+  { slug: 'kitbag', name: 'Kitbag', kind: 'Asset creator', year: '2026', services: ['systems'], mock: 'kitbag',
+    line: 'On-brand emails, social posts and banners in minutes, with no AI bill.',
+    brief: 'A marketing team was making the same kinds of assets every week, by hand, across several markets. They needed the routine work to take minutes and come out on brand every time, without paying an AI service for every image.',
+    did: ['Kitbag is an asset creator, not an AI image generator. The difference matters.',
+      'An AI image generator paints a brand new picture every time you ask. It costs money each time, and it can get things wrong: a badge that\'s slightly off, a face that isn\'t quite right.',
+      'Kitbag doesn\'t paint anything. It takes the team\'s real photos, logos and fonts and places them into templates that are already approved. Think of a very fast designer who only ever uses your brand kit.',
+      'I used AI to build it. It doesn\'t use AI to run. So every asset is exact, on brand, and free to make.',
+      'One brief in; emails, social posts and banners out, ready to check and export.'],
+    facts: [['£0', 'AI cost per asset'], ['3', 'Makers: email, social, banners'], ['100%', 'Real brand assets, nothing invented']],
     note: 'Built for an in-house marketing team. Details kept private.' },
   { slug: 'the-dugout', name: 'The Dugout', kind: 'Coming soon', year: '', soon: true, line: 'Case study on its way.' },
   { slug: 'higher-highs-academy', name: 'Higher Highs Academy', kind: 'Coming soon', year: '', soon: true, line: 'Case study on its way.' },
@@ -96,6 +101,8 @@ const FAQ = [
   ['How long does a project take?', 'Most take days or weeks, not months. A landing page can be live within a week; a tool or a full site usually takes two to four.'],
   ['Will my team be able to use it?', 'Yes. I build for the people who will use it, test it with them, and run a hands-on session before I hand it over.'],
   ['Is it safe to use AI with our information?', 'I set clear rules at the start about what goes into which tool, keep sensitive material out of public services, and build approval steps into anything that publishes.'],
+  ['Will I be paying for AI every month?', 'Only if what you need calls for it. Much of what I build is made with AI but doesn\'t need AI to run: a website, a dashboard, an asset creator. Those are one-off builds with nothing to pay each time you use them. AI agents do have a running cost, and I\'ll tell you what it is before we start.'],
+  ['What\'s the difference between "built with AI" and "runs on AI"?', 'Built with AI means I used AI to make it, the way a builder uses power tools. Once it\'s finished, it works without them. Runs on AI means it calls an AI service every time it does its job, which costs a little each time. I\'ll always recommend the first when it does the job.'],
   ['What does it cost?', 'It depends on the size of the job. After our first call you get a fixed price on one page, before any work starts.'],
   ['What if we only want advice?', 'That\'s fine. A short review and a workshop is often the best first step, and you can decide what to build afterwards.'],
 ];
@@ -176,6 +183,10 @@ const VISUAL = {
   agents: `<div class="ag" data-agents><div class="ag-team">${[['Researcher', 'a'], ['Checker', 'b'], ['Writer', 'c'], ['Designer', 'd']].map(([n, k], i) => `<div class="ag-c ${k}" data-ag="${i}"><p class="mono"><i aria-hidden="true"></i>${n}</p></div>`).join('')}</div>
     <div class="ag-side"><div class="ag-log mono" data-ag-log aria-hidden="true"></div><p class="ag-you"><span class="mono">You</span><b data-ag-you>Asleep</b></p></div></div>`,
   imagery: `<div class="duo">${frame(pic('world-living', 'An AI-made penthouse living room'), 'Made with AI')}${frame(pic('world-piccadilly', 'An AI-made Piccadilly Circus at dusk'))}</div>`,
+  decks: `<div class="deck" role="img" aria-label="Three presentation slides fanned out: a title slide, a chart and a big number">
+    <div class="sl s3"><p class="mono">Results</p><b>+41%</b><span>Online sales</span></div>
+    <div class="sl s2"><p class="mono">Growth</p><div class="bars">${[30, 46, 40, 64, 58, 86].map(h => `<i style="height:${h}%"></i>`).join('')}</div></div>
+    <div class="sl s1"><p class="mono">Q4 review</p><b>The year<br>in <em>numbers.</em></b><span>Prepared for the board</span></div></div>`,
   advice: `<div class="plan" role="img" aria-label="A one-page plan listing three places AI will pay off first"><p class="mono">One page · your business</p><h4>Where AI pays off first</h4>${[['1', 'The Monday report, built by hand', '6 hrs a week'], ['2', 'First drafts of every campaign email', '2 days faster'], ['3', 'Answering the same ten questions', 'Always on']].map(([n, t, v]) => `<div><b>${n}</b><span>${t}</span><span>${v}</span></div>`).join('')}</div>`,
 };
 const OUT = [];
@@ -203,11 +214,35 @@ OUT.push(['', shell({
 <div class="tick" aria-hidden="true"><div>${Array(2).fill(['Personal brand sites', 'Portfolios', 'Dashboards', 'AI agents', 'Booking systems', 'Campaign imagery', 'Internal tools', 'Automations', '3D worlds', 'Training']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
 
 <section class="sec" id="what">
-  ${head('What I build', 'Five things, done <em>properly.</em>')}
+  ${head('What I build', 'Six things, done <em>properly.</em>')}
   <div class="stack">${SERVICES.map((s, i) => `<article class="card" id="s-${s.id}" style="--n:${i}">
     <div class="card-t"><p class="card-n" aria-hidden="true">${s.n}</p><h3>${s.name}</h3><p class="card-l">${esc(s.line)}</p><ul>${s.get.slice(0, 3).map(g => `<li>${esc(g)}</li>`).join('')}</ul><a class="btn ghost sm" href="services/#${s.id}"><span>More on ${s.name.toLowerCase().replace('ai ', 'AI ')}</span><i aria-hidden="true">→</i></a></div>
     <div class="card-v">${VISUAL[s.id]}</div>
   </article>`).join('')}</div>
+</section>
+
+<section class="sec" id="cost">
+  ${head('Good to know', 'Built with AI. Not <em>billed by AI.</em>', 'A lot of businesses are spending more on AI than they need to. There are two kinds of thing I can build, and knowing the difference saves you money.')}
+  <div class="two">
+    <div class="two-c a" data-rv>
+      <p class="mono">One-off builds</p>
+      <h3>Made with AI. Runs without it.</h3>
+      <p>I use AI to build it, the way a builder uses power tools. Once it's finished, it works without them. You pay once, and it's free to use from then on.</p>
+      <ul>${['Websites', 'Dashboards and systems', 'Asset creators', 'Presentation templates'].map(t => `<li>${t}</li>`).join('')}</ul>
+      <p class="two-f"><b>£0</b><span class="mono">to run, each time you use it</span></p>
+    </div>
+    <div class="two-c b" data-rv>
+      <p class="mono">AI agents</p>
+      <h3>Thinks for itself, every time.</h3>
+      <p>Some jobs need judgement each time: reading, researching, writing. That means calling an AI service whenever it runs, which costs a little. Worth it when the job needs it, and I'll tell you the cost up front.</p>
+      <ul>${['Research and monitoring', 'First drafts', 'Sorting and answering'].map(t => `<li>${t}</li>`).join('')}</ul>
+      <p class="two-f"><b>Pennies</b><span class="mono">per job, agreed before we start</span></p>
+    </div>
+  </div>
+  <div class="eg" data-rv>
+    <p class="mono kick"><i aria-hidden="true"></i>An example</p>
+    <p class="big">Ask an AI image generator for a matchday banner and it paints a new picture every time. You pay each time, and it might get the badge slightly wrong. <a href="work/kitbag/">Kitbag</a>, which I built, doesn't paint anything. It takes your real photos, logos and fonts and drops them into templates you've already approved. Exact, on brand, and free to make.</p>
+  </div>
 </section>
 
 <section class="sec" id="work">
@@ -228,7 +263,7 @@ OUT.push(['', shell({
       <p class="mono kick" data-rv><i aria-hidden="true"></i>About me</p>
       <h2 class="h2" data-w>A marketer who <em>builds.</em></h2>
       <p class="big" data-rv>I've spent my career in sport and fashion marketing, writing the brief and waiting six weeks for someone to make it. So I learned to build it myself.</p>
-      <p data-rv>That's why what I make is simple to use and looks the part. I know what a founder, a marketing team or a busy leader needs, because I've been all three. My own site is the proof: I designed and built every part of it with AI.</p>
+      <p data-rv>Now I build for other businesses, and teach their teams to use AI well. That's why what I make is simple to use and looks the part. I know what a founder, a marketing team or a busy leader needs, because I've been all three. My own site is the proof: I designed and built every part of it with AI.</p>
       <div class="me-facts" data-rv>${[['Day job', 'Global sports marketing leader'], ['Builds', 'Websites, systems, AI agents, imagery'], ['Works with', 'Founders, brands, agencies, in-house teams'], ['Believes', 'AI is the pit crew, not the driver']].map(([k, v]) => `<div><p class="mono">${k}</p><p>${v}</p></div>`).join('')}</div>
       <p class="me-cta" data-rv><a class="btn" href="about/"><span>More about me</span><i aria-hidden="true">→</i></a><a class="btn ghost" href="${MAIN}/"><span>See my other site</span><i aria-hidden="true">↗</i></a></p>
     </div>
@@ -280,7 +315,7 @@ LIVE.forEach((c, i) => {
 /* ---------- services */
 OUT.push(['services', shell({
   path: 'services', title: 'Services: what Matt King builds with AI', desc: 'Websites, internal tools, automations, AI imagery and film, and advice and training for businesses, from Matt King.',
-  body: `<section class="pg-hero"><p class="mono kick" data-rv><i aria-hidden="true"></i>Services</p><h1 class="h1" data-w>What I can <em>build for you.</em></h1><p class="lead" data-rv>Five things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
+  body: `<section class="pg-hero"><p class="mono kick" data-rv><i aria-hidden="true"></i>Services</p><h1 class="h1" data-w>What I can <em>build for you.</em></h1><p class="lead" data-rv>Six things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
   <nav class="jump mono" aria-label="Services" data-rv>${SERVICES.map(s => `<a href="#${s.id}">${s.n} ${s.name}</a>`).join('')}</nav></section>
 ${SERVICES.map((s, i) => `<section class="sec svc-d${i % 2 ? ' alt' : ''}" id="${s.id}">
   <div class="svc-d-l"><p class="svc-d-n" aria-hidden="true">${s.n}</p><h2 class="h2">${s.name}</h2><p class="lead">${esc(s.line)}</p></div>

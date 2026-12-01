@@ -197,3 +197,19 @@ summary i { position: relative; width: 16px; height: 16px; flex: none; } summary
   .case-side dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .case-side dt { font-size: 30px; } .me-pic { aspect-ratio: 4 / 4.4; } .pg-hero.face { min-height: 0; padding-top: calc(var(--hd) + 44svh); }
 }
 @media (prefers-reduced-motion: reduce) { .js [data-rv], .js [data-w] .w > span { opacity: 1; transform: none; transition: none; } .tick > div, .hero-pic { animation: none; } .say { height: auto; } .say-in { position: static; height: auto; padding-block: 16vh; } .say-t .sw { opacity: 1; } .card { position: relative; top: auto; } }
+
+/* two kinds of build, side by side */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.two-c { display: grid; gap: 16px; align-content: start; padding: clamp(24px, 3.4vw, 52px); border-radius: clamp(22px, 2.6vw, 40px); border: 1px solid var(--line); background: var(--bg-2); }
+.two-c.a { background: var(--acc); border-color: var(--acc); color: rgb(0 0 0 / .78); } .two-c > .mono { color: var(--acc); } .two-c.a > .mono { color: #000; }
+.two-c h3 { font: 600 clamp(28px, 3.2vw, 56px)/.96 var(--disp); letter-spacing: -.045em; color: var(--ink); text-wrap: balance; } .two-c.a h3 { color: #000; } .two-c > p:not(.mono):not(.two-f) { font-size: 18px; max-width: 44ch; }
+.two-c ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .two-c li { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink); font-size: 15px; } .two-c.a li { border-color: rgb(0 0 0 / .3); color: #000; }
+.two-f { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line-2); } .two-c.a .two-f { border-color: rgb(0 0 0 / .25); } .two-f b { font: 600 clamp(44px, 5vw, 88px)/.86 var(--disp); letter-spacing: -.05em; color: var(--ink); } .two-c.a .two-f b { color: #000; } .two-f .mono { color: var(--mute); } .two-c.a .two-f .mono { color: rgb(0 0 0 / .6); }
+.eg { display: grid; gap: 16px; padding: clamp(22px, 3vw, 44px); border-radius: clamp(22px, 2.6vw, 40px); border: 1px dashed var(--line-2); max-width: 1100px; }
+/* presentations: three slides, fanned */
+.deck { position: relative; aspect-ratio: 16 / 11; } .sl { position: absolute; width: 74%; aspect-ratio: 16 / 9; border-radius: 12px; padding: 6%; display: grid; align-content: space-between; box-shadow: 0 30px 70px -30px #000; border: 1px solid var(--line-2); }
+.sl .mono { font-size: clamp(8px, .7vw, 11px); } .sl b { font: 600 clamp(22px, 3vw, 54px)/.92 var(--disp); letter-spacing: -.045em; } .sl span { font-size: clamp(10px, .9vw, 14px); }
+.sl.s1 { left: 0; bottom: 0; background: var(--ink); color: #000; z-index: 3; } .sl.s1 .mono, .sl.s1 span { color: #666; } .sl.s1 em { color: #000; }
+.sl.s2 { left: 13%; bottom: 17%; background: #1b1b20; color: var(--ink); z-index: 2; transform: rotate(2deg); } .sl.s2 .mono { color: var(--acc); } .bars { display: flex; align-items: flex-end; gap: 6%; height: 62%; } .bars i { flex: 1; background: var(--blue); border-radius: 3px 3px 0 0; } .bars i:last-child { background: var(--acc); }
+.sl.s3 { left: 26%; bottom: 34%; background: var(--acc); color: #000; z-index: 1; transform: rotate(4deg); } .sl.s3 .mono, .sl.s3 span { color: rgb(0 0 0 / .6); }
+@media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); } }
