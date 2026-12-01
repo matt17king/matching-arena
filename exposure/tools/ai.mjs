@@ -11,16 +11,16 @@ const pad = n => String(n).padStart(2, '0');
 
 /* ---------- what Matt does. `id` is the anchor on the services page. */
 const SERVICES = [
-  { id: 'websites', n: '01', name: 'Websites', line: 'Sites people remember, built in days.',
-    p: 'Most business websites look the same. I design and build ones that move, tell a story and are easy to keep up to date, from a single landing page to a full site with articles, bookings and a shop window for your work.',
+  { id: 'websites', n: '01', name: 'Websites', line: 'Personal brands, portfolios and business sites people remember.',
+    p: 'Most websites look the same. I design and build ones that move, tell a story and make people want to work with you: personal brand sites, portfolios, and full business sites with articles, bookings and a shop window for your work. My own is the proof.',
     get: ['Design and build, start to finish', 'Fast on phones, easy to find on Google', 'A private link to watch it take shape', 'Yours to own, with no monthly platform fee from me'],
     good: 'Founders, personal brands, agencies, clubs and anyone whose site no longer looks like them.' },
-  { id: 'tools', n: '02', name: 'Tools', line: 'Software shaped around how your team works.',
-    p: 'The task your team does fifty times a week, turned into one screen. A brief goes in, and the emails, posts, banners or reports come out in your brand, ready to check and send.',
-    get: ['A working tool your team can open in a browser', 'Built around your brand, templates and tone', 'People stay in charge of the final say', 'Training so the whole team can use it'],
-    good: 'Marketing, content and operations teams doing the same job by hand over and over.' },
-  { id: 'automations', n: '03', name: 'Automations', line: 'The jobs nobody has time for, done before you wake up.',
-    p: 'Research, monitoring, first drafts, reports and reminders that run on a schedule. Each one checks its own facts, shows its sources and waits for a person to approve anything that goes out.',
+  { id: 'systems', n: '02', name: 'Systems', line: 'Better than the spreadsheet everyone is scared to touch.',
+    p: 'The tracker with forty tabs. The report someone rebuilds by hand every Monday. I turn them into a proper system: one clean screen your team enjoys opening, that does the sums, flags what needs attention and never breaks when someone sorts a column.',
+    get: ['A working system your team opens in a browser', 'Your existing spreadsheets brought across, nothing lost', 'Dashboards that show what matters at a glance', 'Built around your brand, and how your team already works'],
+    good: 'Operations, sales, marketing and finance teams running the business out of spreadsheets.' },
+  { id: 'agents', n: '03', name: 'AI agents', line: 'A small team that works nights, with you in charge.',
+    p: 'AI agents are assistants with one job each: one researches, one checks the facts, one writes, one finds the pictures. I build them to work together on a schedule, show their sources, and wait for a person to approve anything that goes out.',
     get: ['A daily or weekly job that runs without you', 'Sources shown, so you can trust what it found', 'Approval steps, so nothing goes out unchecked', 'A plain-words guide to what it does and why'],
     good: 'Busy leaders, small teams and anyone who starts the day by catching up.' },
   { id: 'imagery', n: '04', name: 'Imagery and film', line: 'Campaign pictures without the shoot.',
@@ -55,7 +55,7 @@ const CASES = [
       'Built to run smoothly on a phone, with nothing to install.'],
     facts: [['11', 'Rooms to explore'], ['5', 'Places'], ['3', '3D trophies and a match ball']],
     link: ['https://world.bymattking.com/', 'Step inside'] },
-  { slug: 'story-scout', name: 'The morning story scout', kind: 'Automation', year: '2026', services: ['automations'], mock: 'scout',
+  { slug: 'story-scout', name: 'The morning story scout', kind: 'Automation', year: '2026', services: ['agents'], mock: 'scout',
     line: 'An editor that starts work at 7:42.',
     brief: 'A weekly article takes hours to research. The goal was a system that does the legwork every morning, so the only job left is choosing and approving.',
     did: ['Every morning it searches the last 72 hours across sport, marketing, fashion, music and gaming.',
@@ -65,7 +65,7 @@ const CASES = [
       'Nothing goes live until a person says so.'],
     facts: [['07:42', 'Every morning'], ['3', 'Ideas, ranked, with sources'], ['1', 'Word to publish: "go"']],
     link: [MAIN + '/writing/', 'Read what it helped make'] },
-  { slug: 'kitbag', name: 'Kitbag', kind: 'Internal tool', year: '2026', services: ['tools'], mock: 'kitbag',
+  { slug: 'kitbag', name: 'Kitbag', kind: 'Internal tool', year: '2026', services: ['systems'], mock: 'kitbag',
     line: 'One brief in. Emails, social posts and banners out.',
     brief: 'A marketing team making the same kinds of assets every week, by hand, across several markets. They needed the routine work to take minutes, and to come out on brand every time.',
     did: ['One place to write the brief once.',
@@ -163,32 +163,61 @@ const caseArt = c => c.mock ? frame(MOCKS[c.mock], c.name) : c.shots ? frame(pic
 const caseCard = (c, up, i = 0) => c.soon
   ? `<div class="cs soon" data-b="case ${pad(i + 1)}"><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p></div>`
   : `<a class="cs" href="${up}work/${c.slug}/" data-b="case ${pad(i + 1)}"><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span><span>${c.year}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p><span class="mono cs-go">Read the case study <i aria-hidden="true">→</i></span></a>`;
-const head = (k, h, p = '') => `<div class="sec-h"><p class="mono kick"><i aria-hidden="true"></i>${esc(k)}</p><h2 class="h2">${h}</h2>${p ? `<p class="lead">${p}</p>` : ''}</div>`;
+const head = (k, h, p = '') => `<div class="sec-h"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>${esc(k)}</p><h2 class="h2" data-b="heading" data-type>${h}</h2>${p ? `<p class="lead" data-b="text">${p}</p>` : ''}</div>`;
 const steps = () => `<ol class="steps">${STEPS.map(([t, d], i) => `<li data-b="step ${pad(i + 1)}"><span class="mono">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 
 const OUT = [];
 /* ---------- home */
 OUT.push(['', shell({
   title: 'Matt King / AI: websites, tools and automations built with AI',
-  desc: 'Matt King is an AI partner for businesses. Websites, internal tools, automations and campaign imagery, built in days and explained in plain words.',
+  desc: 'Matt King is an AI partner for businesses. Personal brand websites, systems that replace spreadsheets, AI agents and campaign imagery, built in days and explained in plain words.',
   cls: 'home',
   body: `<section class="hero">
-  <div class="hero-w">
-    <p class="mono kick" data-r><i aria-hidden="true"></i>AI partner for businesses</p>
-    <h1 class="h1" data-r style="--d:.08s">You describe it.<br><em>I build it.</em></h1>
-    <p class="lead" data-r style="--d:.18s">Websites, tools, automations and campaign imagery, built with AI in days, not months. For businesses that want the benefit without the jargon.</p>
-    <p class="hero-cta" data-r style="--d:.28s"><a class="btn lg" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="work/"><span>See the work</span></a></p>
-  </div>
-  <div class="demo" data-demo data-r style="--d:.2s" aria-label="A demonstration: a typed request turns into a blueprint, then into a finished screen" role="img">
-    <p class="demo-ask mono"><span>Build me</span><b data-demo-text></b><i aria-hidden="true"></i></p>
-    <div class="fr"><div class="fr-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-demo-state>Blueprint</span></div><div class="fr-in demo-stage" data-demo-stage></div></div>
-    <p class="mono demo-steps" aria-hidden="true"><span data-s="0">01 Ask</span><span data-s="1">02 Blueprint</span><span data-s="2">03 Built</span></p>
+  <p class="mono kick" data-b="label"><i aria-hidden="true"></i>AI partner for businesses</p>
+  <h1 class="h1" data-b="headline" data-type>You describe it.<br><em>I build it.</em></h1>
+  <div class="hero-row">
+    <div class="hero-w">
+      <p class="lead" data-b="intro">Websites for personal brands. Systems that beat your spreadsheets. AI agents that work while you sleep. Built in days, explained in plain words.</p>
+      <p class="hero-cta" data-b="buttons"><a class="btn lg" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="work/"><span>See the work</span></a></p>
+      <p class="mono hero-live" data-b="status"><i aria-hidden="true"></i><span>This page is being built by four agents as you scroll.</span></p>
+    </div>
+    <div class="demo" data-demo data-b="demo" aria-label="A demonstration: a typed request turns into a blueprint, then into a finished screen" role="img">
+      <p class="demo-ask mono"><span>Build me</span><b data-demo-text></b><i aria-hidden="true"></i></p>
+      <div class="fr"><div class="fr-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-demo-state>Blueprint</span></div><div class="fr-in demo-stage" data-demo-stage></div></div>
+      <p class="mono demo-steps" aria-hidden="true"><span data-s="0">01 Ask</span><span data-s="1">02 Blueprint</span><span data-s="2">03 Built</span></p>
+    </div>
   </div>
 </section>
+
+<div class="tick" aria-hidden="true"><div>${Array(2).fill(['Personal brand sites', 'Portfolios', 'Dashboards', 'AI agents', 'Booking systems', 'Campaign imagery', 'Internal tools', 'Automations', '3D worlds', 'Training']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
 
 <section class="sec" id="what">
   ${head('What I do', 'Five ways I can <em>help.</em>', 'One person, working with the best AI tools there are, doing what used to take a team.')}
   <div class="svc">${SERVICES.map(s => `<a class="svc-i" href="services/#${s.id}" data-b="service ${s.n}"><span class="mono">${s.n}</span><h3>${s.name}</h3><p>${esc(s.line)}</p><i aria-hidden="true">→</i></a>`).join('')}</div>
+</section>
+
+<section class="sec" id="systems">
+  ${head('Systems', 'Better than <em>your spreadsheet.</em>', 'You know the one. Forty tabs, three people allowed to touch it. Drag the handle to see what it could be.')}
+  <div class="ba" data-ba data-b="before / after" style="--x:62%">
+    <div class="ba-a" aria-hidden="true"><p class="mono ba-l">Before</p><div class="sheet"><div class="r"><span>Client</span><span>Status</span><span>Owner</span><span>Due</span><span>Value</span><span>Notes</span></div><div class="r"><span>ACME ltd</span><span>in prog??</span><span>JB</span><span>12/3</span><span>4200</span><span>see email</span></div><div class="r"><span>Northfield</span><span>DONE</span><span></span><span></span><span>1,850.00</span><span>chase inv</span></div><div class="r"><span>Halden & Co</span><span>waiting</span><span>Sam?</span><span>asap</span><span>tbc</span><span>call back!!</span></div><div class="r"><span>acme (new)</span><span>In Progress</span><span>JB</span><span>3/12</span><span>£4,200</span><span>duplicate?</span></div><div class="r"><span>Rivermill</span><span>at risk</span><span>MK</span><span>Fri</span><span>9000</span><span>- - -</span></div><div class="r"><span>Oakline</span><span></span><span></span><span>#REF!</span><span>#REF!</span><span>old tab</span></div><div class="r"><span>Brightside</span><span>done</span><span>SL</span><span>01/04</span><span>2,300</span><span>v2 FINAL</span></div><div class="r"><span>Halden</span><span>Waiting</span><span>Sam</span><span></span><span></span><span>see row 4</span></div></div></div>
+    <div class="ba-b" aria-hidden="true"><p class="mono ba-l">After</p><div class="dash">
+      <div class="dash-top">${[['14', 'Open projects'], ['5', 'Due this week'], ['£48k', 'In progress']].map(([n, l]) => `<div><b>${n}</b><span class="mono">${l}</span></div>`).join('')}</div>
+      <div class="dash-list">${[['Acme', 'On track', 'ok', 72], ['Halden & Co', 'Needs a call', 'warn', 40], ['Rivermill', 'At risk', 'bad', 24], ['Brightside', 'Done', 'ok', 100]].map(([n, st, k, w]) => `<div><b>${n}</b><span class="pill ${k}">${st}</span><i><u style="width:${w}%"></u></i></div>`).join('')}</div>
+      <div class="dash-chart">${[38, 52, 44, 70, 62, 88, 76].map(h => `<i style="height:${h}%"></i>`).join('')}</div>
+    </div></div>
+    <span class="ba-h" aria-hidden="true"><i>↔</i></span>
+    <input type="range" min="4" max="96" value="62" aria-label="Drag to compare the spreadsheet with the system" data-ba-range>
+  </div>
+  <p class="mono ba-note">An example. Yours would be built around your own data and brand.</p>
+</section>
+
+<section class="sec dark" id="agents">
+  ${head('AI agents', 'A team that <em>works nights.</em>', 'One agent researches. One checks the facts. One writes. One finds the pictures. You wake up to finished work, and nothing goes out until you say so.')}
+  <div class="ag" data-agents data-b="agents at work">
+    <div class="ag-team">${[['Researcher', 'Reads everything, so you don\'t have to', 'a'], ['Checker', 'Confirms every fact against its source', 'b'], ['Writer', 'Drafts in your voice', 'c'], ['Designer', 'Finds and fits the pictures', 'd']].map(([n, d, k], i) => `<div class="ag-c ${k}" data-ag="${i}"><p class="mono"><i aria-hidden="true"></i>${n}</p><p class="ag-d">${d}</p><p class="mono ag-s" data-ag-status>Idle</p></div>`).join('')}</div>
+    <div class="ag-side"><div class="ag-log mono" data-ag-log aria-hidden="true"></div><p class="ag-you"><span class="mono">You</span><b data-ag-you>Asleep</b></p></div>
+  </div>
+  <p class="more"><a class="btn ghost inv" href="work/story-scout/"><span>See a real one: the morning story scout</span><i aria-hidden="true">→</i></a></p>
 </section>
 
 <section class="sec" id="work">
@@ -220,7 +249,7 @@ OUT.push(['', shell({
 /* ---------- work */
 OUT.push(['work', shell({
   path: 'work', title: 'Work: websites, tools and automations by Matt King', desc: 'Case studies of websites, internal tools, automations and interactive experiences Matt King has built with AI.',
-  body: `<section class="pg-hero"><p class="mono kick" data-r><i aria-hidden="true"></i>Work</p><h1 class="h1" data-r style="--d:.08s">Things I've <em>built.</em></h1><p class="lead" data-r style="--d:.18s">Websites, tools, automations and an entire virtual world. Each one started as a sentence.</p></section>
+  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Work</p><h1 class="h1" data-b="headline" data-type>Things I've <em>built.</em></h1><p class="lead" data-b="intro">Websites, tools, automations and an entire virtual world. Each one started as a sentence.</p></section>
 <section class="sec tight"><div class="cases">${CASES.map((c, i) => caseCard(c, '../', i)).join('')}</div></section>`,
 })]);
 LIVE.forEach((c, i) => {
@@ -229,9 +258,9 @@ LIVE.forEach((c, i) => {
     path: `work/${c.slug}`, title: `${c.name}: ${c.line} | Matt King / AI`, desc: `${c.brief}`,
     ld: [{ '@type': 'CreativeWork', name: c.name, description: c.line, creator: { '@type': 'Person', name: 'Matt King' }, url: `${SITE}/work/${c.slug}/` }],
     body: `<section class="pg-hero case">
-  <p class="mono kick" data-r><i aria-hidden="true"></i><a href="../">Work</a> / ${esc(c.kind)}${c.year ? ' / ' + c.year : ''}</p>
-  <h1 class="h1" data-r style="--d:.08s">${esc(c.name)}</h1>
-  <p class="lead" data-r style="--d:.18s">${esc(c.line)}</p>
+  <p class="mono kick" data-b="label"><i aria-hidden="true"></i><a href="../">Work</a> / ${esc(c.kind)}${c.year ? ' / ' + c.year : ''}</p>
+  <h1 class="h1" data-b="headline" data-type>${esc(c.name)}</h1>
+  <p class="lead" data-b="intro">${esc(c.line)}</p>
 </section>
 <section class="sec tight">
   <div class="case-art" data-b="the build">${caseArt(c)}</div>
@@ -256,8 +285,8 @@ LIVE.forEach((c, i) => {
 /* ---------- services */
 OUT.push(['services', shell({
   path: 'services', title: 'Services: what Matt King builds with AI', desc: 'Websites, internal tools, automations, AI imagery and film, and advice and training for businesses, from Matt King.',
-  body: `<section class="pg-hero"><p class="mono kick" data-r><i aria-hidden="true"></i>Services</p><h1 class="h1" data-r style="--d:.08s">What I can <em>build for you.</em></h1><p class="lead" data-r style="--d:.18s">Five things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
-  <nav class="jump mono" aria-label="Services" data-r style="--d:.26s">${SERVICES.map(s => `<a href="#${s.id}">${s.n} ${s.name}</a>`).join('')}</nav></section>
+  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Services</p><h1 class="h1" data-b="headline" data-type>What I can <em>build for you.</em></h1><p class="lead" data-b="intro">Five things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
+  <nav class="jump mono" aria-label="Services" data-b="jump">${SERVICES.map(s => `<a href="#${s.id}">${s.n} ${s.name}</a>`).join('')}</nav></section>
 ${SERVICES.map((s, i) => `<section class="sec svc-d${i % 2 ? ' alt' : ''}" id="${s.id}">
   <div class="svc-d-l"><p class="svc-d-n" aria-hidden="true">${s.n}</p><h2 class="h2">${s.name}</h2><p class="lead">${esc(s.line)}</p></div>
   <div class="svc-d-r" data-b="${s.name.toLowerCase()}">
@@ -274,7 +303,7 @@ ${SERVICES.map((s, i) => `<section class="sec svc-d${i % 2 ? ' alt' : ''}" id="$
 OUT.push(['about', shell({
   path: 'about', title: 'About Matt King: marketer by day, builder by night', desc: 'Matt King is a global sports marketing leader who designs and builds websites, tools and automations with AI.',
   ld: [{ '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-  body: `<section class="pg-hero"><p class="mono kick" data-r><i aria-hidden="true"></i>About</p><h1 class="h1" data-r style="--d:.08s">A marketer who <em>builds.</em></h1><p class="lead" data-r style="--d:.18s">I've spent my career in sport and fashion marketing. I build with AI because I got tired of waiting for things to be made.</p></section>
+  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>About</p><h1 class="h1" data-b="headline" data-type>A marketer who <em>builds.</em></h1><p class="lead" data-b="intro">I've spent my career in sport and fashion marketing. I build with AI because I got tired of waiting for things to be made.</p></section>
 <section class="sec tight about">
   <div class="about-txt" data-b="who">
     <p class="big">I'm Matt King. By day I'm a global sports marketing leader, working across football, fashion and culture. That work has its own home at <a href="${MAIN}/">bymattking.com</a>.</p>
@@ -291,7 +320,7 @@ OUT.push(['about', shell({
 /* ---------- contact */
 OUT.push(['contact', shell({
   path: 'contact', title: 'Start a project with Matt King', desc: 'Tell Matt King what you want built. A website, a tool, an automation, campaign imagery or a straight answer on where AI fits.',
-  body: `<section class="pg-hero contact"><p class="mono kick" data-r><i aria-hidden="true"></i>Start a project</p><h1 class="h1" data-r style="--d:.08s">Tell me what you <em>wish existed.</em></h1><p class="lead" data-r style="--d:.18s">A sentence is enough. I'll reply within two working days with a few questions or a time to talk.</p></section>
+  body: `<section class="pg-hero contact"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Start a project</p><h1 class="h1" data-b="headline" data-type>Tell me what you <em>wish existed.</em></h1><p class="lead" data-b="intro">A sentence is enough. I'll reply within two working days with a few questions or a time to talk.</p></section>
 <section class="sec tight">
   <form class="form" data-form novalidate>
     <fieldset class="f-chips"><legend class="mono">What do you need?</legend>${[...SERVICES.map(s => s.name), 'Not sure yet'].map((n, i) => `<label><input type="checkbox" name="need" value="${n}"><span>${n}</span></label>`).join('')}</fieldset>
