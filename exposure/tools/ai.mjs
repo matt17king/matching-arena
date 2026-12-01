@@ -109,7 +109,7 @@ function shell({ path = '', title, desc, body, cls = '', ld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content="#070708">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -125,19 +125,19 @@ function shell({ path = '', title, desc, body, cls = '', ld }) {
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to the content</a>
-<div class="grid-bg" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
 <header class="hd">
   <a class="hd-logo" href="${up || './'}" aria-label="Matt King, AI: home"><b>Matt King</b><span class="mono">/ AI</span></a>
   <nav class="hd-nav" aria-label="Main">${NAV.map(([k, n]) => `<a href="${up}${k}/"${at === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-  <a class="btn sm" href="${up}contact/"><span>Start a project</span><i aria-hidden="true">→</i></a>
+  <a class="btn sm acc" href="${up}contact/"><span>Start a project</span><i aria-hidden="true">→</i></a>
 </header>
 <main id="main">
 ${body.replaceAll('%UP%', up)}
 </main>
 <footer class="ft">
   <div class="ft-top">
-    <p class="ft-big">Got something<br>you wish <em>existed?</em></p>
-    <a class="btn lg" href="${up}contact/"><span>Start a project</span><i aria-hidden="true">→</i></a>
+    <p class="ft-big" data-w>Let's build<br>the thing you <em>wish existed.</em></p>
+    <a class="btn lg acc" href="${up}contact/"><span>Start a project</span><i aria-hidden="true">→</i></a>
   </div>
   <div class="ft-cols">
     <div><p class="mono">This site</p>${[['', 'Home'], ...NAV, ['contact', 'Contact']].map(([k, n]) => `<a href="${up}${k ? k + '/' : ''}">${n}</a>`).join('')}</div>
@@ -161,11 +161,23 @@ const MOCKS = {
 };
 const caseArt = c => c.mock ? frame(MOCKS[c.mock], c.name) : c.shots ? frame(pic(c.shots[0], `${c.name}: a screenshot`), c.link ? new URL(c.link[0]).hostname.replace('www.', '') : c.name) : `<div class="fr soon"><p class="mono">Case study on its way</p></div>`;
 const caseCard = (c, up, i = 0) => c.soon
-  ? `<div class="cs soon" data-b="case ${pad(i + 1)}"><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p></div>`
-  : `<a class="cs" href="${up}work/${c.slug}/" data-b="case ${pad(i + 1)}"><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span><span>${c.year}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p><span class="mono cs-go">Read the case study <i aria-hidden="true">→</i></span></a>`;
-const head = (k, h, p = '') => `<div class="sec-h"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>${esc(k)}</p><h2 class="h2" data-b="heading" data-type>${h}</h2>${p ? `<p class="lead" data-b="text">${p}</p>` : ''}</div>`;
-const steps = () => `<ol class="steps">${STEPS.map(([t, d], i) => `<li data-b="step ${pad(i + 1)}"><span class="mono">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
+  ? `<div class="cs soon" data-rv><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p></div>`
+  : `<a class="cs" href="${up}work/${c.slug}/" data-rv><div class="cs-art">${caseArt(c)}</div><p class="mono cs-k"><span>${esc(c.kind)}</span><span>${c.year}</span></p><h3 class="cs-n">${esc(c.name)}</h3><p class="cs-l">${esc(c.line)}</p><span class="mono cs-go">Read the case study <i aria-hidden="true">→</i></span></a>`;
+const head = (k, h, p = '') => `<div class="sec-h"><p class="mono kick" data-rv><i aria-hidden="true"></i>${esc(k)}</p><h2 class="h2" data-w>${h}</h2>${p ? `<p class="lead" data-rv>${p}</p>` : ''}</div>`;
+const steps = () => `<ol class="steps">${STEPS.map(([t, d], i) => `<li data-rv><span class="mono">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 
+const VISUAL = {
+  websites: `<div class="duo">${frame(pic('site-home', 'The home page of bymattking.com'), 'bymattking.com')}${frame(pic('site-article', 'An article on bymattking.com'))}</div>`,
+  systems: `<div class="ba" data-ba><div class="ba-a" aria-hidden="true"><p class="mono ba-l">Before</p><div class="sheet"><div class="r"><span>Client</span><span>Status</span><span>Owner</span><span>Due</span><span>Value</span><span>Notes</span></div><div class="r"><span>ACME ltd</span><span>in prog??</span><span>JB</span><span>12/3</span><span>4200</span><span>see email</span></div><div class="r"><span>Northfield</span><span>DONE</span><span></span><span></span><span>1,850.00</span><span>chase inv</span></div><div class="r"><span>Halden & Co</span><span>waiting</span><span>Sam?</span><span>asap</span><span>tbc</span><span>call back!!</span></div><div class="r"><span>acme (new)</span><span>In Progress</span><span>JB</span><span>3/12</span><span>£4,200</span><span>duplicate?</span></div><div class="r"><span>Rivermill</span><span>at risk</span><span>MK</span><span>Fri</span><span>9000</span><span>- - -</span></div><div class="r"><span>Oakline</span><span></span><span></span><span>#REF!</span><span>#REF!</span><span>old tab</span></div><div class="r"><span>Brightside</span><span>done</span><span>SL</span><span>01/04</span><span>2,300</span><span>v2 FINAL</span></div></div></div>
+    <div class="ba-b" aria-hidden="true"><p class="mono ba-l">After</p><div class="dash"><div class="dash-top">${[['14', 'Open projects'], ['5', 'Due this week'], ['£48k', 'In progress']].map(([n, l]) => `<div><b>${n}</b><span class="mono">${l}</span></div>`).join('')}</div>
+      <div class="dash-list">${[['Acme', 'On track', 'ok', 72], ['Halden & Co', 'Needs a call', 'warn', 40], ['Rivermill', 'At risk', 'bad', 24], ['Brightside', 'Done', 'ok', 100]].map(([n, st, k, w]) => `<div><b>${n}</b><span class="pill ${k}">${st}</span><i><u style="width:${w}%"></u></i></div>`).join('')}</div>
+      <div class="dash-chart">${[38, 52, 44, 70, 62, 88, 76].map(h => `<i style="height:${h}%"></i>`).join('')}</div></div></div>
+    <span class="ba-h" aria-hidden="true"><i>↔</i></span><input type="range" min="4" max="96" value="62" aria-label="Drag to compare the spreadsheet with the system" data-ba-range></div><p class="mono ba-note">Drag to compare. An example, not a client's data.</p>`,
+  agents: `<div class="ag" data-agents><div class="ag-team">${[['Researcher', 'a'], ['Checker', 'b'], ['Writer', 'c'], ['Designer', 'd']].map(([n, k], i) => `<div class="ag-c ${k}" data-ag="${i}"><p class="mono"><i aria-hidden="true"></i>${n}</p></div>`).join('')}</div>
+    <div class="ag-side"><div class="ag-log mono" data-ag-log aria-hidden="true"></div><p class="ag-you"><span class="mono">You</span><b data-ag-you>Asleep</b></p></div></div>`,
+  imagery: `<div class="duo">${frame(pic('world-living', 'An AI-made penthouse living room'), 'Made with AI')}${frame(pic('world-piccadilly', 'An AI-made Piccadilly Circus at dusk'))}</div>`,
+  advice: `<div class="plan" role="img" aria-label="A one-page plan listing three places AI will pay off first"><p class="mono">One page · your business</p><h4>Where AI pays off first</h4>${[['1', 'The Monday report, built by hand', '6 hrs a week'], ['2', 'First drafts of every campaign email', '2 days faster'], ['3', 'Answering the same ten questions', 'Always on']].map(([n, t, v]) => `<div><b>${n}</b><span>${t}</span><span>${v}</span></div>`).join('')}</div>`,
+};
 const OUT = [];
 /* ---------- home */
 OUT.push(['', shell({
@@ -173,56 +185,34 @@ OUT.push(['', shell({
   desc: 'Matt King is an AI partner for businesses. Personal brand websites, systems that replace spreadsheets, AI agents and campaign imagery, built in days and explained in plain words.',
   cls: 'home',
   body: `<section class="hero">
-  <p class="mono kick" data-b="label"><i aria-hidden="true"></i>AI partner for businesses</p>
-  <h1 class="h1" data-b="headline" data-type>You describe it.<br><em>I build it.</em></h1>
-  <div class="hero-row">
-    <div class="hero-w">
-      <p class="lead" data-b="intro">Websites for personal brands. Systems that beat your spreadsheets. AI agents that work while you sleep. Built in days, explained in plain words.</p>
-      <p class="hero-cta" data-b="buttons"><a class="btn lg" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="work/"><span>See the work</span></a></p>
-      <p class="mono hero-live" data-b="status"><i aria-hidden="true"></i><span>This page is being built by four agents as you scroll.</span></p>
-    </div>
-    <div class="demo" data-demo data-b="demo" aria-label="A demonstration: a typed request turns into a blueprint, then into a finished screen" role="img">
-      <p class="demo-ask mono"><span>Build me</span><b data-demo-text></b><i aria-hidden="true"></i></p>
-      <div class="fr"><div class="fr-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-demo-state>Blueprint</span></div><div class="fr-in demo-stage" data-demo-stage></div></div>
-      <p class="mono demo-steps" aria-hidden="true"><span data-s="0">01 Ask</span><span data-s="1">02 Blueprint</span><span data-s="2">03 Built</span></p>
-    </div>
+  <img class="hero-pic" src="/photos/about-portrait.webp" srcset="/photos/about-portrait-sm.webp 900w, /photos/about-portrait.webp 1600w" sizes="(max-width: 820px) 120vw, 60vw" width="1600" height="1600" alt="Matt King, in black and white" fetchpriority="high" decoding="async">
+  <p class="mono kick" data-rv><i aria-hidden="true"></i>Matt King · AI partner for businesses</p>
+  <h1 class="h1" data-w>I build what your business is <em>missing.</em></h1>
+  <p class="lead" data-rv style="--d:.5s">Websites, systems and AI agents, designed and built by one person. Live in days, explained in plain words.</p>
+  <p class="hero-cta" data-rv style="--d:.6s"><a class="btn lg acc" href="contact/"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn lg ghost" href="work/"><span>See the work</span></a></p>
+  <ul class="hero-facts" data-rv style="--d:.7s">${[['Days, not months', 'From first call to live'], ['A fixed price', 'Agreed before I start'], ['Yours to keep', 'No lock-in, ever']].map(([t, d]) => `<li><b>${t}</b><span class="mono">${d}</span></li>`).join('')}</ul>
+</section>
+
+<section class="say" data-say aria-label="In short">
+  <div class="say-in">
+    <p class="mono kick"><i aria-hidden="true"></i>In short</p>
+    <p class="say-t">Most businesses know AI could help. Few know where to start. I find the place it pays off, build it, and hand it over <em>working.</em></p>
   </div>
 </section>
 
 <div class="tick" aria-hidden="true"><div>${Array(2).fill(['Personal brand sites', 'Portfolios', 'Dashboards', 'AI agents', 'Booking systems', 'Campaign imagery', 'Internal tools', 'Automations', '3D worlds', 'Training']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
 
 <section class="sec" id="what">
-  ${head('What I do', 'Five ways I can <em>help.</em>', 'One person, working with the best AI tools there are, doing what used to take a team.')}
-  <div class="svc">${SERVICES.map(s => `<a class="svc-i" href="services/#${s.id}" data-b="service ${s.n}"><span class="mono">${s.n}</span><h3>${s.name}</h3><p>${esc(s.line)}</p><i aria-hidden="true">→</i></a>`).join('')}</div>
-</section>
-
-<section class="sec" id="systems">
-  ${head('Systems', 'Better than <em>your spreadsheet.</em>', 'You know the one. Forty tabs, three people allowed to touch it. Drag the handle to see what it could be.')}
-  <div class="ba" data-ba data-b="before / after" style="--x:62%">
-    <div class="ba-a" aria-hidden="true"><p class="mono ba-l">Before</p><div class="sheet"><div class="r"><span>Client</span><span>Status</span><span>Owner</span><span>Due</span><span>Value</span><span>Notes</span></div><div class="r"><span>ACME ltd</span><span>in prog??</span><span>JB</span><span>12/3</span><span>4200</span><span>see email</span></div><div class="r"><span>Northfield</span><span>DONE</span><span></span><span></span><span>1,850.00</span><span>chase inv</span></div><div class="r"><span>Halden & Co</span><span>waiting</span><span>Sam?</span><span>asap</span><span>tbc</span><span>call back!!</span></div><div class="r"><span>acme (new)</span><span>In Progress</span><span>JB</span><span>3/12</span><span>£4,200</span><span>duplicate?</span></div><div class="r"><span>Rivermill</span><span>at risk</span><span>MK</span><span>Fri</span><span>9000</span><span>- - -</span></div><div class="r"><span>Oakline</span><span></span><span></span><span>#REF!</span><span>#REF!</span><span>old tab</span></div><div class="r"><span>Brightside</span><span>done</span><span>SL</span><span>01/04</span><span>2,300</span><span>v2 FINAL</span></div><div class="r"><span>Halden</span><span>Waiting</span><span>Sam</span><span></span><span></span><span>see row 4</span></div></div></div>
-    <div class="ba-b" aria-hidden="true"><p class="mono ba-l">After</p><div class="dash">
-      <div class="dash-top">${[['14', 'Open projects'], ['5', 'Due this week'], ['£48k', 'In progress']].map(([n, l]) => `<div><b>${n}</b><span class="mono">${l}</span></div>`).join('')}</div>
-      <div class="dash-list">${[['Acme', 'On track', 'ok', 72], ['Halden & Co', 'Needs a call', 'warn', 40], ['Rivermill', 'At risk', 'bad', 24], ['Brightside', 'Done', 'ok', 100]].map(([n, st, k, w]) => `<div><b>${n}</b><span class="pill ${k}">${st}</span><i><u style="width:${w}%"></u></i></div>`).join('')}</div>
-      <div class="dash-chart">${[38, 52, 44, 70, 62, 88, 76].map(h => `<i style="height:${h}%"></i>`).join('')}</div>
-    </div></div>
-    <span class="ba-h" aria-hidden="true"><i>↔</i></span>
-    <input type="range" min="4" max="96" value="62" aria-label="Drag to compare the spreadsheet with the system" data-ba-range>
-  </div>
-  <p class="mono ba-note">An example. Yours would be built around your own data and brand.</p>
-</section>
-
-<section class="sec dark" id="agents">
-  ${head('AI agents', 'A team that <em>works nights.</em>', 'One agent researches. One checks the facts. One writes. One finds the pictures. You wake up to finished work, and nothing goes out until you say so.')}
-  <div class="ag" data-agents data-b="agents at work">
-    <div class="ag-team">${[['Researcher', 'Reads everything, so you don\'t have to', 'a'], ['Checker', 'Confirms every fact against its source', 'b'], ['Writer', 'Drafts in your voice', 'c'], ['Designer', 'Finds and fits the pictures', 'd']].map(([n, d, k], i) => `<div class="ag-c ${k}" data-ag="${i}"><p class="mono"><i aria-hidden="true"></i>${n}</p><p class="ag-d">${d}</p><p class="mono ag-s" data-ag-status>Idle</p></div>`).join('')}</div>
-    <div class="ag-side"><div class="ag-log mono" data-ag-log aria-hidden="true"></div><p class="ag-you"><span class="mono">You</span><b data-ag-you>Asleep</b></p></div>
-  </div>
-  <p class="more"><a class="btn ghost inv" href="work/story-scout/"><span>See a real one: the morning story scout</span><i aria-hidden="true">→</i></a></p>
+  ${head('What I build', 'Five things, done <em>properly.</em>')}
+  <div class="stack">${SERVICES.map((s, i) => `<article class="card" id="s-${s.id}" style="--n:${i}">
+    <div class="card-t"><p class="card-n" aria-hidden="true">${s.n}</p><h3>${s.name}</h3><p class="card-l">${esc(s.line)}</p><ul>${s.get.slice(0, 3).map(g => `<li>${esc(g)}</li>`).join('')}</ul><a class="btn ghost sm" href="services/#${s.id}"><span>More on ${s.name.toLowerCase().replace('ai ', 'AI ')}</span><i aria-hidden="true">→</i></a></div>
+    <div class="card-v">${VISUAL[s.id]}</div>
+  </article>`).join('')}</div>
 </section>
 
 <section class="sec" id="work">
-  ${head('Selected work', 'Things I\'ve <em>built.</em>', 'Every one of these was designed, built and shipped with AI, and checked by a person before it went live.')}
-  <div class="cases">${LIVE.slice(0, 4).map((c, i) => caseCard(c, '', i)).join('')}</div>
+  ${head('Selected work', 'Proof, not <em>promises.</em>', 'Every one of these was designed, built and shipped with AI, and checked by a person before it went live.')}
+  <div class="cases lead-1">${LIVE.slice(0, 3).map((c, i) => caseCard(c, '', i)).join('')}</div>
   <p class="more"><a class="btn ghost" href="work/"><span>All the work</span><i aria-hidden="true">→</i></a></p>
 </section>
 
@@ -231,26 +221,31 @@ OUT.push(['', shell({
   ${steps()}
 </section>
 
-<section class="sec" id="rules">
-  ${head('How I work', 'Four promises.')}
-  <div class="rules">${PRINCIPLES.map(([t, d], i) => `<div data-b="promise ${pad(i + 1)}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+<section class="sec" id="me">
+  <div class="me">
+    <div class="me-pic" data-rv><img src="/photos/about-portrait.webp" alt="Matt King" loading="lazy" decoding="async"><p class="mono">Matt King · London & Manchester</p></div>
+    <div class="me-t">
+      <p class="mono kick" data-rv><i aria-hidden="true"></i>About me</p>
+      <h2 class="h2" data-w>A marketer who <em>builds.</em></h2>
+      <p class="big" data-rv>I've spent my career in sport and fashion marketing, writing the brief and waiting six weeks for someone to make it. So I learned to build it myself.</p>
+      <p data-rv>That's why what I make is simple to use and looks the part. I know what a founder, a marketing team or a busy leader needs, because I've been all three. My own site is the proof: I designed and built every part of it with AI.</p>
+      <div class="me-facts" data-rv>${[['Day job', 'Global sports marketing leader'], ['Builds', 'Websites, systems, AI agents, imagery'], ['Works with', 'Founders, brands, agencies, in-house teams'], ['Believes', 'AI is the pit crew, not the driver']].map(([k, v]) => `<div><p class="mono">${k}</p><p>${v}</p></div>`).join('')}</div>
+      <p class="me-cta" data-rv><a class="btn" href="about/"><span>More about me</span><i aria-hidden="true">→</i></a><a class="btn ghost" href="${MAIN}/"><span>See my other site</span><i aria-hidden="true">↗</i></a></p>
+    </div>
+  </div>
 </section>
 
-<section class="sec arm">
-  <div class="arm-in" data-b="the other arm">
-    <p class="mono kick"><i aria-hidden="true"></i>The other arm</p>
-    <h2 class="h2">By day, I find sport <em>new fans.</em></h2>
-    <p class="lead">I'm a global sports marketing leader. That side of my work lives on its own site, which I also designed and built with AI. It's the best example I have of what I can make for you.</p>
-    <p><a class="btn ghost" href="${MAIN}/"><span>Visit bymattking.com</span><i aria-hidden="true">↗</i></a></p>
-  </div>
+<section class="sec" id="rules">
+  ${head('Working with me', 'Four <em>promises.</em>')}
+  <div class="rules">${PRINCIPLES.map(([t, d]) => `<div data-rv><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </section>`,
 })]);
 
 /* ---------- work */
 OUT.push(['work', shell({
   path: 'work', title: 'Work: websites, tools and automations by Matt King', desc: 'Case studies of websites, internal tools, automations and interactive experiences Matt King has built with AI.',
-  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Work</p><h1 class="h1" data-b="headline" data-type>Things I've <em>built.</em></h1><p class="lead" data-b="intro">Websites, tools, automations and an entire virtual world. Each one started as a sentence.</p></section>
-<section class="sec tight"><div class="cases">${CASES.map((c, i) => caseCard(c, '../', i)).join('')}</div></section>`,
+  body: `<section class="pg-hero"><p class="mono kick" data-rv><i aria-hidden="true"></i>Work</p><h1 class="h1" data-w>Things I've <em>built.</em></h1><p class="lead" data-rv>Websites, tools, automations and an entire virtual world. Each one started as a sentence.</p></section>
+<section class="sec tight"><div class="cases lead-1">${CASES.map((c, i) => caseCard(c, '../', i)).join('')}</div></section>`,
 })]);
 LIVE.forEach((c, i) => {
   const next = LIVE[(i + 1) % LIVE.length], svc = SERVICES.filter(s => c.services.includes(s.id));
@@ -258,12 +253,12 @@ LIVE.forEach((c, i) => {
     path: `work/${c.slug}`, title: `${c.name}: ${c.line} | Matt King / AI`, desc: `${c.brief}`,
     ld: [{ '@type': 'CreativeWork', name: c.name, description: c.line, creator: { '@type': 'Person', name: 'Matt King' }, url: `${SITE}/work/${c.slug}/` }],
     body: `<section class="pg-hero case">
-  <p class="mono kick" data-b="label"><i aria-hidden="true"></i><a href="../">Work</a> / ${esc(c.kind)}${c.year ? ' / ' + c.year : ''}</p>
-  <h1 class="h1" data-b="headline" data-type>${esc(c.name)}</h1>
-  <p class="lead" data-b="intro">${esc(c.line)}</p>
+  <p class="mono kick" data-rv><i aria-hidden="true"></i><a href="../">Work</a> / ${esc(c.kind)}${c.year ? ' / ' + c.year : ''}</p>
+  <h1 class="h1" data-w>${esc(c.name)}</h1>
+  <p class="lead" data-rv>${esc(c.line)}</p>
 </section>
 <section class="sec tight">
-  <div class="case-art" data-b="the build">${caseArt(c)}</div>
+  <div class="case-art" data-rv>${caseArt(c)}</div>
   <div class="case-grid">
     <aside class="case-side">
       <dl>${c.facts.map(([n, w]) => `<div><dt>${esc(n)}</dt><dd class="mono">${esc(w)}</dd></div>`).join('')}</dl>
@@ -276,7 +271,7 @@ LIVE.forEach((c, i) => {
       <h2 class="h3">What I built</h2><ul class="ticks">${c.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
     </div>
   </div>
-  ${c.shots && c.shots.length > 1 ? `<div class="case-shots${c.phone ? ' with-phone' : ''}">${c.shots.slice(1).map(s => `<div data-b="screen">${frame(pic(s, `${c.name}: another screen`))}</div>`).join('')}${c.phone ? `<div class="ph" data-b="phone">${pic(c.phone, `${c.name} on a phone`)}</div>` : ''}</div>` : ''}
+  ${c.shots && c.shots.length > 1 ? `<div class="case-shots${c.phone ? ' with-phone' : ''}">${c.shots.slice(1).map(s => `<div data-rv>${frame(pic(s, `${c.name}: another screen`))}</div>`).join('')}${c.phone ? `<div class="ph" data-rv>${pic(c.phone, `${c.name} on a phone`)}</div>` : ''}</div>` : ''}
 </section>
 <section class="sec next"><a href="../${next.slug}/"><span class="mono">Next case study</span><b>${esc(next.name)} <i aria-hidden="true">→</i></b></a></section>`,
   })]);
@@ -285,11 +280,11 @@ LIVE.forEach((c, i) => {
 /* ---------- services */
 OUT.push(['services', shell({
   path: 'services', title: 'Services: what Matt King builds with AI', desc: 'Websites, internal tools, automations, AI imagery and film, and advice and training for businesses, from Matt King.',
-  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Services</p><h1 class="h1" data-b="headline" data-type>What I can <em>build for you.</em></h1><p class="lead" data-b="intro">Five things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
-  <nav class="jump mono" aria-label="Services" data-b="jump">${SERVICES.map(s => `<a href="#${s.id}">${s.n} ${s.name}</a>`).join('')}</nav></section>
+  body: `<section class="pg-hero"><p class="mono kick" data-rv><i aria-hidden="true"></i>Services</p><h1 class="h1" data-w>What I can <em>build for you.</em></h1><p class="lead" data-rv>Five things, done properly. Pick one, or tell me the problem and I'll tell you which fits.</p>
+  <nav class="jump mono" aria-label="Services" data-rv>${SERVICES.map(s => `<a href="#${s.id}">${s.n} ${s.name}</a>`).join('')}</nav></section>
 ${SERVICES.map((s, i) => `<section class="sec svc-d${i % 2 ? ' alt' : ''}" id="${s.id}">
   <div class="svc-d-l"><p class="svc-d-n" aria-hidden="true">${s.n}</p><h2 class="h2">${s.name}</h2><p class="lead">${esc(s.line)}</p></div>
-  <div class="svc-d-r" data-b="${s.name.toLowerCase()}">
+  <div class="svc-d-r" data-rv>
     <p class="big">${esc(s.p)}</p>
     <h3 class="mono">What you get</h3><ul class="ticks">${s.get.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
     <h3 class="mono">Good for</h3><p>${esc(s.good)}</p>
@@ -303,24 +298,24 @@ ${SERVICES.map((s, i) => `<section class="sec svc-d${i % 2 ? ' alt' : ''}" id="$
 OUT.push(['about', shell({
   path: 'about', title: 'About Matt King: marketer by day, builder by night', desc: 'Matt King is a global sports marketing leader who designs and builds websites, tools and automations with AI.',
   ld: [{ '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
-  body: `<section class="pg-hero"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>About</p><h1 class="h1" data-b="headline" data-type>A marketer who <em>builds.</em></h1><p class="lead" data-b="intro">I've spent my career in sport and fashion marketing. I build with AI because I got tired of waiting for things to be made.</p></section>
+  body: `<section class="pg-hero face"><img class="hero-pic" src="/photos/about-portrait.webp" width="1600" height="1600" alt="Matt King, in black and white" fetchpriority="high" decoding="async"><p class="mono kick" data-rv><i aria-hidden="true"></i>About</p><h1 class="h1" data-w>A marketer who <em>builds.</em></h1><p class="lead" data-rv>I've spent my career in sport and fashion marketing. I build with AI because I got tired of waiting for things to be made.</p></section>
 <section class="sec tight about">
-  <div class="about-txt" data-b="who">
+  <div class="about-txt" data-rv>
     <p class="big">I'm Matt King. By day I'm a global sports marketing leader, working across football, fashion and culture. That work has its own home at <a href="${MAIN}/">bymattking.com</a>.</p>
     <p>This is the other arm. Over the last few years I've taught myself to design and build with AI: first small tools to speed up my own work, then full websites, a virtual world, and systems that research and draft while I sleep.</p>
     <p>I don't come at this as an engineer. I come at it as the person who used to write the brief and wait six weeks. I know what a marketing team, a founder or a busy leader needs, because I've been all three. That's why what I build is simple to use, looks the part, and gets explained in plain words.</p>
     <p>I work with a small number of businesses at a time, so each one gets my full attention.</p>
   </div>
-  <div class="about-facts">${[['Based', 'London and Manchester'], ['Works with', 'Founders, brands, agencies, clubs and in-house teams'], ['Builds', 'Websites, tools, automations, imagery'], ['Believes', 'AI is the pit crew, not the driver']].map(([k, v], i) => `<div data-b="fact ${pad(i + 1)}"><p class="mono">${k}</p><p>${v}</p></div>`).join('')}</div>
+  <div class="about-facts">${[['Based', 'London and Manchester'], ['Works with', 'Founders, brands, agencies, clubs and in-house teams'], ['Builds', 'Websites, tools, automations, imagery'], ['Believes', 'AI is the pit crew, not the driver']].map(([k, v], i) => `<div data-rv><p class="mono">${k}</p><p>${v}</p></div>`).join('')}</div>
 </section>
-<section class="sec">${head('How I work', 'Four promises.')}<div class="rules">${PRINCIPLES.map(([t, d], i) => `<div data-b="promise ${pad(i + 1)}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
-<section class="sec faq">${head('Questions people ask', 'Straight <em>answers.</em>')}<div class="faq-l">${FAQ.map(([q, a]) => `<details data-b="q"><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div></section>`,
+<section class="sec">${head('How I work', 'Four promises.')}<div class="rules">${PRINCIPLES.map(([t, d], i) => `<div data-rv><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
+<section class="sec faq">${head('Questions people ask', 'Straight <em>answers.</em>')}<div class="faq-l">${FAQ.map(([q, a]) => `<details data-rv><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div></section>`,
 })]);
 
 /* ---------- contact */
 OUT.push(['contact', shell({
   path: 'contact', title: 'Start a project with Matt King', desc: 'Tell Matt King what you want built. A website, a tool, an automation, campaign imagery or a straight answer on where AI fits.',
-  body: `<section class="pg-hero contact"><p class="mono kick" data-b="label"><i aria-hidden="true"></i>Start a project</p><h1 class="h1" data-b="headline" data-type>Tell me what you <em>wish existed.</em></h1><p class="lead" data-b="intro">A sentence is enough. I'll reply within two working days with a few questions or a time to talk.</p></section>
+  body: `<section class="pg-hero contact"><p class="mono kick" data-rv><i aria-hidden="true"></i>Start a project</p><h1 class="h1" data-w>Tell me what you <em>wish existed.</em></h1><p class="lead" data-rv>A sentence is enough. I'll reply within two working days with a few questions or a time to talk.</p></section>
 <section class="sec tight">
   <form class="form" data-form novalidate>
     <fieldset class="f-chips"><legend class="mono">What do you need?</legend>${[...SERVICES.map(s => s.name), 'Not sure yet'].map((n, i) => `<label><input type="checkbox" name="need" value="${n}"><span>${n}</span></label>`).join('')}</fieldset>
@@ -336,5 +331,5 @@ OUT.push(['contact', shell({
 
 for (const [path, html] of OUT) { const dir = `${root}ai/${path ? path + '/' : ''}`; mkdirSync(dir, { recursive: true }); writeFileSync(dir + 'index.html', html); }
 writeFileSync(`${root}tools/ai.json`, JSON.stringify(OUT.map(([p]) => `ai/${p ? p + '/' : ''}index.html`), null, 1));
-writeFileSync(`${root}public/ai/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f2bff"/><path d="M16 46V18h6l10 16 10-16h6v28h-6V29l-8 13h-4l-8-13v17z" fill="#f3f1ec"/></svg>`);
+writeFileSync(`${root}public/ai/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#070708"/><path d="M16 46V18h6l10 16 10-16h6v28h-6V29l-8 13h-4l-8-13v17z" fill="#c8ff3e"/></svg>`);
 console.log(`ai: wrote ${OUT.length} pages`);
