@@ -3,7 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-02 (Matt's own idea)
-- "Maxxing" is Dictionary.com's Word of the Year 2026 (26 Oct). Collins reportedly "mogging", Cambridge "human" (unconfirmed)
+- "Maxxing" is Dictionary.com's Word of the Year 2026 (26 Oct). Collins reportedly "mogging", Cambridge "human" (unconfirmed). Written 2 Dec
 
 ## 2026-12-02 (extra, culture)
 - Suggested 1: Pantone's 2027 Colour of the Year is Aqua Splash, framed as a break from screens and AI (1 Dec; Miami exhibition 3 Dec)
