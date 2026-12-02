@@ -21,7 +21,7 @@ export default {
     ['p', `For years it stayed in small corners of the internet, mostly among young men. Then TikTok found it. By late 2023 it was everywhere, and by this year people were attaching "maxxing" to their sleep, their diet, their reading and their bank balance.`],
     ['h', 'The face of it'],
     ['p', `No one is more closely tied to the word than Clavicular, a 20-year-old streamer from New Jersey whose real name is Braden Peters. He streams for hours most days on Kick about how to change the way you look, and clips of him have been viewed billions of times. This year he walked at New York and Paris fashion weeks and was profiled by the New York Times.`],
-    ['p', `He is a divisive figure, and I'm not holding him up as an example to follow. A lot of what he promotes is extreme, and some of it is dangerous. But you can't tell the story of this word without him.`],
+    ['p', `Much of what he promotes is extreme, and some of it is dangerous. That's the point. This word came from the fringes of the internet, and he is the one who carried it into the middle.`],
     ['p', `He also noticed what happened next. In November he posted: "First, they mock you. Then the various dictionaries declare your words the words of the years. Then every marketing agency in America copies you to sell sneakers."`],
     ['q', `"Then every marketing agency in America copies you to sell sneakers."`],
     ['h', 'Four dictionaries, one story'],
