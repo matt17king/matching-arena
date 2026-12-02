@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-02 (extra, culture)
+- Suggested 1: Pantone's 2027 Colour of the Year is Aqua Splash, framed as a break from screens and AI (1 Dec; Miami exhibition 3 Dec)
+- Suggested 2: Sports Direct x Nike Christmas ad with Erling Haaland and rapper Aitch (first brand-exclusive Christmas ad)
+- Suggested 3: Christmas 2026 is the anti-AI Christmas: Coca-Cola's US ad made without AI, Dior animator denies AI, "human-made" as a selling point
+- Runner-up: John Lewis ad tested its best since 2019 but got a public mauling; Waitrose's sequel loved; Kid Cudi's phone-free launch (9 Dec); Dior x Rihanna and daughter
+- Rejected by Matt: GTA VI album no.1, NBA 2K27 x GTA, Ja'Marr Chase x Nike
+
 ## 2026-12-02 (morning run)
 - Suggested 1: GTA VI: The Album tops the Billboard 200, reported as the first video game album to do so (1 Dec)
 - Suggested 2: NBA 2K27 x GTA VI: a seven-week Vice City takeover inside a basketball game (late Nov)
