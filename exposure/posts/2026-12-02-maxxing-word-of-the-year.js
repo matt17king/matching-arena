@@ -6,8 +6,9 @@ export default {
   h1: 'The word of the year <em>is "maxxing".</em>',
   dek: `Looksmaxxing. Sleepmaxxing. Proteinmaxxing. Dictionary.com's word of 2026 is two letters and an extra x, and it says a lot about what people want right now.`,
   idea: null,
-  photo: ['maxxing-clavicular.jpg', 'Clavicular', 'The streamer most associated with "looksmaxxing", from his own channel artwork.', 'A black and white collage of seven photos of the streamer Clavicular, with his name across the middle', 'center 20%'],
-  credit: ['Clavicular on Kick', 'https://kick.com/clavicular'],
+  photo: ['maxxing-clavicular-portrait.jpg', 'Clavicular', 'The streamer most associated with "looksmaxxing", in a photo he posted himself.', 'The streamer Clavicular taking a mirror selfie in a black polo shirt and jeans', 'center 18%'],
+  credit: ['Clavicular on X', 'https://x.com/clavicular'],
+  coverRatio: '4 / 5',
   intro: `If you've been online this year, you've seen it stuck to the end of a word. Looksmaxxing. Sleepmaxxing. Proteinmaxxing. In October, Dictionary.com made it official: "maxxing" is its Word of the Year for 2026.`,
   body: [
     ['h', 'What it means'],
