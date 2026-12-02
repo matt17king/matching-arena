@@ -2,6 +2,23 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-02 (Matt's own idea)
+- "Maxxing" is Dictionary.com's Word of the Year 2026 (26 Oct). Collins reportedly "mogging", Cambridge "human" (unconfirmed). Written 2 Dec
+
+## 2026-12-02 (extra, culture)
+- Suggested 1: Pantone's 2027 Colour of the Year is Aqua Splash, framed as a break from screens and AI (1 Dec; Miami exhibition 3 Dec)
+- Suggested 2: Sports Direct x Nike Christmas ad with Erling Haaland and rapper Aitch (first brand-exclusive Christmas ad)
+- Suggested 3: Christmas 2026 is the anti-AI Christmas: Coca-Cola's US ad made without AI, Dior animator denies AI, "human-made" as a selling point
+- Runner-up: John Lewis ad tested its best since 2019 but got a public mauling; Waitrose's sequel loved; Kid Cudi's phone-free launch (9 Dec); Dior x Rihanna and daughter
+- Rejected by Matt: GTA VI album no.1, NBA 2K27 x GTA, Ja'Marr Chase x Nike
+
+## 2026-12-02 (morning run)
+- Suggested 1: GTA VI: The Album tops the Billboard 200, reported as the first video game album to do so (1 Dec)
+- Suggested 2: NBA 2K27 x GTA VI: a seven-week Vice City takeover inside a basketball game (late Nov)
+- Suggested 3: Ja'Marr Chase x Nike "Sport Luxe" tunnel outfit by designer Keith Herron, not for sale (late Nov)
+- Note: Spotify Wrapped 2026 still not confirmed live as of this morning; offer to update the 1 Dec piece when it lands
+- Still unpicked: Abu Dhabi GP as a four-night festival (3-6 Dec); Man City kit crest follow-up
+
 ## 2026-12-01 (morning run)
 - Suggested 1: Man City's C.P. Company kit goes on sale with a different crest from the one the players wore (UEFA rule; on sale 1 Dec; fan criticism). Follow-up to the 26 Nov piece
 - Suggested 2: Spotify Wrapped 2026 teased 30 Nov, expected 2 Dec: what sport can learn from a year-in-review people share for free. Picked, written 1 Dec (before launch)
