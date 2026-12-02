@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-02 (morning run)
+- Suggested 1: GTA VI: The Album tops the Billboard 200, reported as the first video game album to do so (1 Dec)
+- Suggested 2: NBA 2K27 x GTA VI: a seven-week Vice City takeover inside a basketball game (late Nov)
+- Suggested 3: Ja'Marr Chase x Nike "Sport Luxe" tunnel outfit by designer Keith Herron, not for sale (late Nov)
+- Note: Spotify Wrapped 2026 still not confirmed live as of this morning; offer to update the 1 Dec piece when it lands
+- Still unpicked: Abu Dhabi GP as a four-night festival (3-6 Dec); Man City kit crest follow-up
+
 ## 2026-12-01 (morning run)
 - Suggested 1: Man City's C.P. Company kit goes on sale with a different crest from the one the players wore (UEFA rule; on sale 1 Dec; fan criticism). Follow-up to the 26 Nov piece
 - Suggested 2: Spotify Wrapped 2026 teased 30 Nov, expected 2 Dec: what sport can learn from a year-in-review people share for free. Picked, written 1 Dec (before launch)
