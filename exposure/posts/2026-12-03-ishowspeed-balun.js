@@ -6,7 +6,7 @@ export default {
   h1: 'IShowSpeed <em>doesn\'t need Nike.</em>',
   dek: `Most stars wait for a shoe deal. The biggest streamer in the world just skipped it, launching his own brand, Balun, with a $60 shoe sold at one price everywhere. Here's why the big brands should be nervous.`,
   idea: 'idols-sell-influencers-inform',
-  photo: ['ishowspeed-balun-globe.jpg', 'Balun', 'IShowSpeed balancing a globe on a pair of red Speedy 01s, from the brand\'s launch shoot.', 'IShowSpeed lying on a red floor with his legs in the air, balancing a large globe on his feet in red foam shoes', 'center 40%'],
+  photo: ['ishowspeed-balun-flip.jpg', 'Balun', 'IShowSpeed mid-backflip in the red Speedy 01, from the brand\'s launch shoot.', 'IShowSpeed doing a backflip in a black tracksuit and red foam shoes against a red background', '75% center'],
   credit: ['Balun', 'https://balun.com'],
   intro: `Most people with 60 million subscribers get a shoe deal. A big brand puts your name on one of its shoes, you post about it, everyone gets paid. Yesterday IShowSpeed did something else. He revealed his own brand, Balun, and its first shoe, the Speedy 01.`,
   body: [
@@ -21,7 +21,7 @@ export default {
     ['q', `"I don't want people to fall in love with the name that's attached to it; I want people to fall in love with the brand."`],
     ['h', 'Built like a sports brand'],
     ['p', `He's treating it like one. The name is a nod to the Ballon d'Or. The tagline is "The World is in Play." He says he tested the shoe on how many backflips he could do in a minute, how fast he could sprint and how high he could jump. He wore it to perform at the World Cup closing ceremony in July, months before anyone knew what it was. Clothing is coming next, and he says he wants to sign athletes.`],
-    ['img', ['ishowspeed-balun-backflip.jpg', 'Speed mid-backflip in the Speedy 01. He says he tested it on backflips, sprints and jumps.', 'IShowSpeed doing a backflip in a black tracksuit and red foam shoes against a red background', ['Balun', 'https://balun.com/en-in/feed/balun-launch-announcement']]],
+    ['img', ['ishowspeed-balun-globe.jpg', 'The world at his feet: Speed balancing a globe on the Speedy 01, from the launch shoot.', 'IShowSpeed lying on a red floor with his legs in the air, balancing a large globe on his feet in red foam shoes', ['Balun', 'https://balun.com']]],
     ['p', `That last part is the interesting bit. For decades, the deal worked one way: the brand was the big name and the athlete was the face. Speed is setting it up the other way round, with a creator owning the brand and athletes coming to him.`],
     ['h', 'Why he has a chance'],
     ['p', `Creators have tried this before, with mixed results. MrBeast's Feastables chocolate made about $250 million in sales in 2024, and more profit than his videos did. Prime, the drink from KSI and Logan Paul, was on track for $1.2 billion in its first year, then saw sales fall sharply once the hype wore off.`],
