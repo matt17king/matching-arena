@@ -3,7 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-03 (morning run, culture)
-- Suggested 1: Miami Art Week: luxury brands (Hermes, Gucci, Cartier, Louis Vuitton) court the art crowd, and GTA VI's Vice City takeover ends on the fair's last night (fair 4-6 Dec)
+- Suggested 1: Miami Art Week: luxury brands (Hermes, Gucci, Cartier, Louis Vuitton) court the art crowd, and GTA VI's Vice City takeover ends on the fair's last night (fair 4-6 Dec). Picked, written 3 Dec
 - Suggested 2: The year everything got "Wrapped": Wikipedia and Getty Images launch year-in-review recaps (1-2 Dec); Spotify's own still not out
 - Suggested 3: "2026 is the new 2016": the year the internet looked back (Jan trend, TikTok "2016" searches up 450%, Snapchat lenses up 613%), as a year-end culture piece
 - Runner-up: TikTok's "My Moon My Man" montage (Finneas covering Feist) and the Kylie Jenner Victoria's Secret runway recreations
