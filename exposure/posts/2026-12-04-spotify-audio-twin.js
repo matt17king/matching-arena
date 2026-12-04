@@ -19,9 +19,9 @@ export default {
     ['h', 'Everyone said the same thing'],
     ['p', `The reaction was almost unanimous. People loved the idea, then asked what they were meant to do with it. Creative Bloq summed it up in one line: "Why would you do this to us, Spotify?"`],
     ['social', { via: ['HuffPost UK', 'https://www.huffingtonpost.co.uk/entry/spotify-wrapped-2026-feature-audio-twin_uk_6b102da4e4b0d2eeb434e552'], caption: 'Posts on X the day Wrapped came out.', posts: [
-      { on: 'x', handle: '@nekoharua', text: 'spotify hiding who your audio twin is feels like divorced parents keeping sisters apart' },
-      { on: 'x', handle: '@unclekelloggs', text: 'that audio twin thing was cool but I thought they were gonna ACTUALLY connect us @Spotify' },
-      { on: 'x', handle: '@orfeuslov', text: 'i want to meet my audio twin why is spotify not letting me follow them at least :((' },
+      { on: 'x', handle: '@nekoharua', avatar: 'avatar-nekoharua.jpg', text: 'spotify hiding who your audio twin is feels like divorced parents keeping sisters apart' },
+      { on: 'x', handle: '@unclekelloggs', avatar: 'avatar-unclekelloggs.jpg', text: 'that audio twin thing was cool but I thought they were gonna ACTUALLY connect us @Spotify' },
+      { on: 'x', handle: '@orfeuslov', avatar: 'avatar-orfeuslov.jpg', text: 'i want to meet my audio twin why is spotify not letting me follow them at least :((' },
     ] }],
     ['p', `Some decided the twins weren't real. "Statistically, Americans should be matching with other Americans at least SOMETIMES," one wrote. Spotify had to put out a statement: "We can confirm that Audio Twins are indeed real Spotify listeners!"`],
     ['h', 'So fans built the missing part'],
