@@ -402,3 +402,36 @@ html.pg main { position: relative; z-index: 1; }
 .soc-tiktok, .soc-instagram, .soc-threads { background: #121212; border-color: #2a2a2a; } .soc-reddit { background: #0e1113; border-color: #2a3236; }
 @media (min-width: 900px) { .ar-soc.many .soc:nth-of-type(odd) { transform: translateX(-28px) rotate(-.6deg); } .ar-soc.many .soc:nth-of-type(even) { transform: translateX(28px) rotate(.6deg); } }
 .soc header .soc-av { color: #fff; } .soc header p > span:only-child { color: #e7e9ea; font-weight: 700; }
+/* each platform's own look */
+.soc-sub { margin: 0 0 10px !important; font-size: 13px !important; color: #71767b !important; }
+.soc-heart { margin-left: auto; }
+.soc-tiktok { background: #121212; border-color: #262626; } .soc-tiktok .soc-on { color: #fe2c55; } .soc-tiktok .soc-av { box-shadow: -2px 0 0 #25f4ee, 2px 0 0 #fe2c55; }
+.soc-instagram { background: #000; border-color: #262626; } .soc-instagram .soc-on { background: linear-gradient(90deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.soc-instagram .soc-av { box-shadow: 0 0 0 2px #000, 0 0 0 4px #d62976; } .soc-instagram .soc-heart, .soc-tiktok .soc-heart { color: #fe2c55; }
+.soc-threads { background: #101010; border-color: #2a2a2a; } .soc-threads .soc-on { color: #f3f5f7; }
+.soc-reddit { background: #0e1113; border-color: #2a3236; } .soc-reddit .soc-on, .soc-reddit .soc-sub { color: #ff4500 !important; } .soc-reddit .soc-av { border-radius: 50%; background: #ff4500; }
+.soc-youtube { background: #0f0f0f; border-color: #272727; } .soc-youtube .soc-on { color: #ff0033; } .soc-youtube footer { border-top: 0; padding-top: 2px; }
+.soc-linkedin { background: #fff; color: #000; border-color: #e0dfdc; } .soc-linkedin .soc-t { color: rgb(0 0 0 / .9) !important; } .soc-linkedin header b, .soc-linkedin header p > span:only-child { color: #000; }
+.soc-linkedin header span, .soc-linkedin footer, .soc-linkedin .soc-sub { color: rgb(0 0 0 / .6) !important; } .soc-linkedin footer { border-color: #e0dfdc; } .soc-linkedin .soc-on { color: #0a66c2; } .soc-linkedin header p { flex-direction: column; }
+/* posts drawn the way the apps draw them: X and Instagram */
+.soc svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .soc svg.f { fill: currentColor; stroke: none; }
+.soc-more svg { stroke-width: 3; }
+.soc-tick { display: inline-block; vertical-align: -3px; margin-left: 3px; color: #1d9bf0; font-style: normal; } .soc-tick svg { width: 18px; height: 18px; }
+.soc .soc-heart { display: inline-flex; align-items: center; gap: 4px; } .soc .soc-heart svg { width: 16px; height: 16px; }
+.soc-post header { margin-bottom: 12px; } .soc-post .soc-av { width: 44px; height: 44px; font-size: 18px; }
+.soc .soc-who { flex-direction: column; } .soc .soc-who b { display: flex; align-items: center; font-size: 16px; } .soc .soc-who span { font-size: 15px; }
+.soc-x .soc-t { font-size: 18px !important; line-height: 1.45 !important; }
+.soc-media { display: block; width: 100%; margin: 12px 0 0; border-radius: 16px; border: 1px solid #2f3336; }
+.soc-when { margin: 14px 0 0 !important; font-size: 15px !important; color: #71767b !important; } .soc-when b { color: #e7e9ea; }
+.soc .soc-acts { display: flex; justify-content: space-between; gap: 0; margin-top: 12px; padding-top: 12px; border-top: 1px solid #2f3336; color: #71767b; font-size: 13px; }
+.soc-acts span { display: inline-flex; align-items: center; gap: 6px; } .soc-acts b { font-weight: 400; }
+.soc-link { display: block; margin-top: 10px; font-size: 14px; color: #1d9bf0 !important; text-decoration: none; }
+.soc-instagram.soc-post { padding: 0; overflow: hidden; width: min(100%, 470px); }
+.soc-instagram.soc-post header { padding: 12px 14px; margin: 0; } .soc-instagram.soc-post .soc-av { width: 34px; height: 34px; font-size: 14px; }
+.soc-instagram .soc-who b { font-size: 14px !important; } .soc-more { margin-left: auto; color: #f5f5f5; font-style: normal; }
+.soc-instagram .soc-media { margin: 0; border: 0; border-radius: 0; aspect-ratio: 4 / 5; object-fit: cover; }
+.soc-ig { padding: 2px 14px 14px; }
+.soc-instagram .soc-acts { border: 0; justify-content: flex-start; gap: 16px; margin: 0; padding: 10px 0 8px; color: #f5f5f5; } .soc-instagram .soc-acts svg { width: 25px; height: 25px; } .soc-save { margin-left: auto; }
+.soc-likes { margin: 0 0 4px !important; font-size: 14px !important; font-weight: 600; line-height: 1.4; color: #f5f5f5 !important; }
+.soc-instagram .soc-t { font-size: 14px !important; line-height: 1.45 !important; color: #f5f5f5 !important; } .soc-instagram .soc-t b { font-weight: 600; }
+.soc-instagram .soc-when { margin: 6px 0 0 !important; font-size: 14px !important; color: #a8a8a8 !important; } .soc-instagram .soc-date { font-size: 12px !important; }
