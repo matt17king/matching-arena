@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-04 (extra run)
+- Suggested 1: Drake is Fortnite's "Captain X": his first show in three years, inside a game, at the Out of Time live event (Sat 5 Dec, 2pm ET); teased by a Toronto billboard of his own Rolex
+- Suggested 2: Luka Modric fronts Mackage's autumn/winter campaign "The Art of Precision" (3 Dec), plus its first trainer; a 41-year-old footballer as a luxury outerwear face
+- Suggested 3: TikTok made up about 80% of the follower growth of football's ten fastest-growing clubs this year (Inside World Football, 2 Dec)
+- Runner-up: Heinz x Tabasco ketchup in Brazil (one symbol, two brands); Roblox x Epidemic Sound music (2 Dec)
+- Avoided: Diego Gomez halfway-line goal (October); Vaseline "Baseline" (August)
+
 ## 2026-12-04 (morning run)
 - Suggested 1: Spotify Wrapped 2026's "Audio Twin" (launched 2 Dec): matched with a stranger you can't contact, fans built their own site to find them, Spotify had to deny it's fake; FC Barcelona players in the launch film. Could be a new piece or an update to the 1 Dec Wrapped article. Picked, written 4 Dec
 - Suggested 2: Gentlr, the fake AI breakup start-up with posters in New York and DC, revealed as a stunt for the short film The Replica (reveal ~2-3 Dec, via WIRED)
