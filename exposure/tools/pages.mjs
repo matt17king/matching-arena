@@ -141,14 +141,16 @@ const socFoot = (on, c) => { const n = (sym, x) => x ? `<span>${sym} ${esc(x)}</
 // Only ever real posts, word for word, with the source they were found in. Only fill in numbers (likes, views...) you actually saw; leave them out otherwise.
 // 'sub' is the line above the post (a subreddit, "Replying to @spotify", a video title). 'media' is a photo file shown in the post (an Instagram post's picture).
 // 'avatar' is an optional photo file; otherwise the card shows their initial. 'verified: true' adds the blue tick, only if the account really has one.
+// a post quoted inside an X post: quote: { name, handle, verified, avatar, date, text, media }
+const quoted = (q, R) => `<div class="soc-quote"><header>${q.avatar ? `<img class="soc-av" src="${R}photos/${q.avatar}" alt="" loading="lazy">` : ''}<p><b>${esc(q.name || q.handle)}${q.verified ? `<i class="soc-tick">${IC.tick}</i>` : ''}</b>${q.name ? `<span>${esc(q.handle)}${q.date ? ` · ${esc(q.date)}` : ''}</span>` : ''}</p></header><p class="soc-t">${q.text}</p>${q.media ? `<img class="soc-media" src="${R}photos/${q.media}" alt="${esc(q.alt || '')}" loading="lazy">` : ''}</div>`;
 const social = (v, R) => { const one = c => { const on = c.on || 'x', [plat, icon] = SOC[on] || [on], who = (c.name || c.handle || '?').replace(/^[@u/]+/, '');
     const hue = [...who].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7), tick = c.verified ? `<i class="soc-tick" title="Verified">${IC.tick}</i>` : '';
     const av = c.avatar ? `<img class="soc-av" src="${R}photos/${c.avatar}" alt="" loading="lazy">` : `<span class="soc-av" style="--h:${hue}" aria-hidden="true">${esc(who[0].toUpperCase())}</span>`;
     const n = (k, x) => `<span>${IC[k]}${x ? `<b>${esc(x)}</b>` : ''}</span>`;
     const view = c.link ? `<a class="soc-link" href="${c.link}" target="_blank" rel="noopener">View on ${esc(plat)}</a>` : '';
     if (on === 'x') return `<article class="soc soc-x soc-post" data-r="fade">${c.sub ? `<p class="soc-sub">${esc(c.sub)}</p>` : ''}<header>${av}<p class="soc-who">${c.name ? `<b>${esc(c.name)}${tick}</b><span>${esc(c.handle || '')}</span>` : `<b>${esc(c.handle)}${tick}</b>`}</p><i class="soc-on" title="X">${XLOGO}</i></header>
-    <p class="soc-t">${c.text}</p>${c.media ? `<img class="soc-media" src="${R}photos/${c.media}" alt="" loading="lazy">` : ''}${c.date ? `<p class="soc-when">${esc(c.date)}${c.views ? ` · <b>${esc(c.views)}</b> Views` : ''}</p>` : ''}
-    <footer class="soc-acts">${n('reply', c.replies)}${n('repost', c.reposts)}${n('like', c.likes)}${c.date ? '' : n('views', c.views)}${n('save')}${n('share')}</footer>${view}</article>`;
+    <p class="soc-t">${c.text}</p>${c.media ? `<img class="soc-media" src="${R}photos/${c.media}" alt="" loading="lazy">` : ''}${c.quote ? quoted(c.quote, R) : ''}${c.date ? `<p class="soc-when">${esc(c.date)}${c.views ? ` · <b>${esc(c.views)}</b> Views` : ''}</p>` : ''}
+    <footer class="soc-acts">${n('reply', c.replies)}${n('repost', c.reposts)}${n('like', c.likes)}${c.date ? '' : n('views', c.views)}${n('save', c.saves)}${n('share')}</footer>${view}</article>`;
     if (on === 'instagram' && c.media) { const u = (c.handle || who).replace(/^@/, ''); return `<article class="soc soc-instagram soc-post" data-r="fade"><header>${av}<p class="soc-who"><b>${esc(u)}${tick}</b></p><i class="soc-more">${IC.more}</i></header>
     <img class="soc-media" src="${R}photos/${c.media}" alt="" loading="lazy">
     <div class="soc-ig"><footer class="soc-acts">${n('like')}${n('comment')}${n('send')}<span class="soc-save">${IC.save}</span></footer>${c.likes ? `<p class="soc-likes">${esc(c.likes)} likes</p>` : ''}
