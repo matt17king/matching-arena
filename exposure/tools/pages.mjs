@@ -114,24 +114,48 @@ ${hero || `<section class="pg-hero" data-theme="raven" data-blob=".28,.9,1,.12" 
 const credit = c => c ? ` <span class="ar-credit">Image: ${c[1] ? `<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>` : esc(c[0])}</span>` : '';
 const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const toc = list => `<nav class="ar-toc" aria-label="In this piece"><p class="mono">In this piece</p><ol>${list.filter(([k]) => k === 'h' || k === 'rank').map(([k, v]) => k === 'rank' ? `<li><a class="rk" data-n="${pad(v.n)}" href="#${slug(v.n + '-' + v.t)}">${v.t}</a></li>` : `<li><a href="#${slug(v)}">${v}</a></li>`).join('')}</ol></nav>`;
-const SOC = { x: ['X', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L6.9 4.2H4.9l12.1 16Z"/></svg>'],
-  tiktok: ['TikTok'], instagram: ['Instagram'], threads: ['Threads'], reddit: ['Reddit'], youtube: ['YouTube'], linkedin: ['LinkedIn'] };
-// how each platform shows its numbers under a post or comment
+const XLOGO = '<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L6.9 4.2H4.9l12.1 16Z"/></svg>';
+const SOC = { x: ['X', XLOGO], tiktok: ['TikTok'], instagram: ['Instagram'], threads: ['Threads'], reddit: ['Reddit'], youtube: ['YouTube'], linkedin: ['LinkedIn'] };
+// line icons drawn to look like each app's own buttons
+const ico = (d, f) => `<svg viewBox="0 0 24 24" aria-hidden="true"${f ? ' class="f"' : ''}><path d="${d}"/></svg>`;
+const IC = {
+  reply: ico('M3.5 11.2c0-4.3 3.5-7.7 7.8-7.7h1.6c4.3 0 7.6 3.5 7.6 7.8 0 2.9-1.6 5.5-4.1 6.8l-6.6 3.4v-2.8h-.6c-3.3 0-5.7-3.2-5.7-7.5z'),
+  repost: ico('M4.5 10V8.5a2.5 2.5 0 0 1 2.5-2.5h12m-3-3 3 3-3 3M19.5 14v1.5A2.5 2.5 0 0 1 17 18H5m3 3-3-3 3-3'),
+  like: ico('M12 20.3s-7.6-4.6-9.3-9.3C1.5 7.6 3.6 4.2 7 4.2c2.2 0 3.6 1.3 5 3.1 1.4-1.8 2.8-3.1 5-3.1 3.4 0 5.5 3.4 4.3 6.8-1.7 4.7-9.3 9.3-9.3 9.3z'),
+  views: ico('M5 20v-7M10 20V5M15 20v-10M20 20v-4'),
+  save: ico('M6 3.5h12v17l-6-4.2-6 4.2z'),
+  share: ico('M12 3.5v12M7 8.5l5-5 5 5M4.5 14v6h15v-6'),
+  comment: ico('M20.7 16.2A9 9 0 1 0 17.3 19.6L21.5 21z'),
+  send: ico('M21.5 2.5 10.3 13.7M21.5 2.5 14.5 21.5l-4.2-7.8-7.8-4.2z'),
+  more: ico('M5 12h.01M12 12h.01M19 12h.01'),
+  tick: ico('M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.97-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.97-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z', 1),
+};
+// how each platform shows its numbers under a comment
 const socFoot = (on, c) => { const n = (sym, x) => x ? `<span>${sym} ${esc(x)}</span>` : '';
   const parts = on === 'reddit' ? [n('▲', c.likes), n('💬', c.replies), c.date && `<span>${esc(c.date)}</span>`]
     : on === 'youtube' ? [c.date && `<span>${esc(c.date)}</span>`, n('👍', c.likes), n('Replies', c.replies)]
     : on === 'linkedin' ? [n('👍', c.likes), n('Comments', c.replies), c.date && `<span>${esc(c.date)}</span>`]
-    : on === 'tiktok' || on === 'instagram' ? [c.date && `<span>${esc(c.date)}</span>`, c.replies ? `<span>${esc(c.replies)} replies</span>` : '<span>Reply</span>', c.likes && `<span class="soc-heart">♥ ${esc(c.likes)}</span>`]
-    : [c.date && `<span>${esc(c.date)}</span>`, n('💬', c.replies), n('♥', c.likes)];
+    : [c.date && `<span>${esc(c.date)}</span>`, c.replies ? `<span>${esc(c.replies)} replies</span>` : '<span>Reply</span>', `<span class="soc-heart">${IC.like}${c.likes ? ` ${esc(c.likes)}` : ''}</span>`];
   const got = parts.filter(Boolean).join(''); return got || c.link ? `<footer>${got}${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">View post</a>` : ''}</footer>` : ''; };
-// social posts, recreated as cards from what was really posted: ['social', { via: ['HuffPost UK', 'https://...'], caption, posts: [{ on: 'x', name, handle, sub, text, date, likes, replies, link, avatar }] }]
-// Only ever real posts, word for word, with the source they were found in. 'sub' is the line above the post (a subreddit, "Replying to @spotify", a video title).
-// 'avatar' is an optional photo file; otherwise the card shows their initial.
+// social posts, shown the way they look on the app: ['social', { via: ['HuffPost UK', 'https://...'], caption, posts: [{ on: 'x', name, handle, verified, sub, text, media, date, likes, replies, reposts, views, link, avatar }] }]
+// Only ever real posts, word for word, with the source they were found in. Only fill in numbers (likes, views...) you actually saw; leave them out otherwise.
+// 'sub' is the line above the post (a subreddit, "Replying to @spotify", a video title). 'media' is a photo file shown in the post (an Instagram post's picture).
+// 'avatar' is an optional photo file; otherwise the card shows their initial. 'verified: true' adds the blue tick, only if the account really has one.
 const social = (v, R) => { const one = c => { const on = c.on || 'x', [plat, icon] = SOC[on] || [on], who = (c.name || c.handle || '?').replace(/^[@u/]+/, '');
-    const hue = [...who].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
-    return `<article class="soc soc-${esc(on)}" data-r="fade">${c.sub ? `<p class="soc-sub">${esc(c.sub)}</p>` : ''}<header>${c.avatar ? `<img class="soc-av" src="${R}photos/${c.avatar}" alt="" loading="lazy">` : `<span class="soc-av" style="--h:${hue}" aria-hidden="true">${esc(who[0].toUpperCase())}</span>`}<p>${c.name ? `<b>${esc(c.name)}</b>` : ''}${c.handle ? `<span>${esc(c.handle)}</span>` : ''}</p><i class="soc-on" title="${esc(plat)}">${icon || esc(plat)}</i></header>
+    const hue = [...who].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7), tick = c.verified ? `<i class="soc-tick" title="Verified">${IC.tick}</i>` : '';
+    const av = c.avatar ? `<img class="soc-av" src="${R}photos/${c.avatar}" alt="" loading="lazy">` : `<span class="soc-av" style="--h:${hue}" aria-hidden="true">${esc(who[0].toUpperCase())}</span>`;
+    const n = (k, x) => `<span>${IC[k]}${x ? `<b>${esc(x)}</b>` : ''}</span>`;
+    const view = c.link ? `<a class="soc-link" href="${c.link}" target="_blank" rel="noopener">View on ${esc(plat)}</a>` : '';
+    if (on === 'x') return `<article class="soc soc-x soc-post" data-r="fade">${c.sub ? `<p class="soc-sub">${esc(c.sub)}</p>` : ''}<header>${av}<p class="soc-who">${c.name ? `<b>${esc(c.name)}${tick}</b><span>${esc(c.handle || '')}</span>` : `<b>${esc(c.handle)}${tick}</b>`}</p><i class="soc-on" title="X">${XLOGO}</i></header>
+    <p class="soc-t">${c.text}</p>${c.media ? `<img class="soc-media" src="${R}photos/${c.media}" alt="" loading="lazy">` : ''}${c.date ? `<p class="soc-when">${esc(c.date)}${c.views ? ` · <b>${esc(c.views)}</b> Views` : ''}</p>` : ''}
+    <footer class="soc-acts">${n('reply', c.replies)}${n('repost', c.reposts)}${n('like', c.likes)}${c.date ? '' : n('views', c.views)}${n('save')}${n('share')}</footer>${view}</article>`;
+    if (on === 'instagram' && c.media) { const u = (c.handle || who).replace(/^@/, ''); return `<article class="soc soc-instagram soc-post" data-r="fade"><header>${av}<p class="soc-who"><b>${esc(u)}${tick}</b></p><i class="soc-more">${IC.more}</i></header>
+    <img class="soc-media" src="${R}photos/${c.media}" alt="" loading="lazy">
+    <div class="soc-ig"><footer class="soc-acts">${n('like')}${n('comment')}${n('send')}<span class="soc-save">${IC.save}</span></footer>${c.likes ? `<p class="soc-likes">${esc(c.likes)} likes</p>` : ''}
+    <p class="soc-t"><b>${esc(u)}</b> ${c.text}</p>${c.replies ? `<p class="soc-when">View all ${esc(c.replies)} comments</p>` : ''}${c.date ? `<p class="soc-when soc-date">${esc(c.date)}</p>` : ''}${view}</div></article>`; }
+    return `<article class="soc soc-${esc(on)}" data-r="fade">${c.sub ? `<p class="soc-sub">${esc(c.sub)}</p>` : ''}<header>${av}<p>${c.name ? `<b>${esc(c.name)}${tick}</b>` : ''}${c.handle ? `<span>${esc(c.handle)}</span>` : ''}</p><i class="soc-on" title="${esc(plat)}">${icon || esc(plat)}</i></header>
     <p class="soc-t">${c.text}</p>${socFoot(on, c)}</article>`; };
-  return `<figure class="ar-soc${v.posts.length > 1 ? ' many' : ''}">${v.posts.map(one).join('')}<figcaption>${v.caption || 'Posts recreated word for word'}${v.via ? ` <span class="ar-credit">Source: ${v.via[1] ? `<a href="${v.via[1]}" target="_blank" rel="noopener">${esc(v.via[0])}</a>` : esc(v.via[0])}</span>` : ''}</figcaption></figure>`; };
+  return `<figure class="ar-soc${v.posts.length > 1 ? ' many' : ''}">${v.posts.map(one).join('')}${v.caption || v.via ? `<figcaption>${v.caption || ''}${v.via ? ` <span class="ar-credit">Source: ${v.via[1] ? `<a href="${v.via[1]}" target="_blank" rel="noopener">${esc(v.via[0])}</a>` : esc(v.via[0])}</span>` : ''}</figcaption>` : ''}</figure>`; };
 const blocks = (list, R = '../../') => list.map(([k, v]) => k === 'h' ? `<h2 class="ar-h" id="${slug(v)}" data-r="fade">${v}</h2>`
   : k === 'stat' ? `<figure class="ar-stat" data-r="fade"><b>${esc(v[0])}</b><figcaption>${v[1]}${v[2] ? `<span class="mono">${esc(v[2])}</span>` : ''}</figcaption></figure>`
   : k === 'stats' ? `<figure class="ar-stats${v[2].some(([n]) => String(n).length > 3) ? ' long' : ''}" data-r="fade"><figcaption class="mono"><span>${esc(v[0])}</span><span>${esc(v[1] || '')}</span></figcaption><dl>${v[2].map(([n, what], i) => `<div style="--i:${i}"><dt>${esc(n)}</dt><dd>${esc(what)}</dd></div>`).join('')}</dl></figure>`

@@ -13,8 +13,8 @@ export default {
     ['h', 'What\'s happening'],
     ['p', `"Out of Time" is Fortnite's Chapter Finale, the one-off live event that closes one chapter of the game and opens the next. Players log in at the same moment and watch it together inside the game. Epic promised it would end with a musical performance that "reveals who Captain X is". Captain X, a masked treasure hunter, has been the face of the game since the season began on 1 November.`],
     ['p', `Drake's "first show in 3 years" needs a small footnote: he played a run of shows across Europe last summer, including headlining Wireless in London. Either way, this is the comeback he's chosen to make, and he's chosen a game.`],
-    ['social', { via: ['Complex', 'https://www.complex.com/music/a/jose-martinez/drake-fortnite-concert-out-time-captain-x'], caption: 'Drake\'s announcement on Instagram, recreated word for word.', posts: [
-      { on: 'instagram', name: 'Drake', handle: 'champagnepapi', text: 'My first show in 3 years. We back!!! See you Saturday Dec 5th at 2PM ET @fortnite', date: '3 Dec' },
+    ['social', { via: ['Complex', 'https://www.complex.com/music/a/jose-martinez/drake-fortnite-concert-out-time-captain-x'], posts: [
+      { on: 'instagram', name: 'Drake', handle: 'champagnepapi', verified: true, media: 'drake-fortnite-teaser.jpg', text: 'My first show in 3 years. We back!!! See you Saturday Dec 5th at 2PM ET @fortnite', date: '3 December' },
     ] }],
     ['h', 'A month of clues'],
     ['p', `The part I love is how Fortnite got here. It didn't announce Drake. It let people work it out.`],
@@ -26,7 +26,7 @@ export default {
       `<strong>2 December:</strong> Captain X appeared on another stream, handing out red Moncler jackets like the one Drake wore in "Hotline Bling".`,
     ]],
     ['p', `Every clue was made to be clipped, shared and argued about. Some fans guessed MrBeast. Some guessed The Rock. Some were sure it was Post Malone. By the time Drake posted, millions of people already cared about the answer.`],
-    ['social', { via: ['Khel Now'], caption: 'Fortnite leaker HYPEX tracking the clues on X, recreated word for word.', posts: [
+    ['social', { via: ['Khel Now'], caption: 'Fortnite leaker HYPEX, keeping track of the clues.', posts: [
       { on: 'x', name: 'HYPEX', handle: '@HYPEX', text: 'Captain X appeared on Kai Cenat\'s Stream too just now\n\nDecember 5th – Don\'t Be Late.' },
     ] }],
     ['h', 'Why a game, not a stadium'],

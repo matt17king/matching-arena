@@ -18,7 +18,7 @@ export default {
     ['stats', ['Audio Twin, week one', 'Spotify, Washington Post, Android Authority', [['170,000+', 'Sign-ups to one fan-made twin finder in about a day'], ['9+', 'Copycat sites within hours'], ['788m', 'People who listened on Spotify this year'], ['18+', 'Age you have to be to get a twin']]]],
     ['h', 'Everyone said the same thing'],
     ['p', `The reaction was almost unanimous. People loved the idea, then asked what they were meant to do with it. Creative Bloq summed it up in one line: "Why would you do this to us, Spotify?"`],
-    ['social', { via: ['HuffPost UK', 'https://www.huffingtonpost.co.uk/entry/spotify-wrapped-2026-feature-audio-twin_uk_6b102da4e4b0d2eeb434e552'], caption: 'Posts on X the day Wrapped came out, recreated word for word.', posts: [
+    ['social', { via: ['HuffPost UK', 'https://www.huffingtonpost.co.uk/entry/spotify-wrapped-2026-feature-audio-twin_uk_6b102da4e4b0d2eeb434e552'], caption: 'Posts on X the day Wrapped came out.', posts: [
       { on: 'x', handle: '@nekoharua', text: 'spotify hiding who your audio twin is feels like divorced parents keeping sisters apart' },
       { on: 'x', handle: '@unclekelloggs', text: 'that audio twin thing was cool but I thought they were gonna ACTUALLY connect us @Spotify' },
       { on: 'x', handle: '@orfeuslov', text: 'i want to meet my audio twin why is spotify not letting me follow them at least :((' },
