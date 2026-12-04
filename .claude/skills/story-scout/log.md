@@ -3,9 +3,9 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-04 (extra run)
-- Suggested 1: Drake is Fortnite's "Captain X": his first show in three years, inside a game, at the Out of Time live event (Sat 5 Dec, 2pm ET); teased by a Toronto billboard of his own Rolex
+- Suggested 1: Drake is Fortnite's "Captain X": his first show in three years, inside a game, at the Out of Time live event (Sat 5 Dec, 2pm ET); teased by a Toronto billboard of his own Rolex. Picked, written 4 Dec
 - Suggested 2: Luka Modric fronts Mackage's autumn/winter campaign "The Art of Precision" (3 Dec), plus its first trainer; a 41-year-old footballer as a luxury outerwear face
-- Suggested 3: TikTok made up about 80% of the follower growth of football's ten fastest-growing clubs this year (Inside World Football, 2 Dec)
+- Suggested 3: TikTok made up about 80% of the follower growth of football's ten clubs that added the most followers this year (Inside World Football, 2 Dec). Picked, written 4 Dec
 - Runner-up: Heinz x Tabasco ketchup in Brazil (one symbol, two brands); Roblox x Epidemic Sound music (2 Dec)
 - Avoided: Diego Gomez halfway-line goal (October); Vaseline "Baseline" (August)
 
