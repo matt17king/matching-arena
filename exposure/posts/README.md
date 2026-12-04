@@ -31,5 +31,7 @@ The body is a list of blocks, so articles are laid out, not one block of text:
 | big number | `['stat', ['+600%', 'Reach, with Molly-Mae Hague and Phil Foden', 'The Couture Club']]` |
 | callout box | `['callout', ['The takeaway', 'One or two sentences.']]` |
 | photo | `['img', ['file.jpg', 'Caption', 'Alt text', ['Credit', 'https://link']]]` (credit optional) |
+| upright photo | add `'tall'` as a fifth item to `img`, so it sits at its own shape with no bars |
+| social posts | `['social', { via: ['Where you found them', 'https://link'], caption: 'Optional', posts: [{ on: 'x', name: 'Optional', handle: '@who', text: 'Exactly what they wrote', date: 'Optional', likes: 'Optional', link: 'Optional', avatar: 'optional-photo.jpg' }] }]`. `on` can be x, tiktok, instagram, threads, reddit, youtube or linkedin. Only real posts, word for word, always with the source |
 
 Links inside an article are written from `/writing/<slug>/`, so another article is `../the-slug/`, an idea is `../../thinking/dormant-demand/`, and the home page is `../../`.
