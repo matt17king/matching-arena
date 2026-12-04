@@ -402,3 +402,14 @@ html.pg main { position: relative; z-index: 1; }
 .soc-tiktok, .soc-instagram, .soc-threads { background: #121212; border-color: #2a2a2a; } .soc-reddit { background: #0e1113; border-color: #2a3236; }
 @media (min-width: 900px) { .ar-soc.many .soc:nth-of-type(odd) { transform: translateX(-28px) rotate(-.6deg); } .ar-soc.many .soc:nth-of-type(even) { transform: translateX(28px) rotate(.6deg); } }
 .soc header .soc-av { color: #fff; } .soc header p > span:only-child { color: #e7e9ea; font-weight: 700; }
+/* each platform's own look */
+.soc-sub { margin: 0 0 10px !important; font-size: 13px !important; color: #71767b !important; }
+.soc-heart { margin-left: auto; }
+.soc-tiktok { background: #121212; border-color: #262626; } .soc-tiktok .soc-on { color: #fe2c55; } .soc-tiktok .soc-av { box-shadow: -2px 0 0 #25f4ee, 2px 0 0 #fe2c55; }
+.soc-instagram { background: #000; border-color: #262626; } .soc-instagram .soc-on { background: linear-gradient(90deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.soc-instagram .soc-av { box-shadow: 0 0 0 2px #000, 0 0 0 4px #d62976; } .soc-instagram .soc-heart, .soc-tiktok .soc-heart { color: #fe2c55; }
+.soc-threads { background: #101010; border-color: #2a2a2a; } .soc-threads .soc-on { color: #f3f5f7; }
+.soc-reddit { background: #0e1113; border-color: #2a3236; } .soc-reddit .soc-on, .soc-reddit .soc-sub { color: #ff4500 !important; } .soc-reddit .soc-av { border-radius: 50%; background: #ff4500; }
+.soc-youtube { background: #0f0f0f; border-color: #272727; } .soc-youtube .soc-on { color: #ff0033; } .soc-youtube footer { border-top: 0; padding-top: 2px; }
+.soc-linkedin { background: #fff; color: #000; border-color: #e0dfdc; } .soc-linkedin .soc-t { color: rgb(0 0 0 / .9) !important; } .soc-linkedin header b, .soc-linkedin header p > span:only-child { color: #000; }
+.soc-linkedin header span, .soc-linkedin footer, .soc-linkedin .soc-sub { color: rgb(0 0 0 / .6) !important; } .soc-linkedin footer { border-color: #e0dfdc; } .soc-linkedin .soc-on { color: #0a66c2; } .soc-linkedin header p { flex-direction: column; }

@@ -114,14 +114,23 @@ ${hero || `<section class="pg-hero" data-theme="raven" data-blob=".28,.9,1,.12" 
 const credit = c => c ? ` <span class="ar-credit">Image: ${c[1] ? `<a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>` : esc(c[0])}</span>` : '';
 const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const toc = list => `<nav class="ar-toc" aria-label="In this piece"><p class="mono">In this piece</p><ol>${list.filter(([k]) => k === 'h' || k === 'rank').map(([k, v]) => k === 'rank' ? `<li><a class="rk" data-n="${pad(v.n)}" href="#${slug(v.n + '-' + v.t)}">${v.t}</a></li>` : `<li><a href="#${slug(v)}">${v}</a></li>`).join('')}</ol></nav>`;
-// social posts, recreated as cards from what was really posted: ['social', { via: ['HuffPost UK', 'https://...'], posts: [{ on: 'x', name, handle, text, date, likes, link, avatar }] }]
-// Only ever real posts, word for word, with the source they were found in. 'avatar' is an optional photo file; otherwise the card shows their initial.
 const SOC = { x: ['X', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L6.9 4.2H4.9l12.1 16Z"/></svg>'],
-  tiktok: ['TikTok', ''], instagram: ['Instagram', ''], threads: ['Threads', ''], reddit: ['Reddit', ''], youtube: ['YouTube', ''], linkedin: ['LinkedIn', ''] };
-const social = (v, R) => { const one = c => { const [plat, icon] = SOC[c.on || 'x'] || [c.on, ''], who = (c.name || c.handle || '?').replace(/^@/, '');
+  tiktok: ['TikTok'], instagram: ['Instagram'], threads: ['Threads'], reddit: ['Reddit'], youtube: ['YouTube'], linkedin: ['LinkedIn'] };
+// how each platform shows its numbers under a post or comment
+const socFoot = (on, c) => { const n = (sym, x) => x ? `<span>${sym} ${esc(x)}</span>` : '';
+  const parts = on === 'reddit' ? [n('▲', c.likes), n('💬', c.replies), c.date && `<span>${esc(c.date)}</span>`]
+    : on === 'youtube' ? [c.date && `<span>${esc(c.date)}</span>`, n('👍', c.likes), n('Replies', c.replies)]
+    : on === 'linkedin' ? [n('👍', c.likes), n('Comments', c.replies), c.date && `<span>${esc(c.date)}</span>`]
+    : on === 'tiktok' || on === 'instagram' ? [c.date && `<span>${esc(c.date)}</span>`, c.replies ? `<span>${esc(c.replies)} replies</span>` : '<span>Reply</span>', c.likes && `<span class="soc-heart">♥ ${esc(c.likes)}</span>`]
+    : [c.date && `<span>${esc(c.date)}</span>`, n('💬', c.replies), n('♥', c.likes)];
+  const got = parts.filter(Boolean).join(''); return got || c.link ? `<footer>${got}${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">View post</a>` : ''}</footer>` : ''; };
+// social posts, recreated as cards from what was really posted: ['social', { via: ['HuffPost UK', 'https://...'], caption, posts: [{ on: 'x', name, handle, sub, text, date, likes, replies, link, avatar }] }]
+// Only ever real posts, word for word, with the source they were found in. 'sub' is the line above the post (a subreddit, "Replying to @spotify", a video title).
+// 'avatar' is an optional photo file; otherwise the card shows their initial.
+const social = (v, R) => { const one = c => { const on = c.on || 'x', [plat, icon] = SOC[on] || [on], who = (c.name || c.handle || '?').replace(/^[@u/]+/, '');
     const hue = [...who].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
-    return `<article class="soc soc-${esc(c.on || 'x')}" data-r="fade"><header>${c.avatar ? `<img class="soc-av" src="${R}photos/${c.avatar}" alt="" loading="lazy">` : `<span class="soc-av" style="--h:${hue}" aria-hidden="true">${esc(who[0].toUpperCase())}</span>`}<p>${c.name ? `<b>${esc(c.name)}</b>` : ''}${c.handle ? `<span>${esc(c.handle)}</span>` : ''}</p><i class="soc-on" title="${esc(plat)}">${icon || esc(plat)}</i></header>
-    <p class="soc-t">${c.text}</p>${c.date || c.likes || c.link ? `<footer>${c.date ? `<span>${esc(c.date)}</span>` : ''}${c.likes ? `<span>♥ ${esc(c.likes)}</span>` : ''}${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">View post</a>` : ''}</footer>` : ''}</article>`; };
+    return `<article class="soc soc-${esc(on)}" data-r="fade">${c.sub ? `<p class="soc-sub">${esc(c.sub)}</p>` : ''}<header>${c.avatar ? `<img class="soc-av" src="${R}photos/${c.avatar}" alt="" loading="lazy">` : `<span class="soc-av" style="--h:${hue}" aria-hidden="true">${esc(who[0].toUpperCase())}</span>`}<p>${c.name ? `<b>${esc(c.name)}</b>` : ''}${c.handle ? `<span>${esc(c.handle)}</span>` : ''}</p><i class="soc-on" title="${esc(plat)}">${icon || esc(plat)}</i></header>
+    <p class="soc-t">${c.text}</p>${socFoot(on, c)}</article>`; };
   return `<figure class="ar-soc${v.posts.length > 1 ? ' many' : ''}">${v.posts.map(one).join('')}<figcaption>${v.caption || 'Posts recreated word for word'}${v.via ? ` <span class="ar-credit">Source: ${v.via[1] ? `<a href="${v.via[1]}" target="_blank" rel="noopener">${esc(v.via[0])}</a>` : esc(v.via[0])}</span>` : ''}</figcaption></figure>`; };
 const blocks = (list, R = '../../') => list.map(([k, v]) => k === 'h' ? `<h2 class="ar-h" id="${slug(v)}" data-r="fade">${v}</h2>`
   : k === 'stat' ? `<figure class="ar-stat" data-r="fade"><b>${esc(v[0])}</b><figcaption>${v[1]}${v[2] ? `<span class="mono">${esc(v[2])}</span>` : ''}</figcaption></figure>`
