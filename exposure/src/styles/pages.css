@@ -238,6 +238,8 @@ html.pg main { position: relative; z-index: 1; }
 
 /* photos inside an article keep their own shape; credits for images that aren't Matt's */
 .ar-body .ar-ph.ar-in img { aspect-ratio: auto; height: auto; max-height: 88vh; object-fit: contain; background: rgb(var(--raven-c)); }
+/* upright images (a phone screenshot, a story card) sit at their own shape, narrower and centred, with no bars either side */
+.ar-body .ar-ph.ar-tall { width: min(100%, 400px); margin-inline: auto; } .ar-body .ar-ph.ar-tall img { max-height: none; }
 .ar-credit { white-space: nowrap; color: var(--mute); } .ar-credit a { color: inherit; }
 
 /* ---- the about opening: a pinned scene. The portrait never moves its edges: it only breathes in from its bottom-right
