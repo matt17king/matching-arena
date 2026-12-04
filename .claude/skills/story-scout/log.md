@@ -3,7 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-04 (morning run)
-- Suggested 1: Spotify Wrapped 2026's "Audio Twin" (launched 2 Dec): matched with a stranger you can't contact, fans built their own site to find them, Spotify had to deny it's fake; FC Barcelona players in the launch film. Could be a new piece or an update to the 1 Dec Wrapped article
+- Suggested 1: Spotify Wrapped 2026's "Audio Twin" (launched 2 Dec): matched with a stranger you can't contact, fans built their own site to find them, Spotify had to deny it's fake; FC Barcelona players in the launch film. Could be a new piece or an update to the 1 Dec Wrapped article. Picked, written 4 Dec
 - Suggested 2: Gentlr, the fake AI breakup start-up with posters in New York and DC, revealed as a stunt for the short film The Replica (reveal ~2-3 Dec, via WIRED)
 - Suggested 3: Turtle Beach's $25,000 GTA VI "Palm Hunt": find the in-game palm that matches its logo, judged by a real arborist (entries close 10 Dec)
 - Runner-up: Supreme x Elliott Smith sold out in 10 minutes despite backlash (Nov); BBC sends TikTok creators to break into a shipping container for This City Is Ours previews; Specsavers' human glasses rack for Black Friday
