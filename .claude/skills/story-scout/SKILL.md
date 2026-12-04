@@ -85,3 +85,5 @@ Keep it tight, scannable and in plain words: no jargon, short sentences, British
 ## After sending
 
 Append today's date and the headlines you suggested (top three and runners-up) to `.claude/skills/story-scout/log.md`, so nothing is suggested twice. When Matt picks one, write it as an article following `exposure/posts/README.md` (around 700 to 1,000 words, headed sections, a pull quote, a numbered "Steal this"), put it on the preview, and wait for his go-ahead before it goes live.
+
+When the story is partly about how people reacted online, show a few of the real posts with the `social` block (see `exposure/posts/README.md`): word for word, never invented or tidied up, always with the article or page you found them in. Note the handles and wording while researching so they're ready.
