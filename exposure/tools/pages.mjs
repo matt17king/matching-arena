@@ -137,6 +137,9 @@ const socFoot = (on, c) => { const n = (sym, x) => x ? `<span>${sym} ${esc(x)}</
     : on === 'linkedin' ? [n('👍', c.likes), n('Comments', c.replies), c.date && `<span>${esc(c.date)}</span>`]
     : [c.date && `<span>${esc(c.date)}</span>`, c.replies ? `<span>${esc(c.replies)} replies</span>` : '<span>Reply</span>', `<span class="soc-heart">${IC.like}${c.likes ? ` ${esc(c.likes)}` : ''}</span>`];
   const got = parts.filter(Boolean).join(''); return got || c.link ? `<footer>${got}${c.link ? `<a href="${c.link}" target="_blank" rel="noopener">View post</a>` : ''}</footer>` : ''; };
+// real Instagram posts, embedded with Instagram's own player so the video plays on the page: ['embed', { via: ['Instagram', 'https://www.instagram.com/gustavburton/'], caption, posts: [{ on: 'instagram', url: 'https://www.instagram.com/reel/ID/' }] }]
+// Use the clean post link (no ?lqvp= or other share tracking). If a post cannot be embedded, use a 'social' card instead.
+const embed = v => `<figure class="ar-emb${v.posts.length > 1 ? ' many' : ''}"><div class="ar-emb-g">${v.posts.map(c => `<blockquote class="instagram-media" data-instgrm-permalink="${c.url}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" data-instgrm-captioned><a href="${c.url}" target="_blank" rel="noopener">Watch this post on Instagram ↗</a></blockquote>`).join('')}</div>${v.caption || v.via ? `<figcaption>${v.caption || ''}${v.via ? ` <span class="ar-credit">Source: ${v.via[1] ? `<a href="${v.via[1]}" target="_blank" rel="noopener">${esc(v.via[0])}</a>` : esc(v.via[0])}</span>` : ''}</figcaption>` : ''}<script async src="https://www.instagram.com/embed.js"></script></figure>`;
 // social posts, shown the way they look on the app: ['social', { via: ['HuffPost UK', 'https://...'], caption, posts: [{ on: 'x', name, handle, verified, sub, text, media, date, likes, replies, reposts, views, link, avatar }] }]
 // Only ever real posts, word for word, with the source they were found in. Only fill in numbers (likes, views...) you actually saw; leave them out otherwise.
 // 'sub' is the line above the post (a subreddit, "Replying to @spotify", a video title). 'media' is a photo file shown in the post (an Instagram post's picture).
@@ -165,6 +168,7 @@ const blocks = (list, R = '../../') => list.map(([k, v]) => k === 'h' ? `<h2 cla
   : k === 'callout' ? `<aside class="ar-call" data-r="fade"><p class="mono">${esc(v[0])}</p><p>${v[1]}</p></aside>`
   : k === 'img' ? `<figure class="ar-ph ar-in${v[4] === 'tall' ? ' ar-tall' : ''}" data-r="fade"><img src="${R}photos/${v[0]}" alt="${esc(v[2] || '')}" loading="lazy" decoding="async"><figcaption>${v[1]}${credit(v[3])}</figcaption></figure>`
   : k === 'social' ? social(v, R)
+  : k === 'embed' ? embed(v)
   : k === 'p' ? `<p data-r="fade">${v}</p>`
   : k === 'q' ? `<blockquote class="ar-q" data-r="fade"><p>${v}</p></blockquote>`
   : k === 'list' ? `<ul class="ar-list" data-r="fade">${v.map(x => `<li>${x}</li>`).join('')}</ul>`
