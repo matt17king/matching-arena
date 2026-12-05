@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-05 (morning run)
+- Suggested 1: Decathlon's "The Restored Collection": ten items damaged when its Milan Cairoli store was looted (18 Oct) mended in gold by artist Anita Cerrato (kintsugi), shown in-store 1-9 Dec, auctioned for grassroots club Gorlese Calcio's new indoor gym, plus EUR 50,000 from Decathlon (TBWA\Italia)
+- Suggested 2: F1's finale is a music festival: Abu Dhabi GP weekend (3-6 Dec) with Imagine Dragons, The Chainsmokers and The Script; 339,000 fans in 2025, 136,000 of them at the concerts and after-parties
+- Suggested 3: Aldi's "PIB & MIX" pigs-in-blankets pick-and-mix counter touring London (2 Dec), Birmingham (3 Dec) and Manchester (4 Dec) (single source: Famous Campaigns)
+- Runner-up: Reebok x Pierre Gasly Club C Revenge (4 Dec); Superdrug's six-part TikTok/Reels soap "Love & Drama on the Joy Express"; 2026's top sports creators lists (Awful Announcing, Yahoo, 2 Dec)
+- Note: Drake's Fortnite show is today (5 Dec, 2pm ET); offered to update the 4 Dec piece afterwards
+
 ## 2026-12-04 (extra run)
 - Suggested 1: Drake is Fortnite's "Captain X": his first show in three years, inside a game, at the Out of Time live event (Sat 5 Dec, 2pm ET); teased by a Toronto billboard of his own Rolex. Picked, written 4 Dec
 - Suggested 2: Luka Modric fronts Mackage's autumn/winter campaign "The Art of Precision" (3 Dec), plus its first trainer; a 41-year-old footballer as a luxury outerwear face
