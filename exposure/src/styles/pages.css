@@ -450,4 +450,6 @@ html.pg main { position: relative; z-index: 1; }
 .ar-emb blockquote.instagram-media { padding: 24px; text-align: center; font-size: 15px; color: #262626; }
 .ar-emb blockquote.instagram-media a { color: #0095f6; font-weight: 600; text-decoration: none; }
 .ar-emb iframe.instagram-media { border-radius: 12px !important; }
+.ar-emb .tiktok-embed { margin: 0 !important; width: 100%; max-width: 340px !important; min-width: 280px !important; }
+.ar-emb blockquote.tiktok-embed { padding: 24px; border-radius: 12px; background: #fff; text-align: center; font-size: 15px; } .ar-emb blockquote.tiktok-embed a { color: #fe2c55; font-weight: 600; text-decoration: none; }
 .ar-emb figcaption { text-align: center; font-size: 14px; color: var(--mute); margin-top: 12px; }
