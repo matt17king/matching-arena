@@ -30,8 +30,6 @@ html.v2 .hd-cta { border-color: rgb(var(--bronze-c) / .55); } html.v2 .v-cta-red
 .v-h1 { font: 600 clamp(48px, 6.4vw, 124px)/.9 var(--disp); letter-spacing: -.045em; color: var(--ink); margin: 0 0 0 -.03em; max-width: 11ch; text-wrap: balance; isolation: isolate; }
 .v-h1 em { font-style: italic; }
 .v-why { margin: 0; max-width: 36ch; font: 500 clamp(18px, 1.55vw, 26px)/1.32 var(--sans); letter-spacing: -.01em; color: var(--body); text-wrap: pretty; }
-.v-offer { margin: -4px 0 4px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.v-offer li { padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 99px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .v-go { display: flex; flex-wrap: wrap; gap: 10px; }
 /* the proof, in one slim row: the full record follows straight after */
 .v-proof-row { list-style: none; margin: clamp(4px, 1.4vh, 14px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); border-top: 1px solid var(--line-strong); }
@@ -136,7 +134,7 @@ html.v2 .hd-cta { border-color: rgb(var(--bronze-c) / .55); } html.v2 .v-cta-red
     -webkit-mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .35) 72%, transparent 92%); mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .35) 72%, transparent 92%); }
   .v-hero::before { right: -10vw; top: 8%; width: 90vw; height: 40%; }
   .v-intro { max-width: none; gap: 14px; } .v-who { flex-direction: column; gap: 2px; }
-  .v-h1 { font-size: clamp(48px, 15vw, 84px); max-width: 9ch; } .v-offer { gap: 6px; margin: 0; } .v-offer li { padding: 6px 10px; font-size: 10px; } .v-why { font-size: 17px; max-width: 32ch; }
+  .v-h1 { font-size: clamp(48px, 15vw, 84px); max-width: 9ch; } .v-why { font-size: 17px; max-width: 32ch; }
   .v-go .btn { flex: 1 1 0; } .v-proof-row { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .v-proof-row li { padding: 12px 8px 0 0; gap: 4px; } .v-proof-row li + li { padding-left: 10px; } .v-proof-row b { font-size: 26px; } .v-proof-row span { font-size: 11px; }
   .v-q { font-size: clamp(42px, 13vw, 96px); } .v-q-sub { justify-self: start; text-align: left; }
