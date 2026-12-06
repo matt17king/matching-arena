@@ -73,9 +73,11 @@ $$('[data-r]').forEach(el => io.observe(el));
   if (box && !reduced) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); run(); } }, { threshold: 0.4 }); o.observe(box); }
 }
 
-/* ---------- the hero: the banner picture drifts a little as the page leaves it. Nothing else moves. */
+/* ---------- the hero: the portrait drifts down a little and fades as the page leaves it, so it is gone before the next scene changes the colours. Nothing else moves. */
 const bannerImg = $('[data-banner-img]');
-const heroTick = () => { if (reduced || scrollY > vh * 1.2) return; bannerImg.style.transform = `translate3d(0,${(scrollY * 0.05).toFixed(1)}px,0) scale(1.08)`; };
+const heroTick = () => { if (!bannerImg) return; const y = Math.min(scrollY, vh * 1.2), o = Math.max(0, 1 - y / (vh * 0.55)).toFixed(3);
+  if (bannerImg.dataset.o === o) return; bannerImg.dataset.o = o; bannerImg.style.opacity = o;   // the fade is not motion, so it happens with reduced motion too
+  if (!reduced) bannerImg.style.transform = `translate3d(0,${(y * 0.12).toFixed(1)}px,0)`; };
 
 /* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes */
 const ideas = $$('[data-idea]'), ideaSteps = $$('[data-list="idea-steps"] span'), ideaCount = $('[data-ideas-count]'); let ideaAt = -1;
