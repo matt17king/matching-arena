@@ -18,19 +18,23 @@ html.v2 .hd-cta { border-color: rgb(var(--bronze-c) / .55); } html.v2 .v-cta-red
 
 /* ---- 1. the hero, built like the About page: the face on the right, melting into the walnut, and one clear line on the left. ---- */
 .wd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.v-hero { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 6vh; padding: calc(var(--hd) + 3vh) var(--gut) clamp(32px, 9svh, 96px); }
+.v-hero { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--hd) + 4vh) var(--gut) 6vh; }
 .v-hero::before { content: ""; position: absolute; z-index: -2; right: 8vw; top: 18%; width: 46vw; height: 64%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--poppy-c) / .55), transparent); filter: blur(40px); opacity: .35; pointer-events: none; }
 .v-pic { position: absolute; z-index: -1; top: 0; right: 0; height: 100%; width: auto; aspect-ratio: 1; max-width: none; pointer-events: none; user-select: none; will-change: transform;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(90deg, transparent 18%, #000 52%);
   mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(90deg, transparent 18%, #000 52%); -webkit-mask-composite: source-in; mask-composite: intersect;
   animation: v-pic-in 1.6s var(--expo) both; }
 @keyframes v-pic-in { from { opacity: 0; filter: blur(18px); } }
-.v-who { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink); } .v-who b { font-weight: 500; } .v-who span { color: var(--bz); }
-.v-intro { display: grid; gap: clamp(16px, 2.6vh, 30px); max-width: min(62vw, 1040px); }
-.v-h1 { font: 600 clamp(48px, 6vw, 116px)/.92 var(--disp); letter-spacing: -.045em; color: var(--ink); margin: 0 0 0 -.03em; max-width: 13.5ch; text-wrap: balance; isolation: isolate; }
+.v-intro { position: relative; display: grid; justify-items: start; gap: clamp(16px, 2.6vh, 28px); max-width: min(60vw, 1000px); }
+.v-who { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink); } .v-who b { font-weight: 500; } .v-who span { color: var(--bz); }
+.v-h1 { font: 600 clamp(48px, 6.4vw, 124px)/.9 var(--disp); letter-spacing: -.045em; color: var(--ink); margin: 0 0 0 -.03em; max-width: 11ch; text-wrap: balance; isolation: isolate; }
 .v-h1 em { font-style: italic; }
-.v-why { margin: 0; max-width: 34ch; font: 500 clamp(19px, 1.7vw, 28px)/1.3 var(--sans); letter-spacing: -.01em; color: var(--body); text-wrap: pretty; }
-.v-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.v-why { margin: 0; max-width: 36ch; font: 500 clamp(18px, 1.55vw, 26px)/1.32 var(--sans); letter-spacing: -.01em; color: var(--body); text-wrap: pretty; }
+.v-go { display: flex; flex-wrap: wrap; gap: 10px; }
+/* the proof, in one slim row: the full record follows straight after */
+.v-proof-row { list-style: none; margin: clamp(4px, 1.4vh, 14px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); border-top: 1px solid var(--line-strong); }
+.v-proof-row li { display: grid; gap: 6px; padding: 14px clamp(14px, 2vw, 30px) 0 0; } .v-proof-row li + li { padding-left: clamp(14px, 2vw, 30px); border-left: 1px solid var(--line); }
+.v-proof-row b { font: 600 clamp(28px, 2.6vw, 46px)/.9 var(--disp); letter-spacing: -.04em; color: var(--ink); } .v-proof-row span { font-size: 13px; line-height: 1.3; color: var(--mute); max-width: 18ch; }
 
 /* ---- 2. the idea ---- */
 .v-say .pin-in { display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--hd) + 3vh) var(--gut) 7vh; }
@@ -123,12 +127,16 @@ html.v2 .hd-cta { border-color: rgb(var(--bronze-c) / .55); } html.v2 .v-cta-red
 .v-foot { color: var(--mute); }
 
 @media (max-width: 820px) {
-  .v-hero { justify-content: flex-end; gap: 0; padding-bottom: 5svh; } .v-who { position: absolute; top: calc(var(--hd) + 2svh); left: var(--gut); right: var(--gut); flex-direction: column; gap: 4px; }
-  .v-pic { top: calc(var(--hd) + 2svh); height: auto; width: 116vw; right: -8vw;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 58%, transparent 92%), linear-gradient(90deg, transparent 6%, #000 38%);
-    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 58%, transparent 92%), linear-gradient(90deg, transparent 6%, #000 38%); }
-  .v-hero::before { right: -10vw; top: 12%; width: 90vw; height: 50%; }
-  .v-intro { max-width: none; gap: 14px; } .v-h1 { font-size: clamp(42px, 12.4vw, 76px); } .v-why { font-size: 17px; max-width: 30ch; }
+  /* phones: the face sits at the top in the flow, and the words start where it fades out, so there is no dead space */
+  .v-hero { display: block; min-height: 0; padding: var(--hd) var(--gut) 5svh; }
+  .v-pic { position: relative; display: block; z-index: -1; width: calc(100% + 2 * var(--gut)); height: 52svh; max-width: none; margin: 0 calc(-1 * var(--gut)) -12svh; aspect-ratio: auto;
+    object-fit: cover; object-position: 100% 0; scale: 1.5; transform-origin: 100% 18%;
+    -webkit-mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .35) 72%, transparent 92%); mask-image: linear-gradient(180deg, #000 42%, rgb(0 0 0 / .35) 72%, transparent 92%); }
+  .v-hero::before { right: -10vw; top: 8%; width: 90vw; height: 40%; }
+  .v-intro { max-width: none; gap: 14px; } .v-who { flex-direction: column; gap: 2px; }
+  .v-h1 { font-size: clamp(44px, 13vw, 78px); max-width: 10ch; } .v-why { font-size: 17px; max-width: 32ch; }
+  .v-go .btn { flex: 1 1 0; } .v-proof-row { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v-proof-row li { padding: 12px 8px 0 0; gap: 4px; } .v-proof-row li + li { padding-left: 10px; } .v-proof-row b { font-size: 26px; } .v-proof-row span { font-size: 11px; }
   .v-q { font-size: clamp(42px, 13vw, 96px); } .v-q-sub { justify-self: start; text-align: left; }
   .v-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v-stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 12px 18px 0; } .v-stat + .v-stat { padding-left: 0; } .v-stat b { font-size: clamp(40px, 12.4vw, 96px); }
   .v-logos { grid-template-columns: repeat(6, minmax(0, 1fr)); } .v-top { grid-template-columns: 1fr auto; } .v-top span:last-child { display: none; } .v-top .v-more { grid-column: 1 / -1; justify-self: start; }
