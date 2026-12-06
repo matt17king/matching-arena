@@ -11,10 +11,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const pad = n => String(n).padStart(2, '0'), plain = s => s.replace(/<[^>]+>/g, '');
 const PAGES = [['about', 'About'], ['thinking', 'The thinking'], ['writing', 'Writing'], ['work', 'The work'], ['speaking', 'Speaking'], ['press', 'Press']];
 // The weekly writing: one file per article in posts/ (see posts/README.md), newest first
-// Articles live at /writing/<slug>/. topic is Sport, Marketing or Culture; idea is optional.
+// Articles live at /writing/<slug>/. topic is Sport, Fashion, Marketing or Culture; idea is optional.
 const POSTS = (await Promise.all(readdirSync(`${root}posts`).filter(f => /^\d{4}-\d\d-\d\d-.+\.js$/.test(f)).sort().reverse()
   .map(async f => ({ file: f, ...(await import(pathToFileURL(`${root}posts/${f}`).href)).default })))).sort((a, b) => `${b.date} ${b.time || '00:00'}`.localeCompare(`${a.date} ${a.time || '00:00'}`) || b.file.localeCompare(a.file));
-const TOPICS = ['Sport', 'Marketing', 'Culture'];
+const TOPICS = ['Sport', 'Fashion', 'Marketing', 'Culture'];
 for (const w of POSTS) {
   if (!TOPICS.includes(w.topic)) throw new Error(`posts/${w.file}: topic must be one of ${TOPICS.join(', ')}`);
 }
@@ -51,7 +51,7 @@ function shell({ id, path = id, crumb, title, desc, h1, lead, body, next, ldExtr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f0a07">
-<title>${esc(title)} | Matt King, sports marketing</title>
+<title>${esc(title)} | Matt King, sports and fashion marketing</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${ldType === 'Article' ? 'article' : 'website'}">
@@ -238,8 +238,8 @@ ${signup('../../')}
 /* ---------- writing: the hub */
 const [lead, ...rest] = POSTS, shown = TOPICS.filter(t => rest.some(w => w.topic === t));
 const writingHub = shell({
-  id: 'writing', title: "Writing: what's going on in sport, marketing and culture",
-  desc: "Weekly writing by Matt King on what's going on in sport, marketing and culture, and the plays worth stealing from it.",
+  id: 'writing', title: 'Writing on sport, fashion and culture',
+  desc: "Weekly writing by Matt King on what's going on in sport, fashion, marketing and culture, and the plays worth stealing from it.",
   h1: 'The <em class="hi">writing.</em>', lead: "What's going on in sport, marketing and culture, and what's worth stealing from it. A new piece every week.", next: ['work', 'The work'],
   ldExtra: [{ '@type': 'Blog', '@id': `${SITE}/writing/#blog`, name: 'Matt King: writing', url: `${SITE}/writing/`, author: { '@id': ME }, publisher: { '@id': ME },
     blogPost: POSTS.map(w => ({ '@type': 'BlogPosting', headline: w.title, url: `${SITE}/writing/${w.slug}/`, datePublished: w.date, author: { '@id': ME } })) }],
@@ -340,7 +340,7 @@ const speaking = shell({
 /* ---------- about */
 const about = shell({
   id: 'about', title: 'About',
-  desc: `${C.DESCRIPTOR} Matt King leads marketing across eight football rights portfolios at DAZN, and takes sport off the pitch and into culture.`,
+  desc: `${C.DESCRIPTOR} Matt King leads marketing across eight football rights portfolios at DAZN, has grown fashion brands including The Couture Club, and works where sport and fashion meet.`,
   h1: 'Matt <em class="hi">King.</em>', lead: esc(C.DESCRIPTOR), next: ['thinking', 'The thinking'],
   hero: `<section class="pin ab-hero" id="top" style="--len:1.15" data-pin="ab" data-theme="raven" data-blob=".72,.62,.9,.2" data-energy=".8">
   <div class="pin-in">
@@ -420,7 +420,7 @@ ${signup('../')}
 /* ---------- the work */
 const work = shell({
   id: 'work', title: 'The work: results, rights, brands and talent',
-  desc: 'Matt King\'s record in sports marketing: 3M+ fans brought onto DAZN, eight football rights portfolios, seven market zones, and work with Manchester City, FC Barcelona, adidas, Phil Foden and more.',
+  desc: 'Matt King\'s record in sport and fashion marketing: 3M+ fans brought onto DAZN, eight football rights portfolios, seven market zones, and work with Manchester City, FC Barcelona, adidas, Phil Foden and more.',
   h1: 'A track <em class="hi">record.</em>', lead: 'The numbers, the rights, the brands and the people. Where the thinking has been put to work.', next: ['speaking', 'Speaking'],
   body: `
 <section class="v-sec" id="record" data-theme="raven" data-blob=".1,.2,.92,.85" data-energy=".7">
@@ -520,7 +520,7 @@ ${POSTS.map(w => `- [${w.title}](${SITE}/writing/${w.slug}/) (${w.date}, ${w.top
 - Instagram: ${C.INSTAGRAM}
 `);
 writeFileSync(`${root}public/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-for (const [f, title, desc, path] of [['index.html', 'Matt King | Global sports marketing leader', '', ''], ['book/index.html', 'Book Matt King', '', 'book/'], ['world/index.html', 'Matt King — The virtual world', '', 'world/']]) {
+for (const [f, title, desc, path] of [['index.html', 'Matt King | Global marketing leader in sport and fashion', '', ''], ['book/index.html', 'Book Matt King', '', 'book/'], ['world/index.html', 'Matt King — The virtual world', '', 'world/']]) {
   let s = readFileSync(`${root}${f}`, 'utf8'); const d = (s.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   const block = `<!-- ld -->${SITE_LD(title, d, path)}<!-- /ld -->`;
   s = s.includes('<!-- ld -->') ? s.replace(/<!-- ld -->[\s\S]*?<!-- \/ld -->/, block) : s.replace('</head>', `${block}\n</head>`);

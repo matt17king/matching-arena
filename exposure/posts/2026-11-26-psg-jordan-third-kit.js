@@ -2,7 +2,7 @@ export default {
   slug: 'psg-jordan-third-kit',
   date: '2026-11-26',
   time: '07:00',
-  topic: 'Marketing',
+  topic: 'Fashion',
   title: 'PSG launched a shirt in Abidjan, Dakar and Casablanca',
   h1: 'PSG launched a shirt in <em>Abidjan, Dakar and Casablanca.</em>',
   dek: `Paris Saint-Germain and Jordan Brand took their new third kit on a journey through three African cities before bringing it home to Paris. Here's why going to where your fans are beats waiting for them to come to you.`,

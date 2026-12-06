@@ -8,18 +8,18 @@ export const INSTAGRAM = 'https://instagram.com/mattking.17';
 // Who Matt is, said the same way everywhere. Search engines and AI tools work out who a person is from repetition,
 // so the descriptor is copied word for word into every page title, the structured data, and the bios below.
 // Change it here and the whole site follows. Use the same words on LinkedIn, Instagram and every speaker profile.
-export const DESCRIPTOR = 'Global sports marketing leader. Football at DAZN.';
+export const DESCRIPTOR = 'Global marketing leader in sport and fashion. Football at DAZN.';
 export const PERSON = {
   name: 'Matt King', jobTitle: 'Global Marketing Manager, Football', employer: ['DAZN', 'https://www.dazn.com'],
   based: ['London', 'Manchester'],
   alumni: 'Webber International University', degree: 'Bachelor of Science, General Business Studies',
-  knowsAbout: ['Sports marketing', 'Football marketing', 'Fan growth', 'Sport and culture', 'Athlete and talent partnerships', 'Brand partnerships', 'Go-to-market strategy', 'Sports media rights marketing'],
+  knowsAbout: ['Sports marketing', 'Fashion marketing', 'Sport and fashion', 'Football marketing', 'Sportswear and kit collaborations', 'Influencer and creator marketing', 'Fan growth', 'Sport and culture', 'Athlete and talent partnerships', 'Brand partnerships', 'Go-to-market strategy', 'Sports media rights marketing'],
 };
 // Bios for event organisers, podcast hosts and press. Third person, so they can be pasted straight in.
 export const BIOS = [
-  ['One line', 'Matt King is a global sports marketing leader, working on football at DAZN.'],
-  ['Short', 'Matt King is a global sports marketing leader. As Global Marketing Manager for Football at DAZN, he leads marketing across eight football rights portfolios, including the FIFA World Cup, the UEFA Champions League, Serie A, LaLiga and the Bundesliga, in seven market zones. His work takes sport off the pitch and into culture.'],
-  ['Full', 'Matt King is a global sports marketing leader. As Global Marketing Manager for Football at DAZN, he leads marketing across eight football rights portfolios, including the FIFA World Cup, the UEFA Champions League, Serie A, LaLiga and the Bundesliga, in seven market zones, and brought more than three million FIFA+ fans onto DAZN. Before DAZN he co-founded 80 Four, a sport, health and lifestyle marketing agency named a finalist for Circle Networks Start Up of the Year, and grew brands including The Couture Club, American Golf and Gym King through partnerships with Phil Foden, Molly-Mae Hague, Niall Horan and Judy Murray. His work takes sport off the pitch and into culture: reaching new fans through the music, fashion and creators they already love. He is based between London and Manchester, and studied at Webber International University in Florida, where he played college soccer.'],
+  ['One line', 'Matt King is a global marketing leader in sport and fashion, working on football at DAZN.'],
+  ['Short', 'Matt King is a global marketing leader in sport and fashion. As Global Marketing Manager for Football at DAZN, he leads marketing across eight football rights portfolios, including the FIFA World Cup, the UEFA Champions League, Serie A, LaLiga and the Bundesliga, in seven market zones. He has also grown fashion and lifestyle brands, including The Couture Club, where reach rose 600% with Phil Foden and Molly-Mae Hague. His work takes sport and fashion to new audiences.'],
+  ['Full', 'Matt King is a global marketing leader in sport and fashion. As Global Marketing Manager for Football at DAZN, he leads marketing across eight football rights portfolios, including the FIFA World Cup, the UEFA Champions League, Serie A, LaLiga and the Bundesliga, in seven market zones, and brought more than three million FIFA+ fans onto DAZN. Before DAZN he co-founded 80 Four, a sport, health and lifestyle marketing agency named a finalist for Circle Networks Start Up of the Year, and grew brands including The Couture Club, American Golf and Gym King through partnerships with Phil Foden, Molly-Mae Hague, Niall Horan and Judy Murray. His work sits where sport and fashion meet: reaching new fans through the music, fashion and creators they already love. He is based between London and Manchester, and studied at Webber International University in Florida, where he played college soccer.'],
 ];
 // The route, with what happened at each stop. [year, where, what]
 export const CAREER = [
@@ -33,8 +33,8 @@ export const CAREER = [
 ];
 // Questions people (and AI search tools) ask. Answered in plain words on the About page.
 export const FAQ = [
-  ['Who is Matt King?', 'Matt King is a global sports marketing leader. He is Global Marketing Manager for Football at DAZN, where he leads marketing across eight football rights portfolios in seven market zones.'],
-  ['What is Matt King known for?', 'Taking sport off the pitch and into culture. His view is that culture is the side door: you reach new fans through the music, fashion and creators they already love, then put the sport in that world.'],
+  ['Who is Matt King?', 'Matt King is a global marketing leader in sport and fashion. He is Global Marketing Manager for Football at DAZN, where he leads marketing across eight football rights portfolios in seven market zones. Before that he grew fashion and lifestyle brands including The Couture Club and Gym King.'],
+  ['What is Matt King known for?', 'Working where sport and fashion meet, and taking both off the pitch and into culture. His view is that culture is the side door: you reach new fans through the music, fashion and creators they already love, then put the sport in that world.'],
   ['Which athletes and brands has Matt King worked with?', 'Phil Foden, Lamine Yamal, Molly-Mae Hague, Niall Horan, Judy Murray, Kyle Walker, Conor McGregor and Tom Aspinall, among others, and brands and properties including DAZN, FIFA+, Manchester City, FC Barcelona, adidas, Puma and The Couture Club.'],
   ['What are Matt King\'s ideas?', 'Three ideas sit under his work. Dormant demand: passion that\'s fully formed but has never been given a product, like the fans who already care about a sport\'s people but have nothing to watch. The side door: reaching new fans through the music, fashion and creators they already love. And idols sell, influencers inform: who you cast decides whether people notice or buy.'],
   ['Where is Matt King based?', 'Between London and Manchester.'],
@@ -181,7 +181,7 @@ export const SEATS = [
   ['Keynotes & talks', 'Culture is the side door into sport. For conferences, brands and teams.', 'Speaking enquiry', 'Will you speak at our event?', 'talk'],
   ['Panels', 'Rights, talent, formats, and where the next fans come from.', 'Panel invite', 'Can you join our panel?', 'panel'],
   ['Brand collaborations', 'Sport × fashion × culture partnerships built on fit, not just reach.', 'Brand collaboration', 'Can we build something together?', 'brand'],
-  ['Press comment', 'Quick, clear takes on sports marketing and culture.', 'Press comment', 'Can we get a quote from you?', 'press'],
+  ['Press comment', 'Quick, clear takes on sport, fashion and culture.', 'Press comment', 'Can we get a quote from you?', 'press'],
   ["Let's talk", 'Rights holders, founders, agencies, or anyone with an idea worth chasing.', 'Hello', 'Got five minutes?', 'hello'],
 ];
 // How each route reads on the booking pass (a three-letter code and a name), and in the sentence the booking page writes

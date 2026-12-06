@@ -143,6 +143,6 @@ export const TALKS = [
   { n: '03', idea: 'idols-sell-influencers-inform', h: 'Idols sell, influencers inform', p: 'What happened when footballers wore the menswear, and how to cast talent that actually sells.', for: 'Brands, talent teams and creators' },
 ];
 export const ALSO = ['The clipping economy', 'AI in marketing', 'Social media for businesses', 'Athlete and talent partnerships', 'From college soccer in Florida to football marketing'];
-export const FORMATS_SPEAK = [['Keynote', '20 to 40 minutes on one idea'], ['Panel', 'Sport, culture, fans and marketing'], ['Podcast', 'Long-form or a quick guest slot'], ['Guest lecture', 'Universities and courses'], ['Press comment', 'Sports marketing, fans and culture']];
+export const FORMATS_SPEAK = [['Keynote', '20 to 40 minutes on one idea'], ['Panel', 'Sport, culture, fans and marketing'], ['Podcast', 'Long-form or a quick guest slot'], ['Guest lecture', 'Universities and courses'], ['Press comment', 'Sport, fashion, fans and culture']];
 // [where, year, what it was about, photo]
 export const HEARD = [['The Cat Radio', '2026', 'Guest marketing expert, on the impact of social media on businesses.', 'radio.jpg']];

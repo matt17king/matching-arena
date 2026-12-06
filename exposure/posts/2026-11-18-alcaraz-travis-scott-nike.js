@@ -1,7 +1,7 @@
 export default {
   slug: 'alcaraz-travis-scott-nike',
   date: '2026-11-18',
-  topic: 'Culture',
+  topic: 'Fashion',
   title: 'Alcaraz, Travis Scott and the drop',
   h1: 'Alcaraz, Travis Scott and <em>the drop.</em>',
   dek: `When tennis's biggest young star previewed Travis Scott's Nike tennis shoe, the sport turned up somewhere it rarely goes: sneaker culture. Here's why that matters.`,
