@@ -5,7 +5,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 ## 2026-12-06 (morning run)
 - Suggested 1: Shah Rukh Khan's "Daddy Cool (King Version)" played at half-time of Barcelona v Celta Vigo at the Spotify Camp Nou (Sat 5 Dec), reported as the first Indian song played there (unverified); King out 24 Dec
 - Suggested 2: PUMA signs 15-year-old cricketer Vaibhav Sooryavanshi on a multi-year deal; "Watch Out" film with Brian Lara and Kareena Kapoor Khan; Bolt and Neymar welcome him (3 Dec)
-- Suggested 3: DFS x Just Eat "Just Seats": order a sofa on the takeaway app, four-hour delivery in London, Manchester and Glasgow (pilot 2-6 Dec)
+- Suggested 3: DFS x Just Eat "Just Seats": order a sofa on the takeaway app, four-hour delivery in London, Manchester and Glasgow (pilot 2-6 Dec). Picked, written 6 Dec
 - Runner-up: Drake's Fortnite show drew 19m+ players, Epic's biggest live event (5 Dec; update to the 4 Dec piece); The Game Awards' one-night GTA VI music performance (10 Dec); Moncler Grenoble FW26 with Chloe Kim (single source); Spotify "dry spell" billboards (The Drum ads of the week)
 - Checked and too old: Durex x Woodley United with Sean Dyche (Oct); clubs' Christmas campaigns (Chelsea 5 Nov, Liverpool ~9 Nov, Creative Boom 23 Nov)
 
