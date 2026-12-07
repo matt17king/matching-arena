@@ -36,7 +36,7 @@ const pageLd = (path, title, desc, extra = [], type) => ld([person(), { '@type':
   isPartOf: { '@id': `${SITE}/#site` }, about: { '@id': ME }, ...(path === 'about' ? { mainEntity: { '@id': ME } } : {}) }, ...extra]);
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}/${path ? path + '/' : ''}` })) });
 export const SITE_LD = (title, desc, path = '') => ld([person(), { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Matt King', publisher: { '@id': ME } },
-  { '@type': 'WebPage', '@id': `${SITE}/${path}`, url: `${SITE}/${path}`, name: title, description: desc, isPartOf: { '@id': `${SITE}/#site` }, about: { '@id': ME } }]);
+  { '@type': 'WebPage', '@id': path.startsWith('http') ? path : `${SITE}/${path}`, url: path.startsWith('http') ? path : `${SITE}/${path}`, name: title, description: desc, isPartOf: { '@id': `${SITE}/#site` }, about: { '@id': ME } }]);
 
 const top = (h2, count, note) => `<header class="v-top mono" data-r="fade"><h2>${h2}</h2><span>${count || ''}</span><span>${note || ''}</span></header>`;
 const lg = (name, file) => `<span class="lg" role="img" aria-label="${esc(name)}" style="-webkit-mask-image:url(../logos/${file});mask-image:url(../logos/${file})"></span>`;
@@ -520,7 +520,7 @@ ${POSTS.map(w => `- [${w.title}](${SITE}/writing/${w.slug}/) (${w.date}, ${w.top
 - Instagram: ${C.INSTAGRAM}
 `);
 writeFileSync(`${root}public/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-for (const [f, title, desc, path] of [['index.html', 'Matt King | Global marketing leader in sport and fashion', '', ''], ['book/index.html', 'Book Matt King', '', 'book/'], ['world/index.html', 'Matt King — The virtual world', '', 'world/']]) {
+for (const [f, title, desc, path] of [['index.html', 'Matt King | Global marketing leader in sport and fashion', '', ''], ['book/index.html', 'Book Matt King', '', 'book/'], ['world/index.html', 'Matt King — The virtual world', '', 'https://world.bymattking.com/']]) {
   let s = readFileSync(`${root}${f}`, 'utf8'); const d = (s.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   const block = `<!-- ld -->${SITE_LD(title, d, path)}<!-- /ld -->`;
   s = s.includes('<!-- ld -->') ? s.replace(/<!-- ld -->[\s\S]*?<!-- \/ld -->/, block) : s.replace('</head>', `${block}\n</head>`);
