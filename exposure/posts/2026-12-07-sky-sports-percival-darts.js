@@ -28,12 +28,13 @@ export default {
     ['callout', ['The takeaway', `Make it scarce, then put it on screen. A small run creates the story, and wearing it on air keeps the story going for weeks.`]],
     ['h', 'The bit I\'d push further'],
     ['p', `My only question is the numbers. With 160 pieces, most fans who see a presenter's jacket on Friday won't be able to buy one. Scarcity makes the headline, but it also means the collection could sell out before the tournament even starts.`],
-    ['p', `If it does, the smart move is a second, wider drop around the final on 3 January, when the most people are watching. Keep the first run as the collector's piece. Then give everyone else a version they can actually get.`],
+    ['p', `And if you're going to make a limited run for darts, there's only one number. One shirt in the collection literally has "One Hundred and Eighty" stitched across it, yet the whole run stops at 160. Twenty more pieces and Sky would have had the perfect line: "Only 180 made." Neither brand has said how it picked the numbers, but it feels like a missed maximum.`],
+    ['p', `If it sells out, the smart move is a second, wider drop around the final on 3 January, when the most people are watching. Keep the first run as the collector's piece. Then give everyone else a version they can actually get.`],
     ['h', 'Three things to steal'],
     ['steps', [
       ['Find the style your fans already have', 'Darts fans already dress up for Ally Pally. Percival didn\'t invent a look. It took one that was already there and made it wearable.'],
       ['Make your presenters the shop window', 'The pieces are worn on air for 17 days. That\'s product placement you already own, on your own channel.'],
-      ['Go small first', 'A run of 160 makes a story and sells out. Use the first drop to prove demand, then go bigger.'],
+      ['Go small first, and make the number mean something', 'A small run makes a story and sells out. Pick a number your fans will get (in darts, that\'s 180), prove demand, then go bigger.'],
     ]],
   ],
 };
