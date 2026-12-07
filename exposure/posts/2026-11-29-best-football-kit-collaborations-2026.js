@@ -2,6 +2,7 @@ export default {
   slug: 'best-football-kit-collaborations-2026',
   date: '2026-11-29',
   topic: 'Fashion',
+  meets: true, // also on the Sport meets fashion page
   title: 'The 10 best football kit collaborations of 2026',
   h1: 'The 10 best football kit <em>collaborations of 2026.</em>',
   dek: `A rapper took over Barcelona's shirt, a fashion house dressed France at the World Cup, and a third-tier German club let its fans design the kit. Here are the ten that worked best, and what to steal from each.`,
