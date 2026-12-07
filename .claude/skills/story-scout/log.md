@@ -2,6 +2,15 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-07 (morning run, thin weekend)
+- Matt's own pick: Sky Sports x Percival darts collection (launched 7 Dec, 160 pieces). Written 7 Dec
+- Suggested 1: Dr Pepper's giant-can Tuition Toss at US college football championship weekend (5 Dec): 18 years, $20m+ in tuition, future unclear as its CFP deal runs out after 2026 (Kansas City Star via Yahoo, 4 Dec)
+- Suggested 2: adidas Predator 27 "Icons Reborn" boots worn on pitch before launch; pack reportedly out 18 Dec (Footy Headlines, leak-based)
+- Suggested 3: Justice to perform GTA VI music live at The Game Awards (10 Dec); follow-up to the 6 Dec runner-up
+- Runner-up: EVISU x SP5DER first collab (out 14 Dec); Stage Tour, the Guitar Hero successor with Gibson (out 10 Dec); Bologna FC adopting F1 champion Kimi Antonelli (4 Nov, older)
+- Checked and too old: Abu Dhabi superyacht viral clip (30 Nov); Antonelli title (1 Nov); Hans Brinker positioning (2023)
+- Avoided: Man United fans blocking the team bus (5 Dec, protest)
+
 ## 2026-12-06 (morning run)
 - Suggested 1: Shah Rukh Khan's "Daddy Cool (King Version)" played at half-time of Barcelona v Celta Vigo at the Spotify Camp Nou (Sat 5 Dec), reported as the first Indian song played there (unverified); King out 24 Dec
 - Suggested 2: PUMA signs 15-year-old cricketer Vaibhav Sooryavanshi on a multi-year deal; "Watch Out" film with Brian Lara and Kareena Kapoor Khan; Bolt and Neymar welcome him (3 Dec)
