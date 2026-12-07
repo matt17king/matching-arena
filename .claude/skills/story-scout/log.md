@@ -3,6 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-07 (morning run, thin weekend)
+- Matt's own idea: Paddy Power Save Our Shirt (2019), angled on the FA's written reasons and the 2026/27 front-of-shirt gambling ban. Written 7 Dec
 - Matt's own pick: Sky Sports x Percival darts collection (launched 7 Dec, 160 pieces). Written 7 Dec
 - Suggested 1: Dr Pepper's giant-can Tuition Toss at US college football championship weekend (5 Dec): 18 years, $20m+ in tuition, future unclear as its CFP deal runs out after 2026 (Kansas City Star via Yahoo, 4 Dec)
 - Suggested 2: adidas Predator 27 "Icons Reborn" boots worn on pitch before launch; pack reportedly out 18 Dec (Footy Headlines, leak-based)
