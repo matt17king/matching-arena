@@ -1,7 +1,7 @@
 export default {
   slug: 'skims-advent-calendar-apology',
   date: '2026-12-06',
-  topic: 'Marketing',
+  topic: 'Fashion',
   title: 'Skims sold a $148 box of hair ties. The apology was genius.',
   h1: 'Skims sold a $148 box of hair ties. <em>The apology was genius.</em>',
   dek: `Kim Kardashian's brand put out an advent calendar with no clothes in it, and the internet tore it apart. Then Skims sent one email that turned angry buyers into returning customers. Here's what it got wrong, what it got right, and what every brand should take from it.`,

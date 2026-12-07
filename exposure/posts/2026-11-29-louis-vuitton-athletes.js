@@ -2,7 +2,7 @@ export default {
   slug: 'louis-vuitton-athletes',
   date: '2026-11-29',
   time: '12:00',
-  topic: 'Marketing',
+  topic: 'Fashion',
   title: 'Louis Vuitton is building a squad',
   h1: 'Louis Vuitton is <em>building a squad.</em>',
   dek: `A tennis player, a basketball player, a skateboarder, a table tennis player and now a figure skater. Here's why the world's biggest luxury brand picks athletes the way a club picks players.`,
