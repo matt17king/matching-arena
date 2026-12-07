@@ -3,7 +3,6 @@ export default {
   date: '2026-11-26',
   time: '09:00',
   topic: 'Fashion',
-  meets: true, // also on the Sport meets fashion page
   title: 'Man City put a fashion label on the pitch',
   h1: 'Man City put a fashion label <em>on the pitch.</em>',
   dek: `City walked out in the Champions League in an orange kit made with C.P. Company. Here's why the smartest fashion launch of the week happened during a football match.`,

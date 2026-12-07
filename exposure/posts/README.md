@@ -11,7 +11,7 @@ One file per article. The build (`node tools/pages.mjs`, run by `npm run build`)
 ## Adding one
 
 1. Copy `_template.js` to `YYYY-MM-DD-the-slug.js` (the date is the publish date; files starting with `_` are ignored).
-2. Fill it in. `topic` is `Sport`, `Fashion`, `Marketing` or `Culture`. Add `meets: true` when the piece is about sport and fashion together (a kit, a sportswear collab, an athlete in fashion); it then also shows on the Sport meets fashion page. `idea` is optional: `dormant-demand`, `the-side-door`, `idols-sell-influencers-inform`, or `null` when it doesn't fit one.
+2. Fill it in. `topic` is one of `Sport` (clubs, leagues, athletes winning fans), `Fashion` (kits, sportswear, fashion brands), `Culture` (music, games, creators, the internet) or `Brands` (campaigns from outside sport worth stealing). Each article has exactly one. `idea` is optional: `dormant-demand`, `the-side-door`, `idols-sell-influencers-inform`, or `null` when it doesn't fit one.
 3. Photos go in `public/photos/`. If an image isn't Matt's, credit it: `credit: ['Who', 'https://link']` for the cover, and the fourth item of an `img` block. A tall cover can keep its shape with `coverRatio: '4 / 5'`.
    Use plain words and short sentences.
    Aim for a proper article, like the idea pages: a strong `intro`, four to six headed sections, one pull quote, and a numbered "Steal this" to finish. Around 700 to 1,000 words.

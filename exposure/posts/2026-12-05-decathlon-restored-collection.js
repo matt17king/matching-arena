@@ -1,8 +1,7 @@
 export default {
   slug: 'decathlon-restored-collection',
   date: '2026-12-05',
-  topic: 'Sport',
-  meets: true, // also on the Sport meets fashion page
+  topic: 'Fashion',
   title: 'Looters smashed Decathlon\'s shop. It turned the damage into a gym.',
   h1: 'Looters smashed Decathlon\'s shop. <em>It turned the damage into a gym.</em>',
   dek: `Ten pieces of broken sports kit, mended with gold and auctioned to build a grassroots club a place to train. It's the best answer to a bad day I've seen from a brand this year.`,

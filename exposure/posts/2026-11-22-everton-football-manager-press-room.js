@@ -1,7 +1,7 @@
 export default {
   slug: 'everton-football-manager-press-room',
   date: '2026-11-22',
-  topic: 'Marketing',
+  topic: 'Sport',
   title: 'Everton gave a Football Manager fan a real press conference',
   h1: 'Everton gave a Football Manager fan a <em>real press conference.</em>',
   dek: `An Everton fan's Football Manager press conference in his bedroom went viral. Everton gave him the real room and the real captain. Here's why it was the best club content this month, and why it cost almost nothing.`,

@@ -1,7 +1,7 @@
 export default {
   slug: 'dfs-just-eat-just-seats',
   date: '2026-12-06',
-  topic: 'Marketing',
+  topic: 'Brands',
   title: 'You can now order a sofa on Just Eat. Yes, really.',
   h1: 'You can now order a sofa on Just Eat. <em>Yes, really.</em>',
   dek: `DFS put its seats on a takeaway app, delivered in four hours, for the week Christmas hosts start to panic. It sounds like a joke. It's actually one of the smartest ideas of the season.`,

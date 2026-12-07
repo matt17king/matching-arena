@@ -2,7 +2,6 @@ export default {
   slug: 'f1-nike',
   date: '2026-11-23',
   topic: 'Fashion',
-  meets: true, // also on the Sport meets fashion page
   title: 'F1 just signed Nike. It wants to be worn, not just watched.',
   h1: 'F1 just signed Nike. It wants to be <em>worn, not just watched.</em>',
   dek: `Formula 1 has made Nike its official apparel partner from 2027, and dropped the first collection the same day in Las Vegas. Here's why the biggest move in F1 this year isn't on the track.`,

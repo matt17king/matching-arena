@@ -1,7 +1,7 @@
 export default {
   slug: 'google-maps-without-europe',
   date: '2026-12-04',
-  topic: 'Marketing',
+  topic: 'Brands',
   title: 'Google launched Maps without Europe. Your thing is ready.',
   h1: 'Google launched Maps without Europe. <em>Your thing is ready.</em>',
   dek: `In 2005, Google Maps went live with road maps for the United States and not much else. Today more than 2 billion people use it every month. If you're still polishing, this one's for you.`,

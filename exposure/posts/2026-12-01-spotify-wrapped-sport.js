@@ -1,7 +1,7 @@
 export default {
   slug: 'spotify-wrapped-sport',
   date: '2026-12-01',
-  topic: 'Marketing',
+  topic: 'Brands',
   title: 'What sport can learn from Spotify Wrapped',
   h1: 'What sport can learn <em>from Spotify Wrapped.</em>',
   dek: `Any day now, hundreds of millions of people will post their year in music without being asked or paid. Here's why it works, and why it's one of the biggest open goals in sport.`,

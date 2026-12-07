@@ -1,7 +1,7 @@
 export default {
   slug: 'aldi-pigs-in-blankets-pick-and-mix',
   date: '2026-12-05',
-  topic: 'Marketing',
+  topic: 'Brands',
   title: 'Aldi put pigs in blankets on the pick and mix. Every brand should take notes.',
   h1: 'Aldi put pigs in blankets on the pick and mix. <em>Every brand should take notes.</em>',
   dek: `A sweet-shop counter, eight kinds of pigs in blankets and a free pot for everyone. It's a very silly idea, and that's exactly why it works.`,
