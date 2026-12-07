@@ -146,3 +146,31 @@ export const ALSO = ['The clipping economy', 'AI in marketing', 'Social media fo
 export const FORMATS_SPEAK = [['Keynote', '20 to 40 minutes on one idea'], ['Panel', 'Sport, culture, fans and marketing'], ['Podcast', 'Long-form or a quick guest slot'], ['Guest lecture', 'Universities and courses'], ['Press comment', 'Sport, fashion, fans and culture']];
 // [where, year, what it was about, photo]
 export const HEARD = [['The Cat Radio', '2026', 'Guest marketing expert, on the impact of social media on businesses.', 'radio.jpg']];
+
+// Topic pages: one page per topic at /writing/<slug>/, each gathering its articles. key is the post's topic.
+// Every article has exactly one topic. These are the pages Google ranks for the topic, so the words are written for people searching it.
+export const TOPIC_PAGES = [
+  { key: 'Sport', slug: 'sport', name: 'Sport',
+    title: 'Sports marketing: how sport wins new fans',
+    desc: "Matt King's writing on sports marketing: how clubs, leagues and athletes win new fans, from Baller League to Drive to Survive, and the lessons worth stealing.",
+    h1: 'Sports <em class="hi">marketing.</em>', lead: 'How clubs, leagues and athletes win new fans, and what any brand can steal from them.',
+    intro: "Sport has never had more fans it isn't reaching. These pieces look at the leagues, documentaries, signings and stunts that are changing that, and pull out the lesson in each." },
+  { key: 'Fashion', slug: 'fashion', name: 'Fashion',
+    title: 'Sport and fashion: kits, collabs and sportswear',
+    desc: 'Where sport meets fashion: football kits made by fashion labels, athletes as luxury faces, sportswear collabs and fashion launches. Matt King on what works and why.',
+    h1: 'Sport and <em class="hi">fashion.</em>', lead: 'Kits, collabs, sportswear and the fashion brands borrowing from sport.',
+    intro: 'Clubs ask fashion labels to design their kits, luxury houses sign athletes as their faces, and old football shirts sell like streetwear. These pieces look at what made each launch land, or fall flat.' },
+  { key: 'Culture', slug: 'culture', name: 'Culture',
+    title: 'Sport and culture: music, games and creators',
+    desc: 'How music, video games and creators bring new fans to sport. Matt King on Central Cee in GTA VI, IShowSpeed, Taylor Swift, Drake and more.',
+    h1: 'Sport and <em class="hi">culture.</em>', lead: 'Music, games and creators are how most people find sport now.',
+    intro: "Most new fans don't find sport through a match. They find it through a game, a song, a streamer or a meme. These pieces follow those side doors and what clubs and brands can learn from them." },
+  { key: 'Brands', slug: 'brands', name: 'Brands',
+    title: 'Brand campaigns worth stealing',
+    desc: 'Campaigns from outside sport worth stealing, from Aldi and DFS to Google Maps and Spotify, broken down by Matt King for sport and fashion brands.',
+    h1: 'Campaigns worth <em class="hi">stealing.</em>', lead: 'Ideas from brands outside sport that any club or label can borrow.',
+    intro: "Some of the best ideas for sport come from somewhere else: a supermarket's Christmas sweets, a sofa shop's stadium seats, a playlist that sounds like you. These pieces look at what worked and how you would use it." },
+];
+
+// The "For journalists" box on the Press page: what Matt can comment on, in the words a journalist would search.
+export const PRESS_TOPICS = ['Sport and fashion collaborations', 'Football kits and sportswear drops', 'Athletes and creators in marketing', 'How clubs and leagues win new fans', 'Sport, music and gaming crossovers', 'Brand launches, backlash and comebacks'];

@@ -1,7 +1,7 @@
 export default {
   slug: 'spotify-audio-twin',
   date: '2026-12-04',
-  topic: 'Marketing',
+  topic: 'Brands',
   title: 'Spotify gave everyone a twin. Then it hid them.',
   h1: 'Spotify gave everyone a twin. <em>Then it hid them.</em>',
   dek: `Wrapped's new "Audio Twin" shows you a stranger who listens just like you, and won't let you meet them. Within a day, fans had built their own way to find each other.`,

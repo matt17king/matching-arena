@@ -1,7 +1,7 @@
 export default {
   slug: 'the-clipping-economy',
   date: '2026-11-18',
-  topic: 'Marketing',
+  topic: 'Culture',
   title: 'The clipping economy',
   h1: 'The clipping <em>economy.</em>',
   dek: `Most people never see a full match. They see a clip, cut by someone else and posted somewhere else. Here's what sport can learn from the streamers who built a business on that.`,

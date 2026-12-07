@@ -1,7 +1,7 @@
 export default {
   slug: 'retro-football-shirts',
   date: '2026-11-28',
-  topic: 'Culture',
+  topic: 'Fashion',
   title: "Football can't stop remaking its old shirts",
   h1: "Football can't stop <em>remaking its old shirts.</em>",
   dek: `In ten days, Bologna, Bayern Munich and Luton Town all brought an old shirt back. Here's why a club's archive is turning into one of the best things it sells.`,

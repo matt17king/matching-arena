@@ -11,13 +11,18 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const pad = n => String(n).padStart(2, '0'), plain = s => s.replace(/<[^>]+>/g, '');
 const PAGES = [['about', 'About'], ['thinking', 'The thinking'], ['writing', 'Writing'], ['work', 'The work'], ['speaking', 'Speaking'], ['press', 'Press']];
 // The weekly writing: one file per article in posts/ (see posts/README.md), newest first
-// Articles live at /writing/<slug>/. topic is Sport, Fashion, Marketing or Culture; idea is optional.
+// Articles live at /writing/<slug>/. topic is Sport, Fashion, Culture or Brands (one each); idea is optional.
 const POSTS = (await Promise.all(readdirSync(`${root}posts`).filter(f => /^\d{4}-\d\d-\d\d-.+\.js$/.test(f)).sort().reverse()
   .map(async f => ({ file: f, ...(await import(pathToFileURL(`${root}posts/${f}`).href)).default })))).sort((a, b) => `${b.date} ${b.time || '00:00'}`.localeCompare(`${a.date} ${a.time || '00:00'}`) || b.file.localeCompare(a.file));
-const TOPICS = ['Sport', 'Fashion', 'Marketing', 'Culture'];
+const TOPICS = ['Sport', 'Fashion', 'Culture', 'Brands'];
 for (const w of POSTS) {
   if (!TOPICS.includes(w.topic)) throw new Error(`posts/${w.file}: topic must be one of ${TOPICS.join(', ')}`);
 }
+// topic pages: W.TOPIC_PAGES, one per topic. The pills on the writing page link to them.
+const TP = W.TOPIC_PAGES, topicOf = w => TP.find(t => t.key === w.topic);
+for (const t of TP) if (POSTS.some(w => w.slug === t.slug)) throw new Error(`topic page ${t.slug} has the same address as an article`);
+// the row of pills: All, then each topic. R is the way to /writing/ from the page; here is the topic being shown, if any.
+const pills = (R, here) => `<nav class="wr-filter" aria-label="Topics" data-r="fade"><a class="mono${here ? '' : ' on'}" href="${R || './'}"${here ? '' : ' aria-current="page"'}>All</a>${TP.map(t => `<a class="mono${t === here ? ' on' : ''}" href="${R}${t.slug}/"${t === here ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>`;
 const ALL = W.IDEAS, ideaName = id => ALL.find(a => a.id === id).name;
 
 // Structured data: tells search engines and AI tools, in their own language, who Matt is and what each page is.
@@ -42,7 +47,7 @@ const top = (h2, count, note) => `<header class="v-top mono" data-r="fade"><h2>$
 const lg = (name, file) => `<span class="lg" role="img" aria-label="${esc(name)}" style="-webkit-mask-image:url(../logos/${file});mask-image:url(../logos/${file})"></span>`;
 
 const deepen = (s, n) => n < 2 ? s : s.replace(/(href|src|data-root)="\.\.\//g, `$1="${'../'.repeat(n)}`).replace(/url\(\.\.\//g, `url(${'../'.repeat(n)}`);
-function shell({ id, path = id, crumb, title, desc, h1, lead, body, next, ldExtra, ldType, image, cls = '', hero }) {
+function shell({ id, path = id, crumb, title, desc, h1, lead, body, next, ldExtra, ldType, image, cls = '', hero, after = '' }) {
   const url = `${SITE}/${path}/`, at = PAGES.findIndex(p => p[0] === id);
   const depth = path.split('/').length;
   return deepen(`<!DOCTYPE html>
@@ -86,7 +91,7 @@ ${pageLd(path, title, desc, ldExtra, ldType === 'Article' ? 'WebPage' : ldType)}
 ${hero || `<section class="pg-hero" data-theme="raven" data-blob=".28,.9,1,.12" data-energy=".8">
   <p class="mono pg-crumb" data-r="fade">${crumb || `<span><a href="../">Matt King</a> / ${esc(PAGES[at][1])}</span><span>${pad(at + 1)} / ${pad(PAGES.length)}</span>`}</p>
   <h1 class="pg-h1" data-r="smear" data-split data-smear="50" style="--d:.1s">${h1}</h1>
-  <p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>
+  ${after ? `<div class="pg-lead-row"><p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>${after}</div>` : `<p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>`}
 </section>`}
 %%BODY%%
 <section class="pg-next" data-theme="poppy" data-blob=".5,.5,.5,.5" data-energy=".9">
@@ -240,7 +245,7 @@ const [lead, ...rest] = POSTS, shown = TOPICS.filter(t => rest.some(w => w.topic
 const writingHub = shell({
   id: 'writing', title: 'Writing on sport, fashion and culture',
   desc: "Weekly writing by Matt King on what's going on in sport, fashion, marketing and culture, and the plays worth stealing from it.",
-  h1: 'The <em class="hi">writing.</em>', lead: "What's going on in sport, marketing and culture, and what's worth stealing from it. A new piece every week.", next: ['work', 'The work'],
+  h1: 'The <em class="hi">writing.</em>', lead: "What's going on in sport, fashion, marketing and culture, and what's worth stealing from it. A new piece every week.", next: ['work', 'The work'],
   ldExtra: [{ '@type': 'Blog', '@id': `${SITE}/writing/#blog`, name: 'Matt King: writing', url: `${SITE}/writing/`, author: { '@id': ME }, publisher: { '@id': ME },
     blogPost: POSTS.map(w => ({ '@type': 'BlogPosting', headline: w.title, url: `${SITE}/writing/${w.slug}/`, datePublished: w.date, author: { '@id': ME } })) }],
   body: `
@@ -253,7 +258,7 @@ ${lead ? `<section class="v-sec" id="latest" data-theme="raven" data-blob=".9,.6
 </section>` : ''}
 ${rest.length ? `<section class="v-sec" id="all" data-theme="raven" data-blob=".1,.2,.92,.85" data-energy=".6">
   ${top('More writing', pad(rest.length), 'Newest first')}
-  ${shown.length > 1 ? `<div class="wr-filter" role="group" aria-label="Show" data-r="fade"><button type="button" class="mono on" data-filter="all">All</button>${shown.map(t => `<button type="button" class="mono" data-filter="${t}">${t}</button>`).join('')}</div>` : ''}
+  ${pills('')}
   <div class="pg-feats" data-feed>${rest.map((w, i) => pcard(w, '../', i % 3)).join('')}</div>
 </section>` : ''}
 ${signup('../')}`,
@@ -262,19 +267,21 @@ ${signup('../')}`,
 /* ---------- each article: its own page */
 const postPages = POSTS.map((w, i) => {
   const path = `writing/${w.slug}`, older = POSTS[i + 1], idea = w.idea && ALL.find(a => a.id === w.idea), url = `${SITE}/${path}/`;
-  const more = POSTS.filter(x => x !== w).slice(0, 3), fill = more.length < 3 ? ALL.filter(a => a !== idea).slice(0, 3 - more.length) : [];
+  // keep reading: the same topic first, then the same idea, newest first within each
+  const tp = topicOf(w), near = x => (x.topic === w.topic ? 2 : 0) + (w.idea && x.idea === w.idea ? 1 : 0);
+  const more = POSTS.filter(x => x !== w).map((x, k) => [x, near(x), k]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 3).map(([x]) => x), fill = more.length < 3 ? ALL.filter(a => a !== idea).slice(0, 3 - more.length) : [];
   const share = [['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`], ['X', `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(w.title)}`]];
   const [pw, ph] = w.photo ? dims(w.photo[0]) : [0, 0], wide = pw > ph;
   const hero = `<section class="pg-hero wr-hero${w.photo ? (wide ? (pw >= 1000 ? ' cine' : ' wide') : ' tall') : ' bare'}" data-theme="raven" data-blob=".28,.9,1,.12" data-energy=".8">
-  <p class="mono pg-crumb" data-r="fade"><span><a href="../../">Matt King</a> / <a href="../">Writing</a> / ${esc(w.topic)}</span><span>N<sup>o</sup> ${pad(POSTS.length - i)}</span></p>
-  ${w.photo ? `<img class="wr-glow" src="../../photos/${w.photo[0]}" alt="" aria-hidden="true" decoding="async">` : ''}
+  <p class="mono pg-crumb" data-r="fade"><span><a href="../">Matt King</a> / <a href="../writing/">Writing</a> / <a href="../writing/${tp.slug}/">${esc(w.topic)}</a></span><span>N<sup>o</sup> ${pad(POSTS.length - i)}</span></p>
+  ${w.photo ? `<img class="wr-glow" src="../photos/${w.photo[0]}" alt="" aria-hidden="true" decoding="async">` : ''}
   <div class="wr-words">
-    <p class="mono wr-kick" data-r="fade"><i aria-hidden="true"></i>${esc(w.topic)}</p>
+    <p class="mono wr-kick" data-r="fade"><i aria-hidden="true"></i><a href="../writing/${tp.slug}/">${esc(w.topic)}</a></p>
     <h1 class="pg-h1" data-r="smear" data-split data-smear="50" style="--d:.1s">${w.h1}</h1>
     <p class="pg-lead" data-r="fade" style="--d:.4s">${esc(w.dek)}</p>
-    <p class="mono wr-by" data-r="fade" style="--d:.55s"><span>By <a href="../../about/" rel="author">Matt King</a></span><time datetime="${w.date}">${day(w.date)}</time><span>${minutes(w)} min read</span></p>
+    <p class="mono wr-by" data-r="fade" style="--d:.55s"><span>By <a href="../about/" rel="author">Matt King</a></span><time datetime="${w.date}">${day(w.date)}</time><span>${minutes(w)} min read</span></p>
   </div>
-  ${w.photo ? `<figure class="wr-cover" data-tilt><div><img src="../../photos/${w.photo[0]}" alt="${esc(w.photo[3])}" width="${pw}" height="${ph}" decoding="async" fetchpriority="high"${w.photo[4] ? ` style="object-position:${w.photo[4]}"` : ''}></div><figcaption><b>${esc(w.photo[1])}</b> ${esc(w.photo[2])}${credit(w.credit)}</figcaption></figure>` : ''}
+  ${w.photo ? `<figure class="wr-cover" data-tilt><div><img src="../photos/${w.photo[0]}" alt="${esc(w.photo[3])}" width="${pw}" height="${ph}" decoding="async" fetchpriority="high"${w.photo[4] ? ` style="object-position:${w.photo[4]}"` : ''}></div><figcaption><b>${esc(w.photo[1])}</b> ${esc(w.photo[2])}${credit(w.credit)}</figcaption></figure>` : ''}
 </section>`;
   return [path, shell({
     hero,
@@ -291,6 +298,7 @@ const postPages = POSTS.map((w, i) => {
     <aside class="ar-side" data-r="fade">
       ${idea ? `<a class="ar-part" href="../../thinking/${idea.id}/"><span class="mono">Connects to the idea</span><b>${esc(idea.name)}</b><i aria-hidden="true">→</i></a>` : ''}
       ${toc(w.body)}
+      <p class="mono ar-share ar-topics"><span>Topic</span><a href="../${tp.slug}/">${esc(tp.name)}</a></p>
       <p class="mono ar-share"><span>Share</span>${share.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}<button type="button" class="mono" data-copy-link="${url}">Copy link</button></p>
     </aside>
     <article class="ar-body">
@@ -303,9 +311,30 @@ const postPages = POSTS.map((w, i) => {
 </section>
 ${signup('../../')}
 <section class="v-sec" data-theme="raven" data-blob=".1,.2,.92,.85" data-energy=".6">
-  ${top('Keep reading', '', '<a href="../">All writing</a>')}
+  ${top('Keep reading', '', `<a href="../${tp.slug}/">More on ${esc(tp.name)}</a>`)}
   <div class="pg-feats">${more.map((x, k) => pcard(x, '../../', k)).join('')}${fill.map((a, k) => card(a, '../../', more.length + k)).join('')}</div>
 </section>`,
+  })];
+});
+
+/* ---------- topic pages: every article on one topic, at /writing/<slug>/ */
+const topicPages = TP.map((t, i) => {
+  const path = `writing/${t.slug}`, url = `${SITE}/${path}/`, list = POSTS.filter(w => w.topic === t.key), nx = TP[(i + 1) % TP.length];
+  return [path, shell({
+    id: 'writing', path, title: t.title, desc: t.desc, ldType: 'CollectionPage', image: list[0]?.photo?.[0],
+    crumb: `<span><a href="../">Matt King</a> / <a href="../writing/">Writing</a> / ${esc(t.name)}</span><span>${list.length} pieces</span>`,
+    h1: t.h1, lead: esc(t.lead), next: [`writing/${nx.slug}`, nx.name],
+    ldExtra: [{ '@type': 'ItemList', '@id': `${url}#list`, name: t.title, numberOfItems: list.length,
+      itemListElement: list.map((w, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}/writing/${w.slug}/`, name: w.title })) },
+      crumbs([['Matt King', ''], ['Writing', 'writing'], [t.name, path]])],
+    body: `
+<section class="v-sec" id="all" data-theme="raven" data-blob=".9,.6,.1,.1" data-energy=".6">
+  ${top(esc(t.name), pad(list.length), 'Newest first')}
+  ${pills('../', t)}
+  <p class="wr-tp-intro" data-r="fade">${esc(t.intro)}</p>
+  <div class="pg-feats">${list.map((w, k) => pcard(w, '../../', k % 3)).join('')}</div>
+</section>
+${signup('../../')}`,
   })];
 });
 
@@ -456,9 +485,29 @@ const work = shell({
 /* ---------- press */
 const press = shell({
   id: 'press', title: 'Press: Matt King in the news',
-  desc: 'Press coverage of Matt King and 80 Four, the sport, health and lifestyle marketing agency he co-founded.',
-  h1: 'In the <em class="hi">press.</em>', lead: 'What has been written, and where.', next: ['about', 'About'],
+  desc: 'Press coverage of Matt King, plus quotes, bios and photos for journalists. Matt comments on sport, fashion and marketing: kits, collabs, athletes, creators and fan growth.',
+  h1: 'In the <em class="hi">press.</em>', lead: 'What has been written, and where. Journalists: quotes, bios and photos are right below.', next: ['about', 'About'],
   body: `
+<section class="v-sec pg-journo" id="journalists" data-theme="sky" data-blob=".8,.3,.2,.8" data-energy=".6">
+  ${top('For journalists', '', 'Quotes, bios and photos')}
+  <div class="pg-split">
+    <div>
+      <h2 class="pg-h3" data-r="fade">Need a quote on sport or <em>fashion?</em></h2>
+      <p class="pg-p" data-r="fade">I comment on sport, fashion and marketing for news, trade and broadcast. Send the question and your deadline, and I'll come back with a clear answer you can use word for word.</p>
+      <p class="pg-go" data-r="fade"><a class="btn" href="mailto:${C.EMAIL}?subject=${encodeURIComponent('Press comment')}"><span>Email me</span><i aria-hidden="true">→</i></a><a class="btn btn-line" href="../book/?for=press"><span>Send a request</span><i aria-hidden="true">→</i></a></p>
+      <p class="mono pg-journo-mail" data-r="fade"><a href="mailto:${C.EMAIL}">${C.EMAIL}</a><span>Comments are my own views, not my employer's.</span></p>
+    </div>
+    <div class="pg-journo-kit">
+      <div data-r="fade"><p class="mono">I can comment on</p><p class="pg-chips">${W.PRESS_TOPICS.map(t => `<i>${esc(t)}</i>`).join('')}</p></div>
+      <div class="pg-bios" data-r="fade"><article><header><span class="mono">Short bio · ${C.BIOS[1][1].split(/\s+/).length} words</span><button class="mono pg-copy" type="button" data-copy>Copy</button></header><p>${esc(C.BIOS[1][1])}</p></article></div>
+      <p class="mono pg-journo-more" data-r="fade"><a href="../about/#bios">More bios: one line and full</a></p>
+      <div class="pg-journo-pics" data-r="fade">
+        <a href="../photos/portrait.jpg" download="matt-king-headshot.jpg"><img src="../photos/portrait.jpg" alt="Matt King, headshot" loading="lazy" decoding="async"><span class="mono">Headshot ↓</span></a>
+        <a href="../photos/radio.jpg" download="matt-king-press-photo.jpg"><img src="../photos/radio.jpg" alt="Matt King on air" loading="lazy" decoding="async"><span class="mono">Press photo ↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="v-sec pg-press" data-theme="raven" data-blob=".9,.6,.1,.1" data-energy=".6">
   ${top('On the record', pad(C.PRESS.length), 'Newest first')}
   ${C.PRESS.map((p, i) => `<article class="pg-story${i % 2 ? ' flip' : ''}">
@@ -468,7 +517,7 @@ const press = shell({
 </section>`,
 });
 
-const OUT = [['about', about], ['thinking', thinking], ['writing', writingHub], ['work', work], ['speaking', speaking], ['press', press], ...articles, ...postPages];
+const OUT = [['about', about], ['thinking', thinking], ['writing', writingHub], ['work', work], ['speaking', speaking], ['press', press], ...articles, ...postPages, ...topicPages];
 for (const [path, html] of OUT) { mkdirSync(`${root}${path}`, { recursive: true }); writeFileSync(`${root}${path}/index.html`, html); }
 writeFileSync(`${root}tools/pages.json`, JSON.stringify(OUT.map(([path]) => `${path}/index.html`), null, 1) + '\n');
 writeFileSync(`${root}public/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...OUT.map(([path]) => path + '/'), 'book/'].map(u => `  <url><loc>${SITE}/${u}</loc><lastmod>${POSTS.find(w => u === `writing/${w.slug}/`)?.date || (['', 'writing/'].includes(u) && POSTS[0]?.date > W.PUBLISHED ? POSTS[0].date : W.PUBLISHED)}</lastmod></url>`).join('\n')}\n  <url><loc>https://world.bymattking.com/</loc></url>\n</urlset>\n`);
