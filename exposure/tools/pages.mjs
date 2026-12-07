@@ -21,7 +21,7 @@ for (const w of POSTS) {
 // topic pages: W.TOPIC_PAGES, one per topic plus Sport meets fashion (posts marked meets: true)
 const TP = W.TOPIC_PAGES, inTopic = (t, w) => t.key === 'meets' ? !!w.meets : w.topic === t.key, topicOf = w => TP.find(t => t.key === w.topic);
 for (const t of TP) if (POSTS.some(w => w.slug === t.slug)) throw new Error(`topic page ${t.slug} has the same address as an article`);
-const topicNav = (list, R) => `<nav class="wr-topics" aria-label="Topics">${list.map((t, i) => `<a href="${R}${t.slug}/" data-r="fade" style="--d:${i * 0.06}s"><span class="mono">${pad(POSTS.filter(w => inTopic(t, w)).length)} pieces</span><b>${esc(t.name)}</b><i aria-hidden="true">→</i></a>`).join('')}</nav>`;
+const topicNav = (list, R, label = 'Read by topic', here) => `<nav class="wr-index" aria-label="Topics" data-r="fade" style="--d:.55s"><span class="mono">${label}</span><p>${list.map(t => `<a href="${R}${t.slug}/"${t === here ? ' aria-current="page"' : ''}>${esc(t.name)}<sup class="mono">${pad(POSTS.filter(w => inTopic(t, w)).length)}</sup></a>`).join('<i aria-hidden="true">/</i>')}</p></nav>`;
 const ALL = W.IDEAS, ideaName = id => ALL.find(a => a.id === id).name;
 
 // Structured data: tells search engines and AI tools, in their own language, who Matt is and what each page is.
@@ -46,7 +46,7 @@ const top = (h2, count, note) => `<header class="v-top mono" data-r="fade"><h2>$
 const lg = (name, file) => `<span class="lg" role="img" aria-label="${esc(name)}" style="-webkit-mask-image:url(../logos/${file});mask-image:url(../logos/${file})"></span>`;
 
 const deepen = (s, n) => n < 2 ? s : s.replace(/(href|src|data-root)="\.\.\//g, `$1="${'../'.repeat(n)}`).replace(/url\(\.\.\//g, `url(${'../'.repeat(n)}`);
-function shell({ id, path = id, crumb, title, desc, h1, lead, body, next, ldExtra, ldType, image, cls = '', hero }) {
+function shell({ id, path = id, crumb, title, desc, h1, lead, body, next, ldExtra, ldType, image, cls = '', hero, after = '' }) {
   const url = `${SITE}/${path}/`, at = PAGES.findIndex(p => p[0] === id);
   const depth = path.split('/').length;
   return deepen(`<!DOCTYPE html>
@@ -90,7 +90,7 @@ ${pageLd(path, title, desc, ldExtra, ldType === 'Article' ? 'WebPage' : ldType)}
 ${hero || `<section class="pg-hero" data-theme="raven" data-blob=".28,.9,1,.12" data-energy=".8">
   <p class="mono pg-crumb" data-r="fade">${crumb || `<span><a href="../">Matt King</a> / ${esc(PAGES[at][1])}</span><span>${pad(at + 1)} / ${pad(PAGES.length)}</span>`}</p>
   <h1 class="pg-h1" data-r="smear" data-split data-smear="50" style="--d:.1s">${h1}</h1>
-  <p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>
+  ${after ? `<div class="pg-lead-row"><p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>${after}</div>` : `<p class="pg-lead" data-r="fade" style="--d:.4s">${lead}</p>`}
 </section>`}
 %%BODY%%
 <section class="pg-next" data-theme="poppy" data-blob=".5,.5,.5,.5" data-energy=".9">
@@ -244,7 +244,7 @@ const [lead, ...rest] = POSTS, shown = TOPICS.filter(t => rest.some(w => w.topic
 const writingHub = shell({
   id: 'writing', title: 'Writing on sport, fashion and culture',
   desc: "Weekly writing by Matt King on what's going on in sport, fashion, marketing and culture, and the plays worth stealing from it.",
-  h1: 'The <em class="hi">writing.</em>', lead: "What's going on in sport, marketing and culture, and what's worth stealing from it. A new piece every week.", next: ['work', 'The work'],
+  h1: 'The <em class="hi">writing.</em>', lead: "What's going on in sport, fashion, marketing and culture, and what's worth stealing from it. A new piece every week.", next: ['work', 'The work'], after: topicNav(TP, '../writing/'),
   ldExtra: [{ '@type': 'Blog', '@id': `${SITE}/writing/#blog`, name: 'Matt King: writing', url: `${SITE}/writing/`, author: { '@id': ME }, publisher: { '@id': ME },
     blogPost: POSTS.map(w => ({ '@type': 'BlogPosting', headline: w.title, url: `${SITE}/writing/${w.slug}/`, datePublished: w.date, author: { '@id': ME } })) }],
   body: `
@@ -255,10 +255,6 @@ ${lead ? `<section class="v-sec" id="latest" data-theme="raven" data-blob=".9,.6
     <div><p class="mono">${day(lead.date)} · ${esc(lead.topic)} · ${minutes(lead)} min read</p><h2>${lead.h1}</h2><p>${esc(lead.dek)}</p><span class="btn"><span>Read it</span><i aria-hidden="true">→</i></span></div>
   </a>
 </section>` : ''}
-<section class="v-sec" id="topics" data-theme="raven" data-blob=".5,.5,.5,.5" data-energy=".5">
-  ${top('Topics', pad(TP.length), 'Browse by topic')}
-  ${topicNav(TP, '')}
-</section>
 ${rest.length ? `<section class="v-sec" id="all" data-theme="raven" data-blob=".1,.2,.92,.85" data-energy=".6">
   ${top('More writing', pad(rest.length), 'Newest first')}
   ${shown.length > 1 ? `<div class="wr-filter" role="group" aria-label="Show" data-r="fade"><button type="button" class="mono on" data-filter="all">All</button>${shown.map(t => `<button type="button" class="mono" data-filter="${t}">${t}</button>`).join('')}</div>` : ''}
@@ -326,7 +322,7 @@ const topicPages = TP.map((t, i) => {
   return [path, shell({
     id: 'writing', path, title: t.title, desc: t.desc, ldType: 'CollectionPage', image: list[0]?.photo?.[0],
     crumb: `<span><a href="../">Matt King</a> / <a href="../writing/">Writing</a> / ${esc(t.name)}</span><span>${list.length} pieces</span>`,
-    h1: t.h1, lead: esc(t.lead), next: [`writing/${nx.slug}`, nx.name],
+    h1: t.h1, lead: esc(t.lead), next: [`writing/${nx.slug}`, nx.name], after: topicNav(TP, '../writing/', 'All topics', t),
     ldExtra: [{ '@type': 'ItemList', '@id': `${url}#list`, name: t.title, numberOfItems: list.length,
       itemListElement: list.map((w, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}/writing/${w.slug}/`, name: w.title })) },
       crumbs([['Matt King', ''], ['Writing', 'writing'], [t.name, path]])],
@@ -335,10 +331,6 @@ const topicPages = TP.map((t, i) => {
   ${top(esc(t.name), pad(list.length), 'Newest first')}
   <div class="wr-tp-intro" data-r="fade">${t.intro.map(x => `<p>${esc(x)}</p>`).join('')}</div>
   <div class="pg-feats">${list.map((w, k) => pcard(w, '../../', k % 3)).join('')}</div>
-</section>
-<section class="v-sec" id="topics" data-theme="raven" data-blob=".1,.2,.92,.85" data-energy=".6">
-  ${top('Other topics', '', '<a href="../">All writing</a>')}
-  ${topicNav(TP.filter(o => o !== t), '../')}
 </section>
 ${signup('../../')}`,
   })];
