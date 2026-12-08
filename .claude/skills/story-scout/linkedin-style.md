@@ -1,6 +1,6 @@
 # Matt's LinkedIn post style
 
-Use this when Matt asks for a LinkedIn post to go with an article. It's based on the Hypervenom post he wrote on 8 Dec 2026.
+Use this when Matt asks for a LinkedIn post to go with an article. It's based on the Hypervenom post he wrote on 8 Dec 2026. He scrapped that post before publishing because Nike had already re-released the orange Hypervenom in May 2025, so the comeback felt less special. The wording is still a good guide to his voice. Lesson: before writing a 'they're bringing it back' post, check whether the brand has already brought it back once.
 
 ## How it sounds
 - It opens with a short, personal hook that ends in an ellipsis ("This one has me excited...").
@@ -11,7 +11,7 @@ Use this when Matt asks for a LinkedIn post to go with an article. It's based on
 - It ends on a direct, practical nudge to brands ("So brands, go and find what your fans wanted at 12. They're probably waiting for you.").
 - It uses one emoji at most. No hashtags. The article link goes in only if he asks for it.
 
-## The post he used (Hypervenom, 8 Dec 2026)
+## The post he wrote, then scrapped (Hypervenom, 8 Dec 2026)
 
 This one has me excited...
 
