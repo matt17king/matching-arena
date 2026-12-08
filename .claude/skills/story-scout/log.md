@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-08 (morning run, thin)
+- Matt's own idea (7 Dec): Raptors x Tinder "Concourse Crush" dating series (episode one 5 Dec). Written and live 7 Dec
+- Suggested 1: Netflix's giant Fury and Joshua heads: two 500kg sculptures unveiled in Trafalgar Square (Mon 7 Dec), touring 600+ miles via Watford, Vicarage Road, Old Trafford and MediaCity to Cardiff before the fight (Fri 11 Dec); prelims also on TikTok (Boxing 24/7, Yahoo/NY Fights)
+- Suggested 2: Tom Brady praises Shepmates' parody of his Cowboys-Eagles call ("Bravo, you just made my day", 4 Dec): fan creators as the best promo a broadcaster gets
+- Suggested 3: Nike brings back the 2013 Hypervenom Phantom as the RGN "Volt Glow" (official images 2 Dec; release reported 10 Dec, leak-based)
+- Runner-up: Fury v Joshua faceoff at Cardiff Castle (7 Dec); TikTok Shop's Oxford Street live-shopping pop-up (30 Nov to 6 Dec); The Drum ads of the week, Natural Light's tool-belt bathrobe with Richard Karn (4 Dec)
+- Avoided: Joshua's Stake ambassador deal (betting); Man United fan protest (5 Dec)
+
 ## 2026-12-07 (morning run, thin weekend)
 - Matt's own idea: Paddy Power Save Our Shirt (2019), angled on the FA's written reasons and the 2026/27 front-of-shirt gambling ban. Written 7 Dec
 - Matt's own pick: Sky Sports x Percival darts collection (launched 7 Dec, 160 pieces). Written 7 Dec
