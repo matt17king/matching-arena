@@ -2,6 +2,15 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-09 (morning run, thin)
+- Matt's own picks (9 Dec): Fyre Festival 2027 teasers with Andy King (written and live 9 Dec); Charli xcx tribute act at the Jet2 Christmas party (checked: a tribute act, Rachel Fuller, not Charli; advised against a full article)
+- Suggested 1: Zara x Deportivo de La Coruna 120th anniversary collection: Zara's home-town club, launched 3 Dec for the 8 Dec anniversary, pieces for kids, babies and pets, some items sold out within hours (El Espanol, VAVEL, Telecinco)
+- Suggested 2: Tidal bans fully AI-generated music from 9 Dec, removing about 27-29 million tracks; "We're For Real" (Tidal, Engadget, DJ Mag, Music Business Worldwide)
+- Suggested 3: The Game Awards livestreamed inside Roblox for the first time, and a Roblox game (TTK) nominated for the first time (show 10 Dec; Variety)
+- Runner-up: Raising Cane's Elf on the Shelf cutouts ("Please don't steal... tag us"), with backlash over parents filming kids taking them; Nike adds Duke to its Blue Ribbon Elite NIL programme and extends to 2037 (7 Dec); J.Crew x US Ski & Snowboard collection on sale 8 Dec
+- Checked and couldn't verify: "Arena" athlete content app paying 80% of ad revenue (single source)
+- Avoided: Birmingham City fans criticising Demarai Gray (results, no culture angle)
+
 ## 2026-12-08 (morning run, thin)
 - Matt's own idea (7 Dec): Raptors x Tinder "Concourse Crush" dating series (episode one 5 Dec). Written and live 7 Dec
 - Suggested 1: Netflix's giant Fury and Joshua heads: two 500kg sculptures unveiled in Trafalgar Square (Mon 7 Dec), touring 600+ miles via Watford, Vicarage Road, Old Trafford and MediaCity to Cardiff before the fight (Fri 11 Dec); prelims also on TikTok (Boxing 24/7, Yahoo/NY Fights)
