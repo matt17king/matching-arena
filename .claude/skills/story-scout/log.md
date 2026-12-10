@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-10 (morning run)
+- Matt's own pick (9 Dec): Zara x Deportivo de La Coruna 120th collection (written and live 9 Dec)
+- Suggested 1: IFK Goteborg's 15 home shirts, one per Gothenburg district per home game; sponsor Serneke gave up the shirt front; season-long campaign wrapped (LBB, 7 Dec; Footy Headlines, March; Forsman & Bodenfors, Craft)
+- Suggested 2: Messi becomes Barbie's first footballer "Kenbassador" (on sale 8 Dec), in Messi x adidas kit, tattoos designed with Barbie's team (Campaign Middle East, The Athletic, USA Today, Complex)
+- Suggested 3: Major League Rugby x Creator Sports Network: creator-led co-streams and watch-alongs for the 2027 season on Twitch, YouTube, TikTok and more (MLR, 8 Dec)
+- Runner-up: Plusnet named PDC official partner, "Go Massive" at Ally Pally (9 Dec); Garage Beer x Vyper Chairs, 50 chairs sold out in under 5 minutes (Yahoo, ~late Nov); BBC on Jude Bellingham building a brand beyond the game (9 Dec, avoid the trademark dispute); The Game Awards tonight (10 Dec)
+- Avoided: Man United fan protest coverage; Cricket SA ticket row
+
 ## 2026-12-09 (morning run, thin)
 - Matt's own picks (9 Dec): Fyre Festival 2027 teasers with Andy King (written and live 9 Dec); Charli xcx tribute act at the Jet2 Christmas party (checked: a tribute act, Rachel Fuller, not Charli; advised against a full article)
 - Suggested 1: Zara x Deportivo de La Coruna 120th anniversary collection: Zara's home-town club, launched 3 Dec for the 8 Dec anniversary, pieces for kids, babies and pets, some items sold out within hours (El Espanol, VAVEL, Telecinco)
