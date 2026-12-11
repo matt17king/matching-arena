@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-11 (morning run)
+- Suggested 1: Takashi Murakami x LA Dodgers "Superbloom Collection": his smiling flowers on Dodgers marks for the first time, jerseys (incl. Ohtani), New Era caps, Marucci bat, Rawlings ball, plush; fourth drop since the 2025 Tokyo Series, on sale 10 Dec via Fanatics, Complex, MLB Shop (SI, 8 Dec). Sell-out not confirmed yet
+- Suggested 2: Newcastle United x Full Circle Brew Co: club-crest beer cans brewed 1.7 miles from St James' Park; three-can gift pack (Fortiter, Rotator, Repeater) under the club's licensing programme (NUFC, License Global, 10 Dec)
+- Suggested 3: Stanley 1913 x Arsenal Artist Series with Daryl Rainbow: "Mosaic by Many" night at The Gunners pub with Ray Parlour, fans made tiles on what Arsenal means to them (SoccerBible, 9 Dec)
+- Runner-up: GTA VI wins Game of the Year, 8 of 9 on the night, most awarded game in Game Awards history (Variety, 11 Dec), plus The Game Business names it best marketing campaign of 2026 for scarcity-led trailer drops (GTA already covered twice, so only as a marketing angle); Tremaine Emory named artistic director of ComplexCon Hong Kong 2027 (Complex, 9 Dec)
+- Avoided: Norwich fans' fundraiser after Philippe Clement's cancer diagnosis (health, not a marketing story); Man United x Betway (betting)
+
 ## 2026-12-10 (morning run)
 - Matt's own pick (9 Dec): Zara x Deportivo de La Coruna 120th collection (written and live 9 Dec)
 - Suggested 1: IFK Goteborg's 15 home shirts, one per Gothenburg district per home game; sponsor Serneke gave up the shirt front; season-long campaign wrapped (LBB, 7 Dec; Footy Headlines, March; Forsman & Bodenfors, Craft)
