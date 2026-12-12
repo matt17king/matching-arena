@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-12 (morning run)
+- Matt's own pick (11 Dec): Takashi Murakami x Dodgers Superbloom during the MLB lockout (written and live 11 Dec)
+- Suggested 1: Ards FC x Ash shirt: the band's 1977 30th anniversary strip for their drummer's childhood club; first run sold out in three hours in October, second run sold out, a third run now for Christmas; idea came from Ards superfan and fan liaison officer Adrian Monaghan (Irish News, 11 Dec)
+- Suggested 2: Nike "London Is Ours" boot pack made for one match only, Chelsea v London City Lionesses at Stamford Bridge (12 Dec), with match date and SW6 postcode on the boots, both clubs' mottos, plus pre-match tops and travel looks (SoccerBible, 11 Dec)
+- Suggested 3: Fury v Joshua as an entertainment product: Joshua won on a majority decision, but the bout was booed and called "boring"; 1am local start for US viewers on Netflix, Wonderwall singalong ringwalk, red carpet of Netflix stars (Guy Ritchie, The Gentlemen cast, Maya Jama) (PA via Greenock Telegraph, AOL/Mirror, 12 Dec). Fight already suggested 8 Dec, so only as a "great event, poor fight" angle
+- Runner-up: Fender x Cole Buxton capsule for Fender's 80th (Guitar.com, 11 Dec); Liverpool FC x STRAUSS workwear collection (LFC, 11 Dec, page wouldn't load to verify); Lyle & Scott x Fly Nowhere second drop (SoccerBible, 11 Dec); Oxford United x Tap Social beer (too close to Newcastle x Full Circle)
+- Checked and couldn't verify: Dua Lipa was going to perform at Fury v Joshua (single source)
+
 ## 2026-12-11 (morning run)
 - Suggested 1: Takashi Murakami x LA Dodgers "Superbloom Collection": his smiling flowers on Dodgers marks for the first time, jerseys (incl. Ohtani), New Era caps, Marucci bat, Rawlings ball, plush; fourth drop since the 2025 Tokyo Series, on sale 10 Dec via Fanatics, Complex, MLB Shop (SI, 8 Dec). Sell-out not confirmed yet
 - Suggested 2: Newcastle United x Full Circle Brew Co: club-crest beer cans brewed 1.7 miles from St James' Park; three-can gift pack (Fortiter, Rotator, Repeater) under the club's licensing programme (NUFC, License Global, 10 Dec)
