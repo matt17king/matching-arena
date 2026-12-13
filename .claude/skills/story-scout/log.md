@@ -2,6 +2,13 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-13 (morning run)
+- Suggested 1: NBA Cup final moved from Las Vegas to Hinkle Fieldhouse, Butler's 9,100-seat gym from 1928 (Hoosiers' final scenes): sold out on 1 Oct before the teams were known; light-up necklaces on every seat, Butler pep band and students, 100 flown-in superfans per team (idea from Wembanyama's Jackals fan group), Letterman-narrated hype video; Silver says other universities have asked to host. Celtics beat Spurs 94-84 (CBS Sports, USA Today, 11-12 Dec)
+- Suggested 2: Super Rugby Pacific x Roblox virtual kit store (announced Tue 8 Dec) criticised as "disappointing" by NZ online safety and gambling support groups; 35% of Roblox users are under 13 (RNZ, 11 Dec; games.gg)
+- Suggested 3: Netflix wins US rights to the 2030 and 2034 men's World Cups, outbidding Fox and Amazon, reportedly almost $4bn (AP sources, Variety, CNBC, 11 Dec). Netflix sport already covered twice, so only as a fresh angle
+- Runner-up: World Darts Championship moves to Ally Pally's Great Hall, +70,000 tickets to ~180,000, 5,000+ per session, after 2025 sold out before general sale (ESPN, 12 Dec); Twix compensating people born at Christmas (Famous Campaigns, 9 Dec, a little old); D'YAVOL X x Golden Goose trainers sell out (11 Dec, thin)
+- Avoided: Fury v Joshua aftermath (suggested 8 and 12 Dec); Chelsea 5-1 London City (boot pack suggested 12 Dec); Ards x Ash follow-ups (suggested 12 Dec); Stanley 1913 x Arsenal (suggested 11 Dec)
+
 ## 2026-12-12 (morning run)
 - Matt's own pick (11 Dec): Takashi Murakami x Dodgers Superbloom during the MLB lockout (written and live 11 Dec)
 - Suggested 1: Ards FC x Ash shirt: the band's 1977 30th anniversary strip for their drummer's childhood club; first run sold out in three hours in October, second run sold out, a third run now for Christmas; idea came from Ards superfan and fan liaison officer Adrian Monaghan (Irish News, 11 Dec)
