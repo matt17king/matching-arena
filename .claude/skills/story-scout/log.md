@@ -2,6 +2,11 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-13 (evening, asked for a fashion/culture pick)
+- Suggested: Heineken x Jeff Hamilton "Fan Jacket": 40 numbered black leather varsity jackets for New York basketball, Heineken only as a hidden green bottle in the skyline; not sold, won via @heineken_us sweepstakes (from 10 Dec) or at Extra Butter NYC on 15 Dec; agency LePub; part of "Fans Have More Friends" (LBB 10 Dec, ContentGrip 11 Dec, PR Newswire)
+- Runner-up: StreetSouk x Nike Air Force 1 celebrating Lagos (out 19 Dec, Hypebeast/Complex); BoF "How to turn sporting moments into fashion demand" (10 Dec); The Race "When did F1 become so fashionable?" (11 Dec)
+- Already covered, skipped: Bellingham x Calvin Klein (suggested earlier)
+
 ## 2026-12-13 (morning run)
 - Suggested 1: NBA Cup final moved from Las Vegas to Hinkle Fieldhouse, Butler's 9,100-seat gym from 1928 (Hoosiers' final scenes): sold out on 1 Oct before the teams were known; light-up necklaces on every seat, Butler pep band and students, 100 flown-in superfans per team (idea from Wembanyama's Jackals fan group), Letterman-narrated hype video; Silver says other universities have asked to host. Celtics beat Spurs 94-84 (CBS Sports, USA Today, 11-12 Dec)
 - Suggested 2: Super Rugby Pacific x Roblox virtual kit store (announced Tue 8 Dec) criticised as "disappointing" by NZ online safety and gambling support groups; 35% of Roblox users are under 13 (RNZ, 11 Dec; games.gg)
