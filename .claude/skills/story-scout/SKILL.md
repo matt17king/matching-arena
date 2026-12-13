@@ -78,6 +78,8 @@ Lead with a single line: **"Morning. Three stories for today's piece."** Then, f
 
 Then **"Also worth a look"**: two or three runners-up, one line each with a link.
 
+Then add **"Your X for today"**: a post of the day and three real X posts to reply to, each with a suggested reply. Follow `x-style.md` in this folder for how to find them, write them and lay them out.
+
 End with: **"Reply with 1, 2 or 3 (or a mix) and I'll write it up for the preview."**
 
 Keep it tight, scannable and in plain words: no jargon, short sentences, British spelling.

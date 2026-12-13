@@ -7,6 +7,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Suggested 2: Super Rugby Pacific x Roblox virtual kit store (announced Tue 8 Dec) criticised as "disappointing" by NZ online safety and gambling support groups; 35% of Roblox users are under 13 (RNZ, 11 Dec; games.gg)
 - Suggested 3: Netflix wins US rights to the 2030 and 2034 men's World Cups, outbidding Fox and Amazon, reportedly almost $4bn (AP sources, Variety, CNBC, 11 Dec). Netflix sport already covered twice, so only as a fresh angle
 - Runner-up: World Darts Championship moves to Ally Pally's Great Hall, +70,000 tickets to ~180,000, 5,000+ per session, after 2025 sold out before general sale (ESPN, 12 Dec); Twix compensating people born at Christmas (Famous Campaigns, 9 Dec, a little old); D'YAVOL X x Golden Goose trainers sell out (11 Dec, thin)
+- X pack (first one, sent in the evening): post on Hinkle ("They didn't sell the teams. They sold the room."); replies to @BobbyKrivitsky and @Elijah_Bryant3 (Hinkle) and @jaredwright17 (Super Rugby x Roblox)
 - Avoided: Fury v Joshua aftermath (suggested 8 and 12 Dec); Chelsea 5-1 London City (boot pack suggested 12 Dec); Ards x Ash follow-ups (suggested 12 Dec); Stanley 1913 x Arsenal (suggested 11 Dec)
 
 ## 2026-12-12 (morning run)
