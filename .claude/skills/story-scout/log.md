@@ -2,6 +2,9 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-13 (evening, Matt asked about Kai Cenat x Marvel)
+- Matt's own pick: Kai Cenat's "Road to Doomsday" marathon, 15 Marvel films streamed free and ad-free on Twitch and YouTube from 9 Dec, then the Avengers: Doomsday cast visit (told to "shut the f*** up"), backlash from fans and critics; Amazon's multi-year deal with Cenat, reportedly up to $125m (Digiday 9 Dec, Polygon 8 Dec, Mashable/Variety 8 Dec, Kotaku 12 Dec, ComicBookMovie 13 Dec). X post and reply to @JonAlba drafted
+
 ## 2026-12-13 (evening, asked for a fashion/culture pick)
 - Suggested: Heineken x Jeff Hamilton "Fan Jacket": 40 numbered black leather varsity jackets for New York basketball, Heineken only as a hidden green bottle in the skyline; not sold, won via @heineken_us sweepstakes (from 10 Dec) or at Extra Butter NYC on 15 Dec; agency LePub; part of "Fans Have More Friends" (LBB 10 Dec, ContentGrip 11 Dec, PR Newswire)
 - Runner-up: StreetSouk x Nike Air Force 1 celebrating Lagos (out 19 Dec, Hypebeast/Complex); BoF "How to turn sporting moments into fashion demand" (10 Dec); The Race "When did F1 become so fashionable?" (11 Dec)
