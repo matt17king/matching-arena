@@ -390,6 +390,7 @@ OUT.push(['contact', shell({
 })]);
 
 for (const [path, html] of OUT) { const dir = `${root}ai/${path ? path + '/' : ''}`; mkdirSync(dir, { recursive: true }); writeFileSync(dir + 'index.html', html); }
-writeFileSync(`${root}tools/ai.json`, JSON.stringify(OUT.map(([p]) => `ai/${p ? p + '/' : ''}index.html`), null, 1));
+// ai/office/index.html is written by hand (the working office, src/ai/office.js), so it is added to the list here
+writeFileSync(`${root}tools/ai.json`, JSON.stringify([...OUT.map(([p]) => `ai/${p ? p + '/' : ''}index.html`), 'ai/office/index.html'], null, 1));
 writeFileSync(`${root}public/ai/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#070708"/><path d="M16 46V18h6l10 16 10-16h6v28h-6V29l-8 13h-4l-8-13v17z" fill="#c8ff3e"/></svg>`);
 console.log(`ai: wrote ${OUT.length} pages`);

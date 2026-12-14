@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Office: watch AI do the work | Matt King / AI</title>
+<meta name="description" content="A working office of AI helpers. Give them a job and watch how it gets done, in plain English.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/ai/favicon.svg" type="image/svg+xml">
+<script type="module" src="../../src/ai/office.js"></script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="bubbles" aria-live="off"></div>
+
+<header class="top">
+  <a class="mark" href="../">Matt King <i>/</i> AI</a>
+  <span class="clock"><b id="clock">00:00</b><em id="shift">Night shift</em></span>
+  <a class="cta" href="../contact/">Start a project →</a>
+</header>
+
+<section class="intro" id="intro">
+  <p class="eyebrow">The office · open all night</p>
+  <h1>Don't read about AI. <em>Watch it work.</em></h1>
+  <p class="sub">Six rooms. Seven AI helpers. One person in charge. Give them a job and see how it gets done.</p>
+</section>
+
+<nav class="jobs" id="jobs" aria-label="Give the office a job">
+  <span class="jobs-h">Give them a job</span>
+  <div class="jobs-row" id="jobsRow"></div>
+</nav>
+
+<aside class="panel" id="panel" hidden aria-live="polite"></aside>
+
+<p class="honest">A simulation of how I work. The real helpers don't have legs.</p>
+
+<noscript><p class="nojs">This page shows a working office of AI helpers. It needs JavaScript. <a href="../services/">See what I build instead →</a></p></noscript>
+</body>
+</html>
