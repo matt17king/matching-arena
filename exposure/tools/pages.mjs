@@ -181,6 +181,7 @@ const blocks = (list, R = '../../') => list.map(([k, v]) => k === 'h' ? `<h2 cla
   : k === 'p' ? `<p data-r="fade">${v}</p>`
   : k === 'q' ? `<blockquote class="ar-q" data-r="fade"><p>${v}</p></blockquote>`
   : k === 'list' ? `<ul class="ar-list" data-r="fade">${v.map(x => `<li>${x}</li>`).join('')}</ul>`
+  : k === 'faq' ? `<dl class="pg-faq ar-faq" data-r="fade">${v.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl>`
   : `<ol class="ar-steps">${v.map(([t, d], i) => `<li data-r="fade"><span class="mono">${pad(i + 1)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>`).join('\n');
 const dims = f => { try { const b = readFileSync(new URL('../public/photos/' + f, import.meta.url)); let i = 2;
   while (i < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); } } catch {} return [4, 5]; };
@@ -291,7 +292,8 @@ const postPages = POSTS.map((w, i) => {
     ldExtra: [{ '@type': 'BlogPosting', '@id': `${url}#article`, headline: w.title, description: w.dek, author: { '@id': ME }, publisher: { '@id': ME }, datePublished: w.date, dateModified: w.updated || w.date,
       image: w.photo ? `${SITE}/photos/${w.photo[0]}` : undefined, mainEntityOfPage: url, wordCount: words(w), isPartOf: { '@id': `${SITE}/writing/#blog` }, articleSection: w.topic,
       about: idea ? { '@type': 'DefinedTerm', name: idea.name, description: idea.define, url: `${SITE}/thinking/${idea.id}/` } : undefined },
-      crumbs([['Matt King', ''], ['Writing', 'writing'], [w.title, path]])],
+      crumbs([['Matt King', ''], ['Writing', 'writing'], [w.title, path]]),
+      ...w.body.filter(([k]) => k === 'faq').map(([, v]) => ({ '@type': 'FAQPage', mainEntity: v.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }))],
     body: `
 <section class="v-sec ar" data-theme="raven" data-blob=".9,.6,.1,.1" data-energy=".5">
   <div class="ar-wrap">

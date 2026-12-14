@@ -468,3 +468,4 @@ html.pg main { position: relative; z-index: 1; }
 .pg-journo-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
 .pg-journo-pics a { display: grid; gap: 10px; text-decoration: none; color: var(--ink); } .pg-journo-pics img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 14px; box-shadow: 0 0 0 1px rgb(var(--bronze-c) / .3); transition: transform .3s; } .pg-journo-pics a:hover img { transform: translateY(-2px); }
 .pg-go .btn { white-space: nowrap; }
+.ar-faq { margin: 0 0 1.6em; } .ar-faq > div { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ar-faq dt { font-size: clamp(19px, 1.6vw, 25px); } .ar-faq dd { color: var(--body); }

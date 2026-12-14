@@ -3,10 +3,11 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-14 (morning run)
+- Matt's picks: 1 (Agent00) and 3 (Messi x Harry Potter), plus an SEO listicle on YouTube's 2026 lists. All three written for the preview 14 Dec
 - Suggested 1: Agent00 streams the NBA Cup final from courtside on Twitch (Fri 11 Dec, Hinkle Fieldhouse): hotel to press conference to warm-ups to sideline, with Prime Video's feed on his stream; six other creators streamed remotely; Twitch is covering 18 games this season; Adam Silver came over to congratulate him (Sportico, Mashable, NDTV). Follows the 13 Dec Hinkle pick, different angle
 - Suggested 2: Novira Cymru Premier's Christmas film "The Brightest Nights" by Cardiff agency CREO (10 Dec): a couple with 34 years of Friday night football; average crowds up 38%, total up 79% (16-team league, 86,000+ over 19 matchdays); seven Friday games on 18 Dec (FAW, Deeside.com, Nation.Cymru)
 - Suggested 3: Messi in HBO's Harry Potter promo: Hogwarts letter, broom, Gryffindor kit, Quidditch with Harry, ahead of the series premiere on Christmas Day (9 Dec; Bleacher Report, Marca). Flagged as five days old
-- Runner-up: adidas 2027 Filipinas home kit (Philstar, 14 Dec); YouTube's biggest creators, songs and trends of 2026 (Mashable, 12 Dec); Google's top searches of 2026 led by the World Cup, Haaland and GTA VI (~10 Dec)
+- Runner-up: adidas 2027 Filipinas home kit (Philstar, 14 Dec); YouTube's biggest creators, songs and trends of 2026 (YouTube and Mashable, 1 Dec); Google's top searches of 2026 led by the World Cup, Haaland and GTA VI (~10 Dec)
 - Checked and too old: Gorillaz FC x MUNDIAL shirts (Goal re-ran it 12 Dec, but the shirts went on sale months ago with The Mountain album)
 - X pack: post on Agent00 ("Don't change the job. Change the seat."); replies to @CymruLeagues and @NationCymru (Brightest Nights) and @scubaryan_ (Agent00 and Silver)
 - Avoided: Kai Cenat x Amazon deal (Kai covered 13 Dec); Netflix World Cup rights (rights deal); Man United Carrington blockade (protest)
