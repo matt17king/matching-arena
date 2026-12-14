@@ -1,9 +1,5 @@
 // The AI site. Scrolling is native: pinned scenes read the scroll position and ease towards it, as on the main site.
-//  1. the claim: the headline arrives a word at a time, "impossible" is struck out, and it pans out of focus as you leave
-//  2. start here: three ways in (plain links)
-//  3. the work: seven lines, one held on screen at a time. The scroll plays each one's proof
-//     (pictures deal out, a site scrolls in its window, a game you can play, subscriptions struck out, a night passing…)
-//  4. learn: six words on a strip that travels sideways   5. about   6. yours: the form
+// Each page uses a few of these: the home headline, a sentence that sharpens, a demo the scroll plays, a game, the note form.
 // Behind it all is the same WebGL light field the main site uses (src/gl/field.js), in this site's colours.
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
@@ -27,7 +23,7 @@ function smear(el) { if (!canSmear) return; const NS = 'http://www.w3.org/2000/s
   const step = now => { const sd = from * (1 - outExpo(clamp((now - t0) / 1300))); if (sd < 0.25) { el.style.filter = ''; f.remove(); return; } b.setAttribute('stdDeviation', `${sd.toFixed(2)} 0`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 { const c = document.createElement('canvas'); c.width = c.height = 240; const g = c.getContext('2d'), im = g.createImageData(240, 240);
   for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 128 + (Math.random() - 0.5) * 150; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); $('[data-grain]').style.backgroundImage = `url(${c.toDataURL()})`; }
-$$('[data-split]').forEach(split); 
+$$('[data-split]').forEach(split); const sayEl = $('[data-say]'); if (sayEl) split(sayEl); const sayWords = sayEl ? $$('.w', sayEl) : []; 
 
 /* ---------- colour: three rooms (dark, paper, lime), eased between as sections pass the middle of the screen */
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), a = (h, al = 1) => [...hex(h), al];
@@ -53,39 +49,32 @@ theme.write();
 const canvas = $('[data-field]'); let field = params.has('nogl') ? null : createField(canvas, { reduced });
 if (!field) root.classList.add('no-gl'); else field.lost(() => { field = null; root.classList.add('no-gl'); });
 
-/* ---------- the list: its lines, its proofs, its rail */
-const listSec = $('.s-list'), lines = $$('[data-line]'), proofs = $$('[data-proof]'), N = lines.length, countEl = $('[data-count]'), rail = $('[data-rail]');
-listSec.style.setProperty('--len', (N * 0.92).toFixed(2));
-rail.innerHTML = lines.map((_, i) => `<button aria-label="${_.dataset.name}"><i></i><b><span>${_.dataset.name}</span><em>${pad2(i + 1)}</em></b></button>`).join(''); const railBtns = $$('button', rail);
-$$('.how').forEach(b => b.addEventListener('click', () => { const open = b.closest('.l-line').classList.toggle('open'); b.setAttribute('aria-expanded', open); $('span', b).textContent = open ? 'Back to the work' : 'How it was made'; }));
-
-// what each proof does with its share of the scroll (t runs 0 to 1 while its line is held)
+/* ---------- the work: what each demo does with the scroll (t runs 0 to 1 while its page is held on screen) */
 const OFF = [[-34, -26], [40, -34], [38, 36], [-36, 40]], ROT = [-7, 6, -5, 8];
 const strip = el => { const s = $('.bw-strip', el), v = $('.bw-view', el); return t => { s.style.transform = `translate3d(0,${(-Math.max(0, s.offsetHeight - v.clientHeight) * smooth(clamp((t - 0.06) / 0.86))).toFixed(1)}px,0)`; }; };
-const PLAY = [
-  (() => { const figs = $$('.p-looks figure'); return t => figs.forEach((f, i) => { const k = out3(clamp(t * 2.4 - i * 0.24)); f.style.opacity = clamp(k * 1.8).toFixed(3);
+const PLAYS = {
+  looks: () => { const figs = $$('.p-looks figure'); return t => figs.forEach((f, i) => { const k = out3(clamp(t * 2.4 - i * 0.24)); f.style.opacity = clamp(k * 1.8).toFixed(3);
     f.style.transform = `translate(${(OFF[i][0] * (1 - k)).toFixed(2)}%, ${(OFF[i][1] * (1 - k)).toFixed(2)}%) rotate(${(ROT[i] * (1 - k)).toFixed(2)}deg) scale(${(0.82 + 0.18 * k).toFixed(3)})`;
-    f.firstElementChild.style.transform = `scale(${(1.28 - 0.28 * clamp(t * 1.25)).toFixed(3)})`; }); })(),
-  (() => { const s = strip($('.p-found')), ph = $('.ph img'); return t => { s(t); ph.style.objectPosition = `50% ${(smooth(clamp((t - 0.06) / 0.86)) * 100).toFixed(1)}%`; }; })(),
-  () => {},
-  (() => { const subs = $$('.subs s'), cnt = $('[data-subs]'), outs = $$('.kit-outs > div'); return t => { let left = 3;
+    f.firstElementChild.style.transform = `scale(${(1.28 - 0.28 * clamp(t * 1.25)).toFixed(3)})`; }); },
+  found: () => { const s = strip($('.p-found')), ph = $('.ph img'); return t => { s(t); ph.style.objectPosition = `50% ${(smooth(clamp((t - 0.06) / 0.86)) * 100).toFixed(1)}%`; }; },
+  game: () => () => {},
+  runs: () => { const subs = $$('.subs s'), cnt = $('[data-subs]'), outs = $$('.kit-outs > div'); return t => { let left = 3;
     subs.forEach((s, i) => { const k = clamp((t - 0.1 - i * 0.13) / 0.13); s.style.setProperty('--k', k.toFixed(3)); s.parentElement.style.opacity = lerp(1, 0.4, k).toFixed(2); if (k >= 1) left--; }); cnt.textContent = left;
-    outs.forEach((o, i) => { const k = out3(clamp((t - 0.5 - i * 0.1) / 0.16)); o.style.opacity = lerp(0.12, 1, k).toFixed(3); o.style.transform = `translateY(${((1 - k) * 22).toFixed(1)}px)`; }); }; })(),
-  (() => { const el = $('.p-night'), clock = $('[data-clock]'), lis = $$('.p-night li'), AT = [0.1, 0.36, 0.62, 0.97]; return t => { const u = smooth(clamp(t / 0.8)), m = 23 * 60 + Math.round(522 * u);
+    outs.forEach((o, i) => { const k = out3(clamp((t - 0.5 - i * 0.1) / 0.16)); o.style.opacity = lerp(0.12, 1, k).toFixed(3); o.style.transform = `translateY(${((1 - k) * 22).toFixed(1)}px)`; }); }; },
+  night: () => { const el = $('.p-night'), clock = $('[data-clock]'), lis = $$('.p-night li'), AT = [0.1, 0.36, 0.62, 0.97]; return t => { const u = smooth(clamp(t / 0.8)), m = 23 * 60 + Math.round(522 * u);
     clock.textContent = `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`; el.style.setProperty('--x', `${(8 + u * 84).toFixed(1)}%`); el.style.setProperty('--y', `${(82 - Math.sin(Math.PI * (0.12 + u * 0.76)) * 58).toFixed(1)}%`); el.style.setProperty('--day', clamp((u - 0.62) / 0.38).toFixed(3));
-    lis.forEach((li, i) => li.classList.toggle('lit', u >= AT[i])); }; })(),
-  (() => { const s = strip($('.p-biz')), ns = $$('.nums b'); return t => { s(t); const k = out3(clamp((t - 0.08) / 0.5)); ns.forEach(b => { b.textContent = Math.round(+b.dataset.n * k); }); }; })(),
-  () => {},
-];
-if (reduced) PLAY.forEach((f, i) => { if (i !== 1 && i !== 5) f(1); });
+    lis.forEach((li, i) => li.classList.toggle('lit', u >= AT[i])); }; },
+  biz: () => { const s = strip($('.p-biz')), ns = $$('.nums b'); return t => { s(t); const k = out3(clamp((t - 0.08) / 0.5)); ns.forEach(b => { b.textContent = Math.round(+b.dataset.n * k); }); }; },
+};
+const workPin = $('[data-play]'), playName = workPin?.dataset.play, play = playName ? PLAYS[playName]() : null, progEl = $('[data-prog]');
 
-// line 07 types what people say
-{ const el = $('[data-type]'), SAY = ['We\'ve always wanted to…', 'It would take us months to…', 'We pay every month for…', 'Nobody here knows how to…']; let i = 0, n = 0, dir = 1, wait = 0;
-  if (reduced) el.textContent = SAY[0]; else setInterval(() => { if (listAt !== N - 1) return; if (wait-- > 0) return; n += dir; el.textContent = SAY[i].slice(0, n);
+// the closing question types what people say
+{ const el = $('[data-type]'), SAY = ['We\'ve always wanted to…', 'It would take us months to…', 'We pay every month for…', 'Nobody here knows how to…']; let i = 0, n = SAY[0].length, dir = -1, wait = 40;
+  if (el && !reduced) setInterval(() => { if (wait-- > 0) return; n += dir; el.textContent = SAY[i].slice(0, n);
     if (n >= SAY[i].length) { dir = -1; wait = 26; } else if (n <= 0) { dir = 1; i = (i + 1) % SAY.length; wait = 6; } }, 55); }
 
-/* ---------- line 03: keepy-uppy. Tap the ball to kick it; it must not touch the floor. */
-const game = (() => {
+/* ---------- the game page: keepy-uppy. Tap the ball to kick it; it must not touch the floor. */
+const game = $('#game') && (() => {
   const box = $('#game'), c = $('canvas', box), g = c.getContext('2d'), scoreEl = $('#score'), bestEl = $('#best'), tap = $('#tap');
   let W = 0, H = 0, R = 30, ball = { x: 0, y: 0, vx: 0, vy: 0, spin: 0, a: 0 }, score = 0, best = 0, live = false, sparks = [], last = 0, idle = 0;
   try { best = +localStorage.getItem('mk-keepy') || 0; } catch { /* private window */ } bestEl.textContent = best;
@@ -110,38 +99,35 @@ const top = el => el.getBoundingClientRect().top + scrollY;
 function measure() { vw = innerWidth; vh = innerHeight;
   zones = $$('[data-zone]').map(el => ({ top: top(el), bottom: top(el) + el.offsetHeight, name: el.dataset.zone, blob: el.dataset.blob.split(',').map(Number), energy: +el.dataset.energy }));
   pins = Object.fromEntries($$('[data-pin]').map(el => [el.dataset.pin, { top: top(el), len: Math.max(1, el.offsetHeight - vh) }]));
-  const ab = $('.s-about'); about = { el: ab, top: top(ab), h: ab.offsetHeight }; game.size(); }
+  const ab = $('.s-about'); about = ab ? { el: ab, top: top(ab), h: ab.offsetHeight } : null; game?.size(); }
 const prog = p => (p ? clamp((scrollY - p.top) / p.len) : 0);
 
 /* ---------- arrivals */
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.classList.add('in'); if (el.dataset.r === 'smear') smear(el); }), { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
 $$('[data-r]').forEach(el => io.observe(el));
-const h1 = $('[data-hero]'), strike = $('[data-strike]'), heroFoot = $('[data-hero-foot]'); let t0 = 0;
-(document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(() => { h1.classList.add('in'); t0 = performance.now(); measure(); }));
+const h1 = $('[data-hero]'), strike = $('[data-strike]'), heroFoot = $('[data-hero-foot]'), gameBox = $('#game'); let t0 = 0;
+(document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(() => { h1?.classList.add('in'); t0 = performance.now(); measure(); }));
 
-/* ---------- the scenes */
-const track = $('[data-track]'), bar = $('[data-bar]'); let listAt = -1;
+/* ---------- the scenes. Each page has only some of these, so each one checks it is there. */
+const bar = $('[data-bar]');
 function scenes(now) {
-  // 1. the claim: "impossible" is struck out once the words have landed; the headline pans out of focus as you leave
-  const s = reduced ? 1 : out3(clamp((now - t0 - 1500) / 900)) * (t0 ? 1 : 0); strike.style.setProperty('--s', s.toFixed(3));
-  const hp = prog(pins.hero); if (!reduced) { h1.style.transform = `translate3d(0,${(-hp * vh * 0.1).toFixed(1)}px,0) scale(${(1 - hp * 0.1).toFixed(4)})`; h1.style.opacity = (1 - clamp((hp - 0.35) / 0.55)).toFixed(3); h1.style.filter = hp > 0.02 ? `blur(${(hp * 16).toFixed(1)}px)` : ''; }
-  heroFoot.style.opacity = (1 - clamp(hp * 3.5)).toFixed(3);
-  // 3. the list: one line at a time. The scroll draws the line through it, then plays its proof.
-  const x = prog(pins.list) * N, at = Math.min(N - 1, Math.floor(x)), t = clamp(x - at);
-  if (at !== listAt) { listAt = at; countEl.textContent = `${pad2(at + 1)} / ${pad2(N)}`;
-    lines.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); if (i !== at && el.classList.contains('open')) $('.how', el)?.click(); });
-    proofs.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); }); railBtns.forEach((b, i) => b.classList.toggle('on', i === at)); if (at === 2) game.size(); }
-  railBtns.forEach((b, i) => b.firstElementChild.style.setProperty('--f', clamp(x - i).toFixed(3)));
-  if (!reduced || at === 1 || at === 5) PLAY[at](t); if (at === 2 && pins.list && scrollY > pins.list.top - vh && scrollY < pins.list.top + pins.list.len + vh) game.frame(now);
-  // 4. learn: the strip travels its whole length while the section is held
-  const over = Math.max(0, track.scrollWidth - vw); track.style.transform = `translate3d(${(-prog(pins.learn) * over).toFixed(1)}px,0,0)`;
-  // 5. about: the two rows of words drift past each other
+  // home: "impossible" is struck out once the words have landed; the headline pans out of focus as you leave
+  if (h1) { const s = reduced ? 1 : out3(clamp((now - t0 - 1500) / 900)) * (t0 ? 1 : 0); strike.style.setProperty('--s', s.toFixed(3));
+    const hp = prog(pins.hero); if (!reduced) { h1.style.transform = `translate3d(0,${(-hp * vh * 0.1).toFixed(1)}px,0) scale(${(1 - hp * 0.1).toFixed(4)})`; h1.style.opacity = (1 - clamp((hp - 0.35) / 0.55)).toFixed(3); h1.style.filter = hp > 0.02 ? `blur(${(hp * 16).toFixed(1)}px)` : ''; }
+    heroFoot.style.opacity = (1 - clamp(hp * 2.2)).toFixed(3); }
+  // home: the belief sharpens a word at a time as it rises through the screen
+  if (sayEl) { const r = sayEl.getBoundingClientRect(), p = clamp((vh * 0.92 - r.top) / (vh * 0.6)), n = sayWords.length;
+    sayWords.forEach((w, i) => { const t = reduced ? 1 : clamp(p * 1.25 * n - i); w.style.opacity = lerp(0.14, 1, t).toFixed(3); w.style.filter = t > 0.99 ? 'none' : `blur(${((1 - t) * 0.07).toFixed(3)}em)`; }); }
+  // a work page: the scroll plays the demo while the page is held
+  if (play) { const t = prog(pins.work); play(reduced && playName !== 'found' && playName !== 'biz' ? 1 : t); if (progEl) progEl.style.transform = `scaleX(${t.toFixed(4)})`; }
+  if (game) { const r = gameBox.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) game.frame(now); }
+  // about: the two rows of words drift past each other
   if (about) about.el.style.setProperty('--p', clamp((scrollY + vh - about.top) / (about.h + vh)).toFixed(4));
   bar.style.transform = `scaleX(${clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4)})`;
 }
-railBtns.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: pins.list.top + (i + 0.5) / N * pins.list.len, behavior: reduced ? 'auto' : 'smooth' })));
 
 let lastSy = scrollY, vel = 0, last = performance.now(), time = 0; const scene = { blob: [0.74, 0.66, 0.16, 0.22], energy: 0.85 };
+{ const z0 = $('[data-zone]'); if (z0 && THEMES[z0.dataset.zone]) { theme.name = z0.dataset.zone; theme.cur = clone(THEMES[theme.name]); theme.write(); scene.blob = z0.dataset.blob.split(',').map(Number); } }
 function tick(now) {
   const dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now; time += dt;
   const sy = scrollY, d = sy - lastSy; lastSy = sy; vel = lerp(vel, clamp(Math.abs(d) / (vh * 0.07)), 0.18);
@@ -153,13 +139,11 @@ function tick(now) {
 }
 addEventListener('pointermove', e => { if (field && e.pointerType !== 'touch') field.point(e.clientX / vw, 1 - e.clientY / (canvas.clientHeight || vh)); }, { passive: true });
 addEventListener('resize', () => { field?.resize?.(); measure(); }); addEventListener('load', measure); if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
-document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (!l) return; const el = document.getElementById(l.getAttribute('href').slice(1)); if (!el) return; e.preventDefault();
-  const pin = el.dataset.pin && pins[el.dataset.pin]; scrollTo({ top: el.id === 'top' ? 0 : pin ? pin.top + Math.min(pin.len * 0.04, vh * 0.3) : top(el), behavior: reduced ? 'auto' : 'smooth' }); });
 measure(); requestAnimationFrame(tick);
 
 /* ---------- the note goes to Matt by email (Web3Forms forwards it) */
 { const KEY = 'f58dc9bb-2c36-479c-b51a-cfdfc011851d', form = $('[data-form]'), note = $('[data-form-note]'), done = $('[data-form-done]');
-  form.addEventListener('submit', async e => { e.preventDefault(); const d = new FormData(form); if (d.get('botcheck')) return;
+  form?.addEventListener('submit', async e => { e.preventDefault(); const d = new FormData(form); if (d.get('botcheck')) return;
     if (!form.checkValidity()) { note.textContent = 'Add the idea, your name and an email I can reply to.'; return; }
     const btn = $('button', form); btn.disabled = true; note.textContent = 'Sending…';
     try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

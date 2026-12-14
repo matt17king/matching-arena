@@ -9,5 +9,15 @@
  "ai/about/index.html",
  "ai/contact/index.html",
  "ai/office/index.html",
- "ai/v2/index.html"
+ "ai/v2/index.html",
+ "ai/v2/work/index.html",
+ "ai/v2/work/imagery/index.html",
+ "ai/v2/work/websites/index.html",
+ "ai/v2/work/games/index.html",
+ "ai/v2/work/tools/index.html",
+ "ai/v2/work/helpers/index.html",
+ "ai/v2/work/business/index.html",
+ "ai/v2/learn/index.html",
+ "ai/v2/about/index.html",
+ "ai/v2/contact/index.html"
 ]

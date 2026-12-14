@@ -10,193 +10,60 @@
 <link rel="icon" href="/ai/favicon.svg" type="image/svg+xml">
 <script type="module" src="../../src/ai/v2.js"></script>
 </head>
-<body>
+<body data-page="home">
 <canvas class="field" data-field aria-hidden="true"></canvas>
 <div class="grain" data-grain aria-hidden="true"></div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs data-defs></defs></svg>
-<a class="skip" href="#list">Skip to the work</a>
-
+<a class="skip" href="#main">Skip to the page</a>
 <header class="hd">
-  <a class="mark" href="#top">Matt King <i>/</i> AI</a>
-  <nav><a href="#list">What I build</a><a href="#learn">Learn</a><a href="#about">About</a></nav>
-  <a class="cta" href="#yours"><span>Drop me a note</span><i aria-hidden="true">→</i></a>
+  <a class="mark" href="./">Matt King <i>/</i> AI</a>
+  <nav><a href="work/">Work</a><a href="learn/">Learn</a><a href="about/">About</a></nav>
+  <a class="cta" href="contact/"><span>Drop me a note</span><span class="sm">Contact</span><i aria-hidden="true">→</i></a>
   <i class="bar" data-bar aria-hidden="true"></i>
 </header>
-
-<main id="top">
-<!-- 1. the claim -->
-<section class="pin s-hero" data-pin="hero" data-zone="dark" data-blob=".74,.66,.16,.22" data-energy=".85" style="--len:.9">
+<main id="main">
+<section class="pin s-hero" data-pin="hero" data-zone="dark" data-blob=".74,.66,.16,.22" data-energy=".85" style="--len:.5">
   <div class="pin-in">
     <p class="mono eyebrow" data-r="fade">Matt King · I build things with AI</p>
     <h1 data-hero><span data-split>Nothing is</span> <em><span data-split>impossible</span><i data-strike aria-hidden="true"></i></em> <span data-split>any more.</span></h1>
     <div class="hero-foot" data-hero-foot>
       <div class="hero-say" data-r="fade" style="--d:.5s">
         <p class="sub">I'm Matt. I use AI to build websites, tools, content and games for businesses. Here's what I've made, how each one was built, and how to start yourself.</p>
-        <div class="acts"><a class="go big" href="#list"><span>See what I've built</span><i aria-hidden="true">→</i></a><a class="ghost" href="#learn">New to AI? Start here</a></div>
+        <div class="acts"><a class="go big" href="work/"><span>See what I've built</span><i aria-hidden="true">→</i></a><a class="ghost" href="learn/">New to AI? Start here</a></div>
       </div>
       <p class="mono cue" data-r="fade" style="--d:.7s"><i aria-hidden="true"></i>Scroll</p>
     </div>
   </div>
 </section>
-
-<!-- 2. start here: three ways in -->
-<section class="s-doors" id="start" data-zone="dark" data-blob=".2,.3,.85,.7" data-energy=".4">
+<section class="s-doors" data-zone="dark" data-blob=".2,.3,.85,.7" data-energy=".4">
   <p class="mono eyebrow" data-r="fade">Start here</p>
   <h2 data-r="smear">What brings you here?</h2>
   <div class="doors">
-    <a href="#list" data-r="fade"><span class="mono">01</span><h3>I'm curious what AI can really do.</h3><p>Six real things I've built, and how each one was made.</p><b>See the work <i aria-hidden="true">→</i></b></a>
-    <a href="#learn" data-r="fade" style="--d:.08s"><span class="mono">02</span><h3>I want to understand it first.</h3><p>The six words that matter, in plain English. Free.</p><b>Learn the basics <i aria-hidden="true">→</i></b></a>
-    <a href="#yours" data-r="fade" style="--d:.16s"><span class="mono">03</span><h3>I need something built.</h3><p>Tell me the problem in a sentence. I'll reply with how I'd do it.</p><b>Drop me a note <i aria-hidden="true">→</i></b></a>
-  </div>
-  <p class="belief" data-r="fade">You can build whatever you want now, for any part of your business. No template, and no monthly app for every job.</p>
-</section>
-
-<!-- 3. the list: one line held on screen at a time, crossed off as you scroll -->
-<section class="pin s-list" id="list" data-pin="list" data-zone="dark" data-blob=".86,.3,.12,.8" data-energy=".7">
-  <div class="pin-in">
-    <div class="l-top"><p class="mono">What I build</p><p class="mono" data-count>01 / 07</p></div>
-    <div class="l-body">
-      <div class="l-lines">
-
-        <article class="l-line" data-line data-name="Imagery">
-          <p class="mono k">Imagery and film</p><h2>A campaign shoot, without the shoot.</h2>
-          <p class="lead">Pictures and film made with AI, directed like a real shoot, so twenty pictures look like one set.</p>
-          <ol class="steps"><li><b>A brief, like a real shoot.</b> The look, the light and the mood, written down first.</li><li><b>Dozens of options, cut hard.</b> AI makes the frames. Taste picks the few worth keeping.</li><li><b>Checked as a set.</b> So the campaign feels like one shoot.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line" data-line data-name="Websites">
-          <p class="mono k">Websites</p><h2>A website nobody else has.</h2>
-          <p class="lead">No template. No platform fee. Designed around you, built in days, and yours to own.</p>
-          <ol class="steps"><li><b>You tell me who you are.</b> I design around that, not around a theme.</li><li><b>You watch it take shape.</b> On a private link only you can open.</li><li><b>Live when you say so.</b> Then it's yours, with nothing to rent.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line" data-line data-name="Games">
-          <p class="mono k">Games and launches</p><h2>A game people play, not an ad they skip.</h2>
-          <p class="lead">People scroll past adverts. They stop for something they can play. Go on, tap the ball.</p>
-          <ol class="steps"><li><b>Start with the launch.</b> What is the one thing people should remember?</li><li><b>Build a small game around it.</b> Simple enough to play in ten seconds.</li><li><b>Put it on a link.</b> People play, share a score and remember the name.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line" data-line data-name="Tools">
-          <p class="mono k">Tools and apps</p><h2>Your own tool, instead of another subscription.</h2>
-          <p class="lead">You don't need a subscription for every job. I build the tool once, around how your team already works.</p>
-          <ol class="steps"><li><b>List what the app really does.</b> It is usually three things, not three hundred.</li><li><b>Build only that.</b> One clean screen, in your brand.</li><li><b>Built with AI, runs without it.</b> So there's nothing to pay each time.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line" data-line data-name="Helpers">
-          <p class="mono k">AI helpers</p><h2>Helpers that work while you sleep.</h2>
-          <p class="lead">AI helpers with one job each. They do the legwork, show their sources and wait for a person to say yes.</p>
-          <ol class="steps"><li><b>Give each helper one job.</b> One finds, one checks, one writes.</li><li><b>Make them show their sources.</b> So you can trust what they found.</li><li><b>Keep a person in charge.</b> Nothing goes out without a yes.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line" data-line data-name="Business">
-          <p class="mono k">A whole business</p><h2>A business built and run with AI.</h2>
-          <p class="lead">Higher Highs Academy: a free trading course and simulator. The site, the replies and the marketing, all built with AI.</p>
-          <ol class="steps"><li><b>The website.</b> Seventy lessons and a working simulator, designed and built with AI.</li><li><b>The replies.</b> A tool I built answers its messages, in place of a paid subscription.</li><li><b>The marketing.</b> The social plan, and the posts that go out.</li></ol>
-          <button class="how mono" aria-expanded="false"><span>How it was made</span><i aria-hidden="true">+</i></button>
-        </article>
-
-        <article class="l-line last" data-line data-name="Yours">
-          <p class="mono k">Your turn</p><h2>What's yours?</h2>
-          <p class="lead">The thing you've been told can't be done, costs too much or takes too long. Tell me, and I'll tell you how I'd build it.</p>
-          <a class="go" href="#yours"><span>Add it to the list</span><i aria-hidden="true">→</i></a>
-        </article>
-      </div>
-
-      <div class="l-stage" data-stage>
-        <div class="proof p-looks" data-proof>
-          <figure><img src="/rooms/living.webp" alt="A penthouse living room, made with AI" loading="lazy"></figure>
-          <figure><img src="/rooms/wardrobe.webp" alt="A walk-in wardrobe, made with AI in the same look" loading="lazy"></figure>
-          <figure><img src="/rooms/monaco.webp" alt="A yacht in Monaco, made with AI in the same look" loading="lazy"></figure>
-          <figure><img src="/rooms/rooftop.webp" alt="A rooftop terrace, made with AI in the same look" loading="lazy"></figure>
-          <p class="chip mono"><b>11</b> rooms · <b>1</b> look · <b>0</b> shoot days</p>
-        </div>
-
-        <div class="proof p-found" data-proof>
-          <div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span class="mono">bymattking.com</span></div><div class="bw-view"><div class="bw-strip"><img src="/ai/site-home.webp" alt="The home page of bymattking.com" loading="lazy"><img src="/ai/site-writing.webp" alt="" loading="lazy"><img src="/ai/site-article.webp" alt="" loading="lazy"><img src="/ai/site-about.webp" alt="" loading="lazy"><img src="/ai/site-book.webp" alt="" loading="lazy"></div></div></div>
-          <div class="ph"><img src="/ai/site-phone.webp" alt="bymattking.com on a phone" loading="lazy"></div>
-        </div>
-
-        <div class="proof p-game" data-proof id="game">
-          <canvas aria-label="A keepy-uppy game. Tap the ball to keep it in the air."></canvas>
-          <div class="hud mono"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span></div>
-          <p class="tap" id="tap">Tap the ball. Keep it up.</p>
-          <p class="chip mono">A demo, built for this page</p>
-        </div>
-
-        <div class="proof p-runs" data-proof>
-          <div class="subs"><p class="mono">Every month</p><ul><li><s>An email tool</s><span class="mono">/ month</span></li><li><s>A social tool</s><span class="mono">/ month</span></li><li><s>A banner tool</s><span class="mono">/ month</span></li></ul><p class="tot mono">Subscriptions <b data-subs>3</b></p></div>
-          <div class="kit"><p class="mono">Kitbag · built once</p><div class="kit-brief"><p>"Summer sale. Ends Friday. Make the email, the post and the banner."</p><span class="mono">One brief →</span></div><div class="kit-outs"><div class="o-mail"><p class="mono">Email</p><em>Ends Friday</em><i></i><i></i><i></i><u>Shop the sale</u></div><div class="o-post"><p class="mono">Social</p><b><em>Ends<br>Friday.</em></b></div><div class="o-ban"><p class="mono">Banner</p><b><em>Summer sale</em><u>Shop</u></b><b class="sm"><em>Ends Friday</em></b></div></div></div>
-        </div>
-
-        <div class="proof p-night" data-proof>
-          <div class="sky"><i data-orb></i></div>
-          <p class="clock" data-clock>23:00</p>
-          <ol><li><b>Scout</b> reads the news across sport, fashion, music and culture.</li><li><b>Checker</b> tests every fact and keeps the source.</li><li><b>Writer</b> turns the best three into short pitches.</li><li class="on"><b>Delivered.</b> Three stories, waiting for my yes.</li></ol>
-        </div>
-
-        <div class="proof p-biz" data-proof>
-          <div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span class="mono">higherhighsacademy.com</span></div><div class="bw-view"><div class="bw-strip"><img src="/ai/hha-1.webp" alt="The home page of Higher Highs Academy" loading="lazy"><img src="/ai/hha-2.webp" alt="" loading="lazy"><img src="/ai/hha-3.webp" alt="" loading="lazy"><img src="/ai/hha-4.webp" alt="" loading="lazy"></div></div></div>
-          <ul class="nums"><li><b data-n="70">70</b><span class="mono">lessons</span></li><li><b data-n="26">26</b><span class="mono">patterns</span></li><li><b data-n="130">130</b><span class="mono">terms</span></li><li><b data-n="7">7</b><span class="mono">coached trades</span></li></ul>
-        </div>
-
-        <div class="proof p-yours" data-proof>
-          <p class="mono">Your turn</p>
-          <p class="type"><span data-type></span><i aria-hidden="true"></i></p>
-          <a class="go big" href="#yours"><span>Add yours to the list</span><i aria-hidden="true">→</i></a>
-        </div>
-      </div>
-    </div>
-    <div class="l-rail" data-rail></div>
+    <a href="work/" data-r="fade"><span class="mono">01</span><h3>I'm curious what AI can really do.</h3><p>Six real things I've built, and how each one was made.</p><b>See the work <i aria-hidden="true">→</i></b></a>
+    <a href="learn/" data-r="fade" style="--d:.08s"><span class="mono">02</span><h3>I want to understand it first.</h3><p>The six words that matter, in plain English. Free.</p><b>Learn the basics <i aria-hidden="true">→</i></b></a>
+    <a href="contact/" data-r="fade" style="--d:.16s"><span class="mono">03</span><h3>I need something built.</h3><p>Tell me the problem in a sentence. I'll reply with how I'd do it.</p><b>Drop me a note <i aria-hidden="true">→</i></b></a>
   </div>
 </section>
-
-<!-- 4. learn: six words on a strip that travels with the page -->
-<section class="pin s-learn" id="learn" data-pin="learn" data-zone="paper" data-blob=".8,.3,.2,.8" data-energy=".5" style="--len:1.9">
-  <div class="pin-in">
-    <div class="v-top"><p class="mono eyebrow">Learn it yourself · Free</p><h2 data-r="smear">Six words. That's all the jargon you need.</h2></div>
-    <div class="track-wrap"><div class="track" data-track>
-      <article><span class="mono">01</span><blockquote><span class="mono">For example</span>"Turn these meeting notes into an email to the team."</blockquote><h3>AI</h3><p>Software you can talk to in normal words. It can read, write, sort, design and build.</p></article>
-      <article><span class="mono">02</span><blockquote><span class="mono">For example</span>"A landing page for a padel club. Dark, premium, one button."</blockquote><h3>Prompt</h3><p>What you type to ask for something. A good brief, basically.</p></article>
-      <article><span class="mono">03</span><blockquote><span class="mono">For example</span>A scout that reads the news at 7am and brings you three stories.</blockquote><h3>AI agent</h3><p>A helper with one job. It gets on with it without being asked each time.</p></article>
-      <article><span class="mono">04</span><blockquote><span class="mono">For example</span>New enquiry in. Reply drafted, diary checked, note saved.</blockquote><h3>Automation</h3><p>A job that runs itself. Every morning, every Monday, every time an email arrives.</p></article>
-      <article><span class="mono">05</span><blockquote><span class="mono">For example</span>A website, a game, a calculator for your quotes.</blockquote><h3>Built with AI</h3><p>I used AI to make it. Once it's made, it runs without AI and costs nothing to use.</p></article>
-      <article><span class="mono">06</span><blockquote><span class="mono">For example</span>A chat helper that answers customers at midnight.</blockquote><h3>Runs on AI</h3><p>It asks an AI service every time it works. That costs a little each time.</p></article>
-      <article class="next"><span class="mono">Next</span><h3>Lessons are on the way.</h3><p>One for each line on the list. <a href="#yours">Tell me what you'd learn first →</a></p></article>
-    </div></div>
-  </div>
+<section class="s-say2" data-zone="dark" data-blob=".8,.4,.2,.7" data-energy=".5">
+  <p class="mono eyebrow">What I believe</p>
+  <p class="say" data-say>You can build whatever you want now. For any part of your business. No template, and no monthly app for every job.</p>
 </section>
-
-<!-- 5. about -->
-<section class="s-about" id="about" data-zone="dark" data-blob=".15,.75,.85,.25" data-energy=".6">
-  <div class="rows" aria-hidden="true">
-    <p class="row"><span>Websites</span><span>Imagery</span><span>Film</span><span>Games</span><span>Systems</span><span>AI helpers</span><span>Websites</span><span>Imagery</span><span>Film</span><span>Games</span><span>Systems</span><span>AI helpers</span></p>
-    <p class="row rev"><span>Presentations</span><span>Teaching</span><span>Automations</span><span>Brands</span><span>Launches</span><span>Presentations</span><span>Teaching</span><span>Automations</span><span>Brands</span><span>Launches</span></p>
-  </div>
-  <div class="about-in">
-    <p class="mono eyebrow" data-r="fade">About</p>
-    <h2 data-r="smear">A marketer who builds.</h2>
-    <p data-r="fade" style="--d:.1s">I've spent my career in marketing, so I build things to be noticed, understood and used, not just to work. This is the other half of what I do.</p>
-    <a class="go" data-r="fade" style="--d:.2s" href="https://www.bymattking.com/" rel="noopener"><span>See the marketing side</span><i aria-hidden="true">→</i></a>
-  </div>
+<section class="s-work" data-zone="dark" data-blob=".86,.3,.12,.8" data-energy=".5">
+  <div class="sec-h"><div><p class="mono eyebrow" data-r="fade">The work</p><h2 data-r="smear">Six things I've built.</h2></div><a class="ghost" href="work/" data-r="fade">See all the work <i aria-hidden="true">→</i></a></div>
+  <div class="cards"><a class="card" href="work/imagery/" data-r="fade" style="--d:0s"><div class="thumb"><img src="/rooms/living.webp" alt="" loading="lazy"></div><div class="card-t"><span class="mono">01 · Imagery and film</span><h3>A campaign shoot, without the shoot.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a><a class="card" href="work/websites/" data-r="fade" style="--d:0.08s"><div class="thumb"><img src="/ai/site-home.webp" alt="" loading="lazy"></div><div class="card-t"><span class="mono">02 · Websites</span><h3>A website nobody else has.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a><a class="card" href="work/games/" data-r="fade" style="--d:0.16s"><div class="thumb"><div class="t-game"><i></i><span class="mono">Tap to play</span></div></div><div class="card-t"><span class="mono">03 · Games and launches</span><h3>A game people play, not an ad they skip.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a><a class="card" href="work/tools/" data-r="fade" style="--d:0s"><div class="thumb"><div class="t-tools"><s>An email tool</s><s>A social tool</s><s>A banner tool</s><b>One tool. Yours.</b></div></div><div class="card-t"><span class="mono">04 · Tools and apps</span><h3>Your own tool, instead of another subscription.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a><a class="card" href="work/helpers/" data-r="fade" style="--d:0.08s"><div class="thumb"><div class="t-night"><b>07:42</b><span class="mono">Three stories, ready</span></div></div><div class="card-t"><span class="mono">05 · AI helpers</span><h3>Helpers that work while you sleep.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a><a class="card" href="work/business/" data-r="fade" style="--d:0.16s"><div class="thumb"><img src="/ai/hha-1.webp" alt="" loading="lazy"></div><div class="card-t"><span class="mono">06 · A whole business</span><h3>A business built and run with AI.</h3><b>See how it was made <i aria-hidden="true">→</i></b></div></a></div>
 </section>
-
-<!-- 6. yours -->
-<section class="s-yours" id="yours" data-zone="lime" data-blob=".5,.5,.5,.5" data-energy=".9">
-  <p class="mono eyebrow" data-r="fade">07 · Your turn</p>
+<section class="s-teach" data-zone="paper" data-blob=".8,.3,.2,.8" data-energy=".5">
+  <p class="mono eyebrow" data-r="fade">Learn it yourself · Free</p>
+  <h2 data-r="smear">Six words. That's all the jargon you need.</h2>
+  <ul class="wordrow" data-r="fade" style="--d:.1s"><li>AI</li><li>Prompt</li><li>AI agent</li><li>Automation</li><li>Built with AI</li><li>Runs on AI</li></ul>
+  <a class="go big" href="learn/" data-r="fade" style="--d:.2s"><span>Learn the basics</span><i aria-hidden="true">→</i></a>
+</section>
+<section class="s-ask" data-zone="lime" data-blob=".5,.5,.5,.5" data-energy=".9">
+  <p class="mono" data-r="fade">Your turn</p>
   <h2 data-r="smear">What's yours?</h2>
-  <form class="note" data-form novalidate data-r="fade" style="--d:.15s">
-    <label class="big"><span class="mono">The impossible thing</span><textarea name="message" rows="2" required placeholder="We've always wanted to…"></textarea></label>
-    <div class="row2"><label><span class="mono">Your name</span><input name="name" autocomplete="name" required></label><label><span class="mono">Your email</span><input name="email" type="email" autocomplete="email" required></label></div>
-    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
-    <div class="send"><button class="go big"><span>Send it to Matt</span><i aria-hidden="true">→</i></button><p class="fnote" data-form-note aria-live="polite">I'll reply personally, in plain English.</p></div>
-  </form>
-  <p class="done" data-form-done hidden>Got it. It's on the list. I'll come back to you personally.</p>
-  <footer class="foot mono"><span>Matt King / AI</span><a href="https://www.bymattking.com/" rel="noopener">bymattking.com ↗</a></footer>
+  <p class="type"><span data-type>We've always wanted to…</span><i aria-hidden="true"></i></p>
+  <div class="ask-foot"><p>The thing you've been told can't be done, costs too much or takes too long. Tell me in a sentence, and I'll tell you how I'd build it.</p><a class="go big" href="contact/"><span>Drop me a note</span><i aria-hidden="true">→</i></a></div>
+  <footer class="foot"><nav><a href="work/">Work</a><a href="learn/">Learn</a><a href="about/">About</a><a href="contact/">Contact</a></nav><p class="mono"><span>Matt King / AI</span><a href="https://www.bymattking.com/" rel="noopener">bymattking.com ↗</a></p></footer>
 </section>
 </main>
 </body>

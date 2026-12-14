@@ -3,6 +3,7 @@
 // Pages link to each other with relative paths (so they work at /ai/ on a preview and at / on the subdomain);
 // pictures are in public/ai and are always asked for at /ai/..., which exists on both.
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { V2_PAGES } from './ai2.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const SITE = 'https://ai.bymattking.com', MAIN = 'https://www.bymattking.com';
@@ -390,7 +391,7 @@ OUT.push(['contact', shell({
 })]);
 
 for (const [path, html] of OUT) { const dir = `${root}ai/${path ? path + '/' : ''}`; mkdirSync(dir, { recursive: true }); writeFileSync(dir + 'index.html', html); }
-// two pages are written by hand, so they are added to the list here: ai/v2 (the new home, src/ai/v2.js) and ai/office (the working office)
-writeFileSync(`${root}tools/ai.json`, JSON.stringify([...OUT.map(([p]) => `ai/${p ? p + '/' : ''}index.html`), 'ai/office/index.html', 'ai/v2/index.html'], null, 1));
+// the new multi-page site under ai/v2 is written by tools/ai2.mjs; ai/office is written by hand. Both are added to the list here
+writeFileSync(`${root}tools/ai.json`, JSON.stringify([...OUT.map(([p]) => `ai/${p ? p + '/' : ''}index.html`), 'ai/office/index.html', ...V2_PAGES], null, 1));
 writeFileSync(`${root}public/ai/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#070708"/><path d="M16 46V18h6l10 16 10-16h6v28h-6V29l-8 13h-4l-8-13v17z" fill="#c8ff3e"/></svg>`);
 console.log(`ai: wrote ${OUT.length} pages`);
