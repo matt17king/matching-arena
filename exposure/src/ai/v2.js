@@ -1,7 +1,7 @@
 // The AI site. Scrolling is native: pinned scenes read the scroll position and ease towards it, as on the main site.
 //  1. the claim: the headline arrives a word at a time, "impossible" is struck out, and it pans out of focus as you leave
-//  2. the belief: one sentence that sharpens word by word while it is held
-//  3. the list: seven lines, one held on screen at a time. The scroll crosses each one off and plays its proof
+//  2. start here: three ways in (plain links)
+//  3. the work: seven lines, one held on screen at a time. The scroll plays each one's proof
 //     (pictures deal out, a site scrolls in its window, a game you can play, subscriptions struck out, a night passing…)
 //  4. learn: six words on a strip that travels sideways   5. about   6. yours: the form
 // Behind it all is the same WebGL light field the main site uses (src/gl/field.js), in this site's colours.
@@ -27,14 +27,14 @@ function smear(el) { if (!canSmear) return; const NS = 'http://www.w3.org/2000/s
   const step = now => { const sd = from * (1 - outExpo(clamp((now - t0) / 1300))); if (sd < 0.25) { el.style.filter = ''; f.remove(); return; } b.setAttribute('stdDeviation', `${sd.toFixed(2)} 0`); requestAnimationFrame(step); }; requestAnimationFrame(step); }
 { const c = document.createElement('canvas'); c.width = c.height = 240; const g = c.getContext('2d'), im = g.createImageData(240, 240);
   for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 128 + (Math.random() - 0.5) * 150; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); $('[data-grain]').style.backgroundImage = `url(${c.toDataURL()})`; }
-$$('[data-split]').forEach(split); const sayEl = $('[data-say]'); split(sayEl); const sayWords = $$('.w', sayEl), saySub = $('[data-say-sub]');
+$$('[data-split]').forEach(split); 
 
 /* ---------- colour: three rooms (dark, paper, lime), eased between as sections pass the middle of the screen */
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), a = (h, al = 1) => [...hex(h), al];
 const INK = '#f4f2ec', NIGHT = '#0a0a0b', LIME = '#c8ff3e', PAPER = '#ecebe3';
 const THEMES = {
-  dark: { css: { bg: a(NIGHT), ink: a(INK), body: a(INK, 0.84), mute: a(INK, 0.56), line: a(INK, 0.14), 'line-strong': a(INK, 0.4), acc: a(LIME), card: a('#16161a', 0.72), 'btn-bg': a(LIME), 'btn-ink': a(NIGHT) },
-    gl: { bg: hex(NIGHT), a: hex('#6f9a12'), b: hex('#0f7f6c'), halo: hex(LIME), core: hex(INK), mix: [0.72, 0.5, 0.7, 0.9] } },
+  dark: { css: { bg: a(NIGHT), ink: a(INK), body: a(INK, 0.92), mute: a(INK, 0.62), line: a(INK, 0.14), 'line-strong': a(INK, 0.4), acc: a(LIME), card: a('#16161a', 0.72), 'btn-bg': a(LIME), 'btn-ink': a(NIGHT) },
+    gl: { bg: hex(NIGHT), a: hex('#41590c'), b: hex('#0a4a40'), halo: hex(LIME), core: hex(INK), mix: [0.72, 0.5, 0.7, 0.9] } },
   paper: { css: { bg: a(PAPER), ink: a(NIGHT), body: a(NIGHT, 0.86), mute: a(NIGHT, 0.56), line: a(NIGHT, 0.14), 'line-strong': a(NIGHT, 0.42), acc: a('#4a6800'), card: a('#ffffff', 0.55), 'btn-bg': a(NIGHT), 'btn-ink': a(LIME) },
     gl: { bg: hex(PAPER), a: hex('#ffffff'), b: hex(LIME), halo: hex(LIME), core: hex(NIGHT), mix: [0.9, 0.8, 0.6, 0.6] } },
   lime: { css: { bg: a(LIME), ink: a(NIGHT), body: a(NIGHT, 0.88), mute: a(NIGHT, 0.6), line: a(NIGHT, 0.2), 'line-strong': a(NIGHT, 0.5), acc: a(NIGHT), card: a(NIGHT, 0.08), 'btn-bg': a(NIGHT), 'btn-ink': a(LIME) },
@@ -56,7 +56,7 @@ if (!field) root.classList.add('no-gl'); else field.lost(() => { field = null; r
 /* ---------- the list: its lines, its proofs, its rail */
 const listSec = $('.s-list'), lines = $$('[data-line]'), proofs = $$('[data-proof]'), N = lines.length, countEl = $('[data-count]'), rail = $('[data-rail]');
 listSec.style.setProperty('--len', (N * 0.92).toFixed(2));
-rail.innerHTML = lines.map((_, i) => `<button aria-label="Line ${i + 1}"><i></i><b>${pad2(i + 1)}</b></button>`).join(''); const railBtns = $$('button', rail);
+rail.innerHTML = lines.map((_, i) => `<button aria-label="${_.dataset.name}"><i></i><b><span>${_.dataset.name}</span><em>${pad2(i + 1)}</em></b></button>`).join(''); const railBtns = $$('button', rail);
 $$('.how').forEach(b => b.addEventListener('click', () => { const open = b.closest('.l-line').classList.toggle('open'); b.setAttribute('aria-expanded', open); $('span', b).textContent = open ? 'Back to the work' : 'How it was made'; }));
 
 // what each proof does with its share of the scroll (t runs 0 to 1 while its line is held)
@@ -126,16 +126,11 @@ function scenes(now) {
   const s = reduced ? 1 : out3(clamp((now - t0 - 1500) / 900)) * (t0 ? 1 : 0); strike.style.setProperty('--s', s.toFixed(3));
   const hp = prog(pins.hero); if (!reduced) { h1.style.transform = `translate3d(0,${(-hp * vh * 0.1).toFixed(1)}px,0) scale(${(1 - hp * 0.1).toFixed(4)})`; h1.style.opacity = (1 - clamp((hp - 0.35) / 0.55)).toFixed(3); h1.style.filter = hp > 0.02 ? `blur(${(hp * 16).toFixed(1)}px)` : ''; }
   heroFoot.style.opacity = (1 - clamp(hp * 3.5)).toFixed(3);
-  // 2. the belief: each word comes up from a whisper as the page is held
-  const p = prog(pins.say), n = sayWords.length;
-  sayWords.forEach((w, i) => { const t = reduced ? 1 : clamp(p * 1.45 * n - i); w.style.opacity = lerp(0.14, 1, t).toFixed(3); w.style.filter = t > 0.99 ? 'none' : `blur(${((1 - t) * 0.07).toFixed(3)}em)`; });
-  const ss = reduced ? 1 : clamp((p - 0.74) / 0.18); saySub.style.opacity = ss.toFixed(3); saySub.style.transform = `translateY(${((1 - ss) * 20).toFixed(1)}px)`;
   // 3. the list: one line at a time. The scroll draws the line through it, then plays its proof.
   const x = prog(pins.list) * N, at = Math.min(N - 1, Math.floor(x)), t = clamp(x - at);
   if (at !== listAt) { listAt = at; countEl.textContent = `${pad2(at + 1)} / ${pad2(N)}`;
     lines.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); if (i !== at && el.classList.contains('open')) $('.how', el)?.click(); });
     proofs.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); }); railBtns.forEach((b, i) => b.classList.toggle('on', i === at)); if (at === 2) game.size(); }
-  const k = reduced ? 1 : smooth(clamp((t - 0.22) / 0.4)); lines[at].style.setProperty('--k', k.toFixed(3)); lines[at].classList.toggle('struck', k >= 1 && at < N - 1);
   railBtns.forEach((b, i) => b.firstElementChild.style.setProperty('--f', clamp(x - i).toFixed(3)));
   if (!reduced || at === 1 || at === 5) PLAY[at](t); if (at === 2 && pins.list && scrollY > pins.list.top - vh && scrollY < pins.list.top + pins.list.len + vh) game.frame(now);
   // 4. learn: the strip travels its whole length while the section is held
@@ -153,7 +148,7 @@ function tick(now) {
   const z = zones.find(z => sy + vh * 0.55 >= z.top && sy + vh * 0.55 < z.bottom);
   if (z) { theme.to(z.name); const k = 1 - Math.exp(-dt * 2.2); for (let i = 0; i < 4; i++) scene.blob[i] = lerp(scene.blob[i], z.blob[i], k); scene.energy = lerp(scene.energy, z.energy, k); }
   theme.ease(reduced ? 1 : 1 - Math.exp(-dt * 5.5)); scenes(now);
-  if (field) field.frame({ time, dt, scroll: sy / vh, flow: d / (canvas.clientHeight || vh), vel, grain: 0.05, theme: theme.cur.gl, blob: scene.blob, energy: scene.energy, quads: [], duoLo: hex(NIGHT), duoHi: hex(INK), accent: hex(LIME) });
+  if (field) field.frame({ time, dt, scroll: sy / vh, flow: d / (canvas.clientHeight || vh), vel, grain: 0.02, theme: theme.cur.gl, blob: scene.blob, energy: scene.energy, quads: [], duoLo: hex(NIGHT), duoHi: hex(INK), accent: hex(LIME) });
   requestAnimationFrame(tick);
 }
 addEventListener('pointermove', e => { if (field && e.pointerType !== 'touch') field.point(e.clientX / vw, 1 - e.clientY / (canvas.clientHeight || vh)); }, { passive: true });

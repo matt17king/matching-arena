@@ -158,3 +158,20 @@ h1 > span, h1 > em { display: block; } h1 > em { font-style: italic; color: var(
 .p-runs > div { min-width: 0; } .kit-outs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kit-outs > div { min-width: 0; overflow: hidden; }
 .bar { bottom: auto; top: 0; height: 2px; }
 .o-post em { font-size: clamp(18px, 2vw, 34px) !important; }
+
+/* ---------- the clear version: say what this is, offer three ways in, keep everything readable */
+.grain { opacity: .09; }
+h1 { font-size: clamp(54px, 10.4vw, 190px); }
+.hero-say { display: grid; gap: clamp(16px, 2.4vh, 26px); } .sub { font-size: clamp(17px, 1.7vw, 26px); max-width: 34ch; color: var(--ink); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; } .ghost { font-size: 15px; border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; transition: border-color .3s, color .3s; } .ghost:hover { border-color: var(--acc); color: var(--acc); }
+.s-doors { padding: clamp(80px, 14vh, 160px) var(--gut); display: grid; gap: clamp(18px, 3vh, 34px); }
+.s-doors h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.4vw, 116px); line-height: .95; letter-spacing: -.02em; }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(8px, 2vh, 20px); }
+.doors a { display: flex; flex-direction: column; gap: 14px; min-height: clamp(240px, 38vh, 400px); padding: clamp(20px, 2.2vw, 34px); background: var(--card); border: 1px solid var(--line); border-radius: var(--rad); backdrop-filter: blur(14px); transition: opacity 1s var(--ease) var(--d, 0s), transform .6s var(--ease), border-color .3s, background .3s; }
+.doors a:hover { border-color: var(--acc); transform: translateY(-6px); } .doors span { color: var(--acc); }
+.doors h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.9vw, 50px); line-height: 1; letter-spacing: -.015em; margin-top: auto; text-wrap: balance; } .doors p { color: var(--body); font-size: clamp(15px, 1.15vw, 18px); max-width: 30ch; }
+.doors b { font-weight: 500; font-size: 15px; color: var(--acc); display: flex; gap: 8px; } .doors b i { font-style: normal; transition: transform .4s var(--ease); } .doors a:hover b i { transform: translateX(6px); }
+.belief { color: var(--mute); font-size: clamp(15px, 1.2vw, 18px); max-width: 52ch; margin-top: clamp(10px, 2vh, 24px); }
+.l-line h2 { font-size: clamp(38px, 4.9vw, 88px); } .lead { font-size: clamp(16.5px, 1.4vw, 21px); color: var(--ink); max-width: 36ch; } .steps li { font-size: clamp(15px, 1.15vw, 17px); }
+[data-rail] b em { display: none; font-style: normal; } [data-rail] b { white-space: nowrap; }
+@media (max-width: 860px) { .doors { grid-template-columns: 1fr; } .doors a { min-height: 0; gap: 8px; } .doors h3 { margin-top: 6px; } .cue { display: none; } [data-rail] b span { display: none; } [data-rail] b em { display: inline; } .hero-foot { display: block; } }
