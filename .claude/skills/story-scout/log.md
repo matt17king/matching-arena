@@ -2,6 +2,15 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-14 (morning run)
+- Suggested 1: Agent00 streams the NBA Cup final from courtside on Twitch (Fri 11 Dec, Hinkle Fieldhouse): hotel to press conference to warm-ups to sideline, with Prime Video's feed on his stream; six other creators streamed remotely; Twitch is covering 18 games this season; Adam Silver came over to congratulate him (Sportico, Mashable, NDTV). Follows the 13 Dec Hinkle pick, different angle
+- Suggested 2: Novira Cymru Premier's Christmas film "The Brightest Nights" by Cardiff agency CREO (10 Dec): a couple with 34 years of Friday night football; average crowds up 38%, total up 79% (16-team league, 86,000+ over 19 matchdays); seven Friday games on 18 Dec (FAW, Deeside.com, Nation.Cymru)
+- Suggested 3: Messi in HBO's Harry Potter promo: Hogwarts letter, broom, Gryffindor kit, Quidditch with Harry, ahead of the series premiere on Christmas Day (9 Dec; Bleacher Report, Marca). Flagged as five days old
+- Runner-up: adidas 2027 Filipinas home kit (Philstar, 14 Dec); YouTube's biggest creators, songs and trends of 2026 (Mashable, 12 Dec); Google's top searches of 2026 led by the World Cup, Haaland and GTA VI (~10 Dec)
+- Checked and too old: Gorillaz FC x MUNDIAL shirts (Goal re-ran it 12 Dec, but the shirts went on sale months ago with The Mountain album)
+- X pack: post on Agent00 ("Don't change the job. Change the seat."); replies to @CymruLeagues and @NationCymru (Brightest Nights) and @scubaryan_ (Agent00 and Silver)
+- Avoided: Kai Cenat x Amazon deal (Kai covered 13 Dec); Netflix World Cup rights (rights deal); Man United Carrington blockade (protest)
+
 ## 2026-12-13 (evening, Matt asked about Kai Cenat x Marvel)
 - Matt's own pick: Kai Cenat's "Road to Doomsday" marathon, 15 Marvel films streamed free and ad-free on Twitch and YouTube from 9 Dec, then the Avengers: Doomsday cast visit (told to "shut the f*** up"), backlash from fans and critics; Amazon's multi-year deal with Cenat, reportedly up to $125m (Digiday 9 Dec, Polygon 8 Dec, Mashable/Variety 8 Dec, Kotaku 12 Dec, ComicBookMovie 13 Dec). X post and reply to @JonAlba drafted
 
