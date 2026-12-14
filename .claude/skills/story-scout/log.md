@@ -2,6 +2,40 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-14 (morning run)
+- Matt's picks: 1 (Agent00) and 3 (Messi x Harry Potter), plus an SEO listicle on YouTube's 2026 lists. All three written for the preview 14 Dec
+- Suggested 1: Agent00 streams the NBA Cup final from courtside on Twitch (Fri 11 Dec, Hinkle Fieldhouse): hotel to press conference to warm-ups to sideline, with Prime Video's feed on his stream; six other creators streamed remotely; Twitch is covering 18 games this season; Adam Silver came over to congratulate him (Sportico, Mashable, NDTV). Follows the 13 Dec Hinkle pick, different angle
+- Suggested 2: Novira Cymru Premier's Christmas film "The Brightest Nights" by Cardiff agency CREO (10 Dec): a couple with 34 years of Friday night football; average crowds up 38%, total up 79% (16-team league, 86,000+ over 19 matchdays); seven Friday games on 18 Dec (FAW, Deeside.com, Nation.Cymru)
+- Suggested 3: Messi in HBO's Harry Potter promo: Hogwarts letter, broom, Gryffindor kit, Quidditch with Harry, ahead of the series premiere on Christmas Day (9 Dec; Bleacher Report, Marca). Flagged as five days old
+- Runner-up: adidas 2027 Filipinas home kit (Philstar, 14 Dec); YouTube's biggest creators, songs and trends of 2026 (YouTube and Mashable, 1 Dec); Google's top searches of 2026 led by the World Cup, Haaland and GTA VI (~10 Dec)
+- Checked and too old: Gorillaz FC x MUNDIAL shirts (Goal re-ran it 12 Dec, but the shirts went on sale months ago with The Mountain album)
+- X pack: post on Agent00 ("Don't change the job. Change the seat."); replies to @CymruLeagues and @NationCymru (Brightest Nights) and @scubaryan_ (Agent00 and Silver)
+- Avoided: Kai Cenat x Amazon deal (Kai covered 13 Dec); Netflix World Cup rights (rights deal); Man United Carrington blockade (protest)
+
+## 2026-12-13 (evening, Matt asked about Kai Cenat x Marvel)
+- Matt's own pick: Kai Cenat's "Road to Doomsday" marathon, 15 Marvel films streamed free and ad-free on Twitch and YouTube from 9 Dec, then the Avengers: Doomsday cast visit (told to "shut the f*** up"), backlash from fans and critics; Amazon's multi-year deal with Cenat, reportedly up to $125m (Digiday 9 Dec, Polygon 8 Dec, Mashable/Variety 8 Dec, Kotaku 12 Dec, ComicBookMovie 13 Dec). X post and reply to @JonAlba drafted
+
+## 2026-12-13 (evening, asked for a fashion/culture pick)
+- Suggested: Heineken x Jeff Hamilton "Fan Jacket": 40 numbered black leather varsity jackets for New York basketball, Heineken only as a hidden green bottle in the skyline; not sold, won via @heineken_us sweepstakes (from 10 Dec) or at Extra Butter NYC on 15 Dec; agency LePub; part of "Fans Have More Friends" (LBB 10 Dec, ContentGrip 11 Dec, PR Newswire)
+- Runner-up: StreetSouk x Nike Air Force 1 celebrating Lagos (out 19 Dec, Hypebeast/Complex); BoF "How to turn sporting moments into fashion demand" (10 Dec); The Race "When did F1 become so fashionable?" (11 Dec)
+- Already covered, skipped: Bellingham x Calvin Klein (suggested earlier)
+
+## 2026-12-13 (morning run)
+- Suggested 1: NBA Cup final moved from Las Vegas to Hinkle Fieldhouse, Butler's 9,100-seat gym from 1928 (Hoosiers' final scenes): sold out on 1 Oct before the teams were known; light-up necklaces on every seat, Butler pep band and students, 100 flown-in superfans per team (idea from Wembanyama's Jackals fan group), Letterman-narrated hype video; Silver says other universities have asked to host. Celtics beat Spurs 94-84 (CBS Sports, USA Today, 11-12 Dec)
+- Suggested 2: Super Rugby Pacific x Roblox virtual kit store (announced Tue 8 Dec) criticised as "disappointing" by NZ online safety and gambling support groups; 35% of Roblox users are under 13 (RNZ, 11 Dec; games.gg)
+- Suggested 3: Netflix wins US rights to the 2030 and 2034 men's World Cups, outbidding Fox and Amazon, reportedly almost $4bn (AP sources, Variety, CNBC, 11 Dec). Netflix sport already covered twice, so only as a fresh angle
+- Runner-up: World Darts Championship moves to Ally Pally's Great Hall, +70,000 tickets to ~180,000, 5,000+ per session, after 2025 sold out before general sale (ESPN, 12 Dec); Twix compensating people born at Christmas (Famous Campaigns, 9 Dec, a little old); D'YAVOL X x Golden Goose trainers sell out (11 Dec, thin)
+- X pack (first one, sent in the evening): post on Hinkle ("They didn't sell the teams. They sold the room."); replies to @BobbyKrivitsky and @Elijah_Bryant3 (Hinkle) and @jaredwright17 (Super Rugby x Roblox)
+- Avoided: Fury v Joshua aftermath (suggested 8 and 12 Dec); Chelsea 5-1 London City (boot pack suggested 12 Dec); Ards x Ash follow-ups (suggested 12 Dec); Stanley 1913 x Arsenal (suggested 11 Dec)
+
+## 2026-12-12 (morning run)
+- Matt's own pick (11 Dec): Takashi Murakami x Dodgers Superbloom during the MLB lockout (written and live 11 Dec)
+- Suggested 1: Ards FC x Ash shirt: the band's 1977 30th anniversary strip for their drummer's childhood club; first run sold out in three hours in October, second run sold out, a third run now for Christmas; idea came from Ards superfan and fan liaison officer Adrian Monaghan (Irish News, 11 Dec)
+- Suggested 2: Nike "London Is Ours" boot pack made for one match only, Chelsea v London City Lionesses at Stamford Bridge (12 Dec), with match date and SW6 postcode on the boots, both clubs' mottos, plus pre-match tops and travel looks (SoccerBible, 11 Dec)
+- Suggested 3: Fury v Joshua as an entertainment product: Joshua won on a majority decision, but the bout was booed and called "boring"; 1am local start for US viewers on Netflix, Wonderwall singalong ringwalk, red carpet of Netflix stars (Guy Ritchie, The Gentlemen cast, Maya Jama) (PA via Greenock Telegraph, AOL/Mirror, 12 Dec). Fight already suggested 8 Dec, so only as a "great event, poor fight" angle
+- Runner-up: Fender x Cole Buxton capsule for Fender's 80th (Guitar.com, 11 Dec); Liverpool FC x STRAUSS workwear collection (LFC, 11 Dec, page wouldn't load to verify); Lyle & Scott x Fly Nowhere second drop (SoccerBible, 11 Dec); Oxford United x Tap Social beer (too close to Newcastle x Full Circle)
+- Checked and couldn't verify: Dua Lipa was going to perform at Fury v Joshua (single source)
+
 ## 2026-12-11 (morning run)
 - Suggested 1: Takashi Murakami x LA Dodgers "Superbloom Collection": his smiling flowers on Dodgers marks for the first time, jerseys (incl. Ohtani), New Era caps, Marucci bat, Rawlings ball, plush; fourth drop since the 2025 Tokyo Series, on sale 10 Dec via Fanatics, Complex, MLB Shop (SI, 8 Dec). Sell-out not confirmed yet
 - Suggested 2: Newcastle United x Full Circle Brew Co: club-crest beer cans brewed 1.7 miles from St James' Park; three-can gift pack (Fortiter, Rotator, Repeater) under the club's licensing programme (NUFC, License Global, 10 Dec)
