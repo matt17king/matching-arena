@@ -2,6 +2,15 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-15 (morning run, thin)
+- Suggested 1: The Ally Pally wasp follows the darts into the Great Hall: appeared on day two (Sat 12 Dec) in Wessel Nijman's match; PDC posted "Guess who's back?"; "stand up, if you love the wasp" is a tournament anthem; PDC says no changes were made to keep wasps out; Littler joked the PDC "let it out" (BBC via Yahoo 12 Dec, ESPN/PA headline, Irish Times 14 Dec). Follows the 13 Dec runner-up on the Great Hall move, different angle
+- Suggested 2: Hockey romance nights: Syracuse Crunch nearly sold out (Sat 5 Dec) with romance authors and a pop-up book fair, about 10% of ticket holders came for the tie-in; last season's three book nights were about 70% first-time buyers, mostly women; Colorado Avalanche five-night book series, Dungeon Crawler Carl night on 14 Dec; nine NBA teams and nearly a dozen NHL teams planning book nights (NPR via WUFT, 11 Dec)
+- Suggested 3: PDC x Live Nation North American Premier League: six cities Aug to Oct 2027 (Washington DC, Wallingford, Milwaukee, Pittsburgh, Jersey City, Boston), local players with a route to the Worlds; Littler on the Kelce brothers' podcast after his three-bullseye 150 (City AM and ESPN/PA, announced Wed 9 Dec). Flagged as six days old
+- Runner-up: Catania "La Storia sulla Pelle" shirt, 1,946 numbered with the historic crest bought at auction for 250,000 euros, worn v Foggia 20 Dec (TMW, Sporticily 14 Dec; flagged: a rival bidder is challenging the auction in court); Fenerbahce 120th anniversary retro kit reported on sale 16 Dec (Footy Headlines, insider only); Beau Greaves beats eighth seed James Wade 3-0, second woman to win a match at the Worlds (12 Dec)
+- X pack: post on the wasp ("You can't brief a mascot."), as a quote post of @OfficialPDC; replies to @livedarts (wasp), @joshpearson180 (darts in America) and @Rob_Maul (Great Hall first look). Reply posts were 3 to 6 days old; nothing newer found
+- Checked and too old: Helsinki Airport Emotional Baggage Drop (2 Dec); Drake's Fortnite concert numbers (covered 4 Dec); OVO x NFL capsule (11 Dec, thin)
+- Avoided: Man United "Get home safe" post (pile-on); Kneecap x Bohemians (2025, political)
+
 ## 2026-12-14 (morning run)
 - Matt's picks: 1 (Agent00) and 3 (Messi x Harry Potter), plus an SEO listicle on YouTube's 2026 lists. All three written for the preview 14 Dec
 - Suggested 1: Agent00 streams the NBA Cup final from courtside on Twitch (Fri 11 Dec, Hinkle Fieldhouse): hotel to press conference to warm-ups to sideline, with Prime Video's feed on his stream; six other creators streamed remotely; Twitch is covering 18 games this season; Adam Silver came over to congratulate him (Sportico, Mashable, NDTV). Follows the 13 Dec Hinkle pick, different angle
