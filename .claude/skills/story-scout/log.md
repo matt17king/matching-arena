@@ -3,6 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-15 (morning run, thin)
+- Matt's own pick (15 Dec): Como 1907 x Rhude Collegiate Collection ("University of Football"; 16 pieces, EUR 95 to 360, on the club shop 15 Dec; announced 29 May for 24 July). Written for the preview 15 Dec
 - Suggested 1: The Ally Pally wasp follows the darts into the Great Hall: appeared on day two (Sat 12 Dec) in Wessel Nijman's match; PDC posted "Guess who's back?"; "stand up, if you love the wasp" is a tournament anthem; PDC says no changes were made to keep wasps out; Littler joked the PDC "let it out" (BBC via Yahoo 12 Dec, ESPN/PA headline, Irish Times 14 Dec). Follows the 13 Dec runner-up on the Great Hall move, different angle
 - Suggested 2: Hockey romance nights: Syracuse Crunch nearly sold out (Sat 5 Dec) with romance authors and a pop-up book fair, about 10% of ticket holders came for the tie-in; last season's three book nights were about 70% first-time buyers, mostly women; Colorado Avalanche five-night book series, Dungeon Crawler Carl night on 14 Dec; nine NBA teams and nearly a dozen NHL teams planning book nights (NPR via WUFT, 11 Dec)
 - Suggested 3: PDC x Live Nation North American Premier League: six cities Aug to Oct 2027 (Washington DC, Wallingford, Milwaukee, Pittsburgh, Jersey City, Boston), local players with a route to the Worlds; Littler on the Kelce brothers' podcast after his three-bullseye 150 (City AM and ESPN/PA, announced Wed 9 Dec). Flagged as six days old
