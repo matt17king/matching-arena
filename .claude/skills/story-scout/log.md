@@ -2,6 +2,16 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-16 (morning run, thin)
+- Matt's pick: 2 (Cheesecake Factory x SpaceBoyCole). Written for the preview 16 Dec
+- Suggested 1: Fenerbahce 120th anniversary retro kit by adidas: yellow and navy stripes, navy polo collar, gold Trefoil, old shield crest, gold name and number printing, 1907 jocktag, matching adidas Originals range; reported on sale Wed 16 Dec and listed early on adidas US at $110 (Footy Headlines 14-15 Dec, insider Lefter Cubuklusu on X 15 Dec, ajansfener). No official club launch seen at 08:00 UTC. Was a 15 Dec runner-up
+- Suggested 2: Cheesecake Factory x SpaceBoyCole (Cole Poska) "stunt merch": his made-up collection on Instagram became a real line that reportedly sold out in minutes; Creative Bloq feature 15 Dec, Art of Influence 26 Nov. Flagged: the drop itself was mid-November
+- Suggested 3: Lil Uzi Vert x Vans first collection, 17 Dec: LX Authentic 44 "Pink Cosmos" and LX Old Skool 36, EQL raffle, early at Starcow Paris 16 Dec (Sneaker News, Complex, Oneness, Nice Kicks). Prices differ by source ($100/$110 most common)
+- Runner-up: Sainsbury's hangs a delivery van, Santa and reindeer above London's South Bank (Famous Campaigns ~12 Dec, Grocery Gazette 14 Dec); Colorado Avalanche second annual Dungeon Crawler Carl Night (14 Dec, no post-game coverage found; follow-up to 15 Dec pick 2); Lil Yachty x Nike Air Force 1 Mid "Concrete Boys" (16 Dec, $140, Complex); Famous Campaigns "60 best brand campaigns of 2026" (list piece)
+- X pack: plain post on the Fenerbahce retro kit ("isn't new. It's old."); replies to @Footy_Headlines (Fenerbahce kit leak), @footballkitarch (centenary gold, 2006-07 to 2026-27) and @EQLofficial (Uzi x Vans raffle)
+- Checked and too old or already done: Cambridge United x Syd Barrett fourth kit (10 Oct); Newcastle x Shearer pre-match shirt (2 Dec); Decathlon Restored Collection (written 5 Dec); Twix Christmas birthdays (runner-up 13 Dec); BBC This City Is Ours (runner-up); GTA VI brand trendjacking (suggested Nov)
+- Avoided: TikTok as FIFA's preferred platform for the 2027 Women's World Cup and Footballco as FIFA audience partner (platform and rights territory); Bedfordshire Police Christmas cards (not Matt's patch)
+
 ## 2026-12-15 (morning run, thin)
 - Matt's own pick (15 Dec): Como 1907 x Rhude Collegiate Collection ("University of Football"; 16 pieces, EUR 95 to 360, on the club shop 15 Dec; announced 29 May for 24 July). Written for the preview 15 Dec
 - Suggested 1: The Ally Pally wasp follows the darts into the Great Hall: appeared on day two (Sat 12 Dec) in Wessel Nijman's match; PDC posted "Guess who's back?"; "stand up, if you love the wasp" is a tournament anthem; PDC says no changes were made to keep wasps out; Littler joked the PDC "let it out" (BBC via Yahoo 12 Dec, ESPN/PA headline, Irish Times 14 Dec). Follows the 13 Dec runner-up on the Great Hall move, different angle
