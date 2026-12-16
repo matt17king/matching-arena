@@ -3,6 +3,7 @@
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## 2026-12-16 (morning run, thin)
+- Matt's pick: 2 (Cheesecake Factory x SpaceBoyCole). Written for the preview 16 Dec
 - Suggested 1: Fenerbahce 120th anniversary retro kit by adidas: yellow and navy stripes, navy polo collar, gold Trefoil, old shield crest, gold name and number printing, 1907 jocktag, matching adidas Originals range; reported on sale Wed 16 Dec and listed early on adidas US at $110 (Footy Headlines 14-15 Dec, insider Lefter Cubuklusu on X 15 Dec, ajansfener). No official club launch seen at 08:00 UTC. Was a 15 Dec runner-up
 - Suggested 2: Cheesecake Factory x SpaceBoyCole (Cole Poska) "stunt merch": his made-up collection on Instagram became a real line that reportedly sold out in minutes; Creative Bloq feature 15 Dec, Art of Influence 26 Nov. Flagged: the drop itself was mid-November
 - Suggested 3: Lil Uzi Vert x Vans first collection, 17 Dec: LX Authentic 44 "Pink Cosmos" and LX Old Skool 36, EQL raffle, early at Starcow Paris 16 Dec (Sneaker News, Complex, Oneness, Nice Kicks). Prices differ by source ($100/$110 most common)
