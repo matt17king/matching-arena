@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: plain post on Fenerbahce's first 100 then 3,000 ("turns a launch into a queue"); replies to @TheShirtUnion, @o_reachtaire (no sponsor) and @footballshirt
 - Checked and too old: On x Mbappe (Sept); Thebe Magugu XI (Oct); Nike UEFA match ball (Nov); Stanley 1913 x Arsenal (suggested 11 Dec); Tom Brady squeal remix (9 Dec, Brady covered twice); DoorDash x T-Pain (World Cup)
 - Avoided: Bandero tequila x Chelsea (plain sponsorship, alcohol); Man United 125th anniversary fourth kit leak (leak only)
+- Matt's picks: 2 (Nike grip socks) and 3 (Kit Uncovered). Both written for the preview 17 Dec.
 
 ## 2026-12-16 (morning run, thin)
 - Matt's pick: 2 (Cheesecake Factory x SpaceBoyCole). Written for the preview 16 Dec
