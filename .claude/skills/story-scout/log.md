@@ -2,6 +2,16 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-17 (morning run, thin)
+- Suggested 1: Fenerbahce 120th anniversary shirt and collection, now official (launched 16 Dec): crest from the Cihat Arman era, long sleeves, polo collar, gold Trefoil, streetwear and shoes; short-sleeve 7,499 TL; limited edition's first 100 on sale at launch, second run of 3,000 at the end of January; Ridvan Dilmen, Van Hooijdonk, Eda Erdem and Skriniar in the launch (Cumhuriyet and Haberturk 16 Dec; club site listing). Third day on the list (runner-up 15 Dec, suggested 16 Dec unconfirmed)
+- Suggested 2: Nike's first football socks with visible grip pads, VaporFast Grip Crew, GBP 19.99 / $32, about 15 years after Trusox; NikeGrip in 2016 used grippy yarn and players kept wearing third-party grip socks (Footy Headlines 17 Dec, nike.com product page)
+- Suggested 3: Football Kit Archive's "Kit Uncovered": free daily game, five hidden shirts a day, six guesses each, December leaderboard with prizes (Footy Headlines 15 Dec, @footballkitarch)
+- Runner-up: TCL x Arsenal "Bringing the Match Home", living-room makeovers for three fans (ChannelLife 14 Dec); Celtic "Yule Never Walk Alone" and Rangers "Follow All The Way" Christmas films (undated, club channels); JerseyBird x Footy Headlines x Kit Creator, three fan designs made real, 150 shirts, $35 (4 Nov; fits the 16 Dec Cheesecake Factory piece)
+- X pack: plain post on Fenerbahce's first 100 then 3,000 ("turns a launch into a queue"); replies to @TheShirtUnion, @o_reachtaire (no sponsor) and @footballshirt
+- Checked and too old: On x Mbappe (Sept); Thebe Magugu XI (Oct); Nike UEFA match ball (Nov); Stanley 1913 x Arsenal (suggested 11 Dec); Tom Brady squeal remix (9 Dec, Brady covered twice); DoorDash x T-Pain (World Cup)
+- Avoided: Bandero tequila x Chelsea (plain sponsorship, alcohol); Man United 125th anniversary fourth kit leak (leak only)
+- Matt's picks: 2 (Nike grip socks) and 3 (Kit Uncovered). Both written for the preview 17 Dec.
+
 ## 2026-12-16 (morning run, thin)
 - Matt's pick: 2 (Cheesecake Factory x SpaceBoyCole). Written for the preview 16 Dec
 - Suggested 1: Fenerbahce 120th anniversary retro kit by adidas: yellow and navy stripes, navy polo collar, gold Trefoil, old shield crest, gold name and number printing, 1907 jocktag, matching adidas Originals range; reported on sale Wed 16 Dec and listed early on adidas US at $110 (Footy Headlines 14-15 Dec, insider Lefter Cubuklusu on X 15 Dec, ajansfener). No official club launch seen at 08:00 UTC. Was a 15 Dec runner-up
