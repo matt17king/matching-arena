@@ -2,6 +2,16 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-18 (morning run, thin)
+- Suggested 1: IKEA's first in-store marathon at Croydon (Sun 13 Dec, after closing): 120 runners (100 public, 20 staff), 34 laps over two floors, public places sold out within minutes in June, nearly 1,000 on the waiting list, flat-pack chair medal, GBP 1,200 raised for Shelter, organised by Sussex Trail Events (Retail Times 14 Dec, Famous Campaigns 17 Dec, Euronews, The Times, NBC). Flagged as five days old
+- Suggested 2: PSG x CARNIVAL "From Paris to Bangkok": Bangkok streetwear label, Thai architecture motifs, red white and blue shared by both flags, knit jerseys, varsity jackets, scarves, plush keychains and vinyl figures with the Bernie bear mascot; on sale Sat 19 Dec, prices not announced (Footy Headlines 18 Dec, Selecta Bisso 16 Dec, The Standard, nss sports)
+- Suggested 3: adidas to reissue Arsenal's 1988-91 "Anfield 89" yellow away kit and track jacket (Football Kit Archive 18 Dec via Footy Headlines and @IamCrisJ). Flagged: one source, site could not be opened, nothing official from adidas or Arsenal
+- Runner-up: IKEA Storage Jacket, a wearable wardrobe prototype by Droga5 London and Asquin for IKEA Saudi Arabia and Bahrain (Famous Campaigns 17 Dec); BABYMETAL "METAL NITE" concert in Fortnite from 19 Dec (Saiga NAK, NextMosh; run by Kulture and Alche, not Epic); Kunstpalast Dusseldorf "GYM. Fit with Art", 70+ pieces of gym kit among the collection until 21 Feb 2027 (Famous Campaigns 6 Dec)
+- X pack: plain post on the IKEA marathon ("a new use for the one you've got"); replies to @KTLA (IKEA marathon), @nss_sports_ (PSG x CARNIVAL) and @Footy_Headlines (Anfield 89 reissue)
+- Checked and too old: Man City x C.P. Company fourth kit (1 Dec); Post Malone in Fortnite (10 Dec); Heinz beard trim (5 Dec); Sainsbury's flying van (runner-up 16 Dec); rhode Taxi Rank (10 Dec)
+- Avoided: Saudi Pro League x TikTok GamePlan with 50+ live games (rights territory); Netflix World Cup row (rights, politics); Liverpool, Man United and Bayern 27-28 kit leaks (leaks only)
+- Matt's pick: the IKEA Storage Jacket (a runner-up). Written for the preview 18 Dec.
+
 ## 2026-12-17 (morning run, thin)
 - Suggested 1: Fenerbahce 120th anniversary shirt and collection, now official (launched 16 Dec): crest from the Cihat Arman era, long sleeves, polo collar, gold Trefoil, streetwear and shoes; short-sleeve 7,499 TL; limited edition's first 100 on sale at launch, second run of 3,000 at the end of January; Ridvan Dilmen, Van Hooijdonk, Eda Erdem and Skriniar in the launch (Cumhuriyet and Haberturk 16 Dec; club site listing). Third day on the list (runner-up 15 Dec, suggested 16 Dec unconfirmed)
 - Suggested 2: Nike's first football socks with visible grip pads, VaporFast Grip Crew, GBP 19.99 / $32, about 15 years after Trusox; NikeGrip in 2016 used grippy yarn and players kept wearing third-party grip socks (Footy Headlines 17 Dec, nike.com product page)
