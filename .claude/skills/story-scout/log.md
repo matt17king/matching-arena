@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: plain post on the IKEA marathon ("a new use for the one you've got"); replies to @KTLA (IKEA marathon), @nss_sports_ (PSG x CARNIVAL) and @Footy_Headlines (Anfield 89 reissue)
 - Checked and too old: Man City x C.P. Company fourth kit (1 Dec); Post Malone in Fortnite (10 Dec); Heinz beard trim (5 Dec); Sainsbury's flying van (runner-up 16 Dec); rhode Taxi Rank (10 Dec)
 - Avoided: Saudi Pro League x TikTok GamePlan with 50+ live games (rights territory); Netflix World Cup row (rights, politics); Liverpool, Man United and Bayern 27-28 kit leaks (leaks only)
+- Matt's pick: the IKEA Storage Jacket (a runner-up). Written for the preview 18 Dec.
 
 ## 2026-12-17 (morning run, thin)
 - Suggested 1: Fenerbahce 120th anniversary shirt and collection, now official (launched 16 Dec): crest from the Cihat Arman era, long sleeves, polo collar, gold Trefoil, streetwear and shoes; short-sleeve 7,499 TL; limited edition's first 100 on sale at launch, second run of 3,000 at the end of January; Ridvan Dilmen, Van Hooijdonk, Eda Erdem and Skriniar in the launch (Cumhuriyet and Haberturk 16 Dec; club site listing). Third day on the list (runner-up 15 Dec, suggested 16 Dec unconfirmed)
