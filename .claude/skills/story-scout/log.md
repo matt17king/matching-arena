@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: plain post on Barcelona's shirts ("Fake shirts show you where the real demand is."); replies to @DeadlineDayLive (Barcelona shirts), @arabtimesnews (sandworm train) and @HYPEBEAST (On prototype)
 - Checked and too old: Barcelona x Tyler, the Creator GOLF WANG Clasico shirt (15 Oct); Modric x Mackage (3 Dec); Post Malone in Fortnite (10 Dec)
 - Avoided: Man United, Liverpool, Bayern and Club America 27-28 kit leaks; adidas 2027 Champions League final ball leak; SS Monopoli special kit (no story beyond the shirt)
+- Matt's pick: 1 (Barcelona's own-brand shirts). Written for the preview 19 Dec.
 
 ## 2026-12-18 (morning run, thin)
 - Suggested 1: IKEA's first in-store marathon at Croydon (Sun 13 Dec, after closing): 120 runners (100 public, 20 staff), 34 laps over two floors, public places sold out within minutes in June, nearly 1,000 on the waiting list, flat-pack chair medal, GBP 1,200 raised for Shelter, organised by Sussex Trail Events (Retail Times 14 Dec, Famous Campaigns 17 Dec, Euronews, The Times, NBC). Flagged as five days old
