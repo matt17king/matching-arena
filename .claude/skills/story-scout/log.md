@@ -2,6 +2,15 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-19 (morning run)
+- Suggested 1: Barcelona to sell 140,000 unreleased own-brand shirts, made in 2024 during the Nike standoff, for under EUR 20 in markets Nike doesn't treat as strategic, mainly Africa; cost EUR 3-4m to make and store (some say 4-5m), up to EUR 2.8m gross; Nike deal now runs to 2038 (RAC1, confirmed by club sources to EFE 18 Dec; Footy Headlines, Goal, Yahoo). Flagged: a plan reported by sources, no club announcement, no on-sale date
+- Suggested 2: Etihad Rail turns a passenger train into a Dune sandworm in the Liwa Desert for Dune: Part Three: 965 sq m of vinyl on four carriages, team of 30 for a week, head took 70+ hours, Emirati stuntman Mohamed F Mostafa rides it, head on show at Mohamed bin Zayed City station 18 Dec to 10 Jan, two new stations opened (Famous Campaigns, Khaleej Times, Gulf News, Campaign ME, PR Newswire, ~16-18 Dec)
+- Suggested 3: Sydney Schertenleib gives On's laceless LightSpray prototype (ON-DCPT-SJS010) its match debut for Barcelona v Bayern in the Women's Champions League (Wed 16 Dec); built with her input for the women's game, different from Mbappe's; On's boots due on sale in 2027 (Footy Headlines 17 Dec, Hypebeast, Versus photos)
+- Runner-up: Liverpool x adidas Culture Collection for Chinese New Year, on sale 17 Dec (The Drop Date); unreleased Nike Liverpool 2025-26 home shirt prototype surfaces on eBay (Football Kit Archive 19 Dec, site not opened); adidas to revive the Tango for Euro 2028 (Footy Headlines, leak)
+- X pack: plain post on Barcelona's shirts ("Fake shirts show you where the real demand is."); replies to @DeadlineDayLive (Barcelona shirts), @arabtimesnews (sandworm train) and @HYPEBEAST (On prototype)
+- Checked and too old: Barcelona x Tyler, the Creator GOLF WANG Clasico shirt (15 Oct); Modric x Mackage (3 Dec); Post Malone in Fortnite (10 Dec)
+- Avoided: Man United, Liverpool, Bayern and Club America 27-28 kit leaks; adidas 2027 Champions League final ball leak; SS Monopoli special kit (no story beyond the shirt)
+
 ## 2026-12-18 (morning run, thin)
 - Suggested 1: IKEA's first in-store marathon at Croydon (Sun 13 Dec, after closing): 120 runners (100 public, 20 staff), 34 laps over two floors, public places sold out within minutes in June, nearly 1,000 on the waiting list, flat-pack chair medal, GBP 1,200 raised for Shelter, organised by Sussex Trail Events (Retail Times 14 Dec, Famous Campaigns 17 Dec, Euronews, The Times, NBC). Flagged as five days old
 - Suggested 2: PSG x CARNIVAL "From Paris to Bangkok": Bangkok streetwear label, Thai architecture motifs, red white and blue shared by both flags, knit jerseys, varsity jackets, scarves, plush keychains and vinyl figures with the Bernie bear mascot; on sale Sat 19 Dec, prices not announced (Footy Headlines 18 Dec, Selecta Bisso 16 Dec, The Standard, nss sports)
