@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: plain post on Clash Royale's "Sir" ("The ticket data knows who. Has anyone told them?"); replies to @raf_the_king_ (Clash Royale), @TheChiefsWire (Santa Confessions) and @positivityofx (penguin anime)
 - Checked and too old: Bodo/Glimt 555% social growth (27 Nov); Gloucestershire "Bristol Lions" (24 Nov); Luis Romo's Pokemon boots (15 Dec, thin)
 - Avoided: Nike 27-28 "Phobia" third kits and Chivas third kit (leaks); Man United 125th anniversary fourth kit (leak); Netflix World Cup and other rights stories; AS Roma crest (not opened)
+- Matt's pick: 1 (Clash Royale "Sir"). Written for the preview 20 Dec.
 
 ## 2026-12-19 (morning run)
 - Suggested 1: Barcelona to sell 140,000 unreleased own-brand shirts, made in 2024 during the Nike standoff, for under EUR 20 in markets Nike doesn't treat as strategic, mainly Africa; cost EUR 3-4m to make and store (some say 4-5m), up to EUR 2.8m gross; Nike deal now runs to 2038 (RAC1, confirmed by club sources to EFE 18 Dec; Footy Headlines, Goal, Yahoo). Flagged: a plan reported by sources, no club announcement, no on-sale date
