@@ -65,26 +65,22 @@ void main(){
   float a=1.-smoothstep(0.,.66,da);
   float b=1.-smoothstep(0.,.72,db);
   a*=.72+.28*snoise(qa*1.3+11.); b*=.7+.3*snoise(qa*1.1-5.);
-  // fine contour lines through the light, the rings a moving lamp leaves on a long exposure
-  float ring=smoothstep(.3,.7,.5+.5*sin(da*uRes.y*uLines+w.x*5.));
-  float ring2=smoothstep(.3,.7,.5+.5*sin(db*uRes.y*uLines*.8-w.y*5.));
-  a*=.87+.13*ring; b*=.9+.1*ring2;
   a=a*a*(3.-2.*a)*uEnergy; b=b*b*(3.-2.*b)*uEnergy;
 
   vec3 tr=texture2D(uTrail,vUv).rgb*.5+texture2D(uTrail,vUv+vec2(.006,0.)).rgb*.25+texture2D(uTrail,vUv-vec2(.006,0.)).rgb*.25;
   float halo=smoothstep(.02,.55,tr.g), core=smoothstep(.04,.6,tr.r);
 
-  // grain: fine + slightly coarser, and it also breaks up every blend edge (the airbrushed, gritty falloff)
+  // just enough grain to stop the soft light banding
   vec2 fc=gl_FragCoord.xy; float g=hash(fc+uSeed)-.5, g2=hash(floor(fc*.5)+uSeed*1.7)-.5; float gr=g*.68+g2*.32;
   float ea=a*(1.-a)*4., eb=b*(1.-b)*4., eh=halo*(1.-halo)*4., ec=core*(1.-core)*4.;
-  a=clamp(a+gr*.36*ea,0.,1.); b=clamp(b+gr*.36*eb,0.,1.); halo=clamp(halo+gr*.4*eh,0.,1.); core=clamp(core+gr*.36*ec,0.,1.);
+  a=clamp(a+gr*.05*ea,0.,1.); b=clamp(b+gr*.05*eb,0.,1.); halo=clamp(halo+gr*.06*eh,0.,1.); core=clamp(core+gr*.06*ec,0.,1.);
 
   vec3 col=uBg;
   col=mix(col,uB,b*uMix.y);
   col=mix(col,uA,a*uMix.x);
   col=mix(col,uHalo,halo*uMix.z);
   col=mix(col,uCore,core*uMix.w);
-  col+=gr*uGrain*(.75+1.3*max(max(ea,eb),max(eh,ec)));
+  col+=gr*uGrain*(.3+.25*max(max(ea,eb),max(eh,ec)));
   gl_FragColor=vec4(col,1.);
 }`;
 

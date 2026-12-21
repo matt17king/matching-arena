@@ -3,6 +3,7 @@
 import { root, $, $$, clamp, lerp, params, reduced, split, smear, C, createTheme, grainURL } from './kit.js';
 import './styles/home.css';
 import './styles/pages.css';
+import './styles/refine.css';
 import { createField } from './gl/field.js';
 import { createMenu } from './menu.js';
 

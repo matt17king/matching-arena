@@ -4,6 +4,7 @@ import { root, $, $$, clamp, lerp, params, reduced, fine, split, smear, C, creat
 import './styles/home.css';
 import './styles/pages.css';
 import './styles/book.css';
+import './styles/refine.css';
 import { createField } from './gl/field.js';
 import { createMenu } from './menu.js';
 import { EMAIL } from './content.js';

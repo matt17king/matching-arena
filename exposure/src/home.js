@@ -4,6 +4,7 @@
 import { root, $, $$, clamp, lerp, pad2, params, reduced, split, smear, C, createTheme, grainURL } from './kit.js';
 import './styles/home.css';
 import './styles/pages.css';
+import './styles/refine.css';
 import { createField } from './gl/field.js';
 import { createMenu } from './menu.js';
 import { IDEAS } from './writing.js';
@@ -20,18 +21,18 @@ const FOCUS = { 'super-bowl.jpg': 'center 86%' };
 // ("+600%" is "+", 600, "%"), so it can count up as the page is held.
 const parts = v => { const m = String(v).match(/^([^\d]*)([\d.]+)(.*)$/); return m ? [m[1], +m[2], m[3]] : ['', 0, v]; };
 fill('stats', [RECORD[0], RECORD[1], RECORD[5], RECORD[4]].map(([v, what, where], i) => { const [pre, n, post] = parts(v);
-  return `<div class="v-stat" data-r="fade" style="--d:${i * 0.08}s"><b aria-label="${esc(v)}"><span aria-hidden="true">${esc(pre)}<span data-n="${n}">${n}</span>${esc(post)}</span></b><p>${esc(what)}</p><span class="mono">${esc(where)}</span></div>`; }).join(''));
-// worked with, in three rows: the game (rights holders and competitions), the clubs and golf, then the brands.
+  return `<div class="v-stat" data-r="fade" style="--d:${i * 0.08}s"><b aria-label="${esc(v)}"><span aria-hidden="true">${esc(pre)}<span data-n="${n}">${n}</span>${esc(post)}</span></b><p>${esc(what).replace('Molly-Mae', '<span style=\"white-space:nowrap\">Molly-Mae</span>')}</p><span class="mono">${esc(where)}</span></div>`; }).join(''));
+// worked with, in two rows: the game (rights holders and competitions), then the clubs and brands.
 // Each row is drawn twice so it can loop; the second copy is hidden from screen readers.
 const ROW_OF = n => /DAZN|FIFA|UEFA|Serie|LaLiga|Bundesliga|Saudi|National League/.test(n) ? 0 : /adidas|Puma|Under Armour|Couture|Gym King|American Golf/.test(n) ? 2 : 1;
-const rows = [[], [], []]; WORKED_WITH.forEach(w => rows[ROW_OF(w[0])].push(w));
+const rows = [[], []]; WORKED_WITH.forEach(w => rows[Math.min(1, ROW_OF(w[0]))].push(w));
 const logo = ([n, f], hide) => `<li${hide ? ' aria-hidden="true"' : ''}><span class="lg" ${hide ? '' : `role="img" aria-label="${esc(n)}" `}style="-webkit-mask-image:url(${B}logos/${f});mask-image:url(${B}logos/${f})"></span><b class="mono">${esc(n)}</b></li>`;
 // a short row repeats so each half of the loop is wider than any screen
 const fillRow = r => { const out = [...r]; while (out.length < 16) out.push(...r); return out; };
 fill('logo-rows', rows.map((r, i) => { const all = fillRow(r); return `<div class="v-co-row" data-row="${i}" style="--n:${all.length}"><ul class="v-co-track">${all.map((w, k) => logo(w, k >= r.length)).join('')}${all.map(w => logo(w, true)).join('')}</ul></div>`; }).join(''));
-fill('names', ['Lamine Yamal', ...TALENT.map(t => t[0])].slice(0, 9).map((n, i) => `<span style="--i:${i}">${esc(n)}</span>`).join('<i aria-hidden="true"> · </i>'));
+fill('names', ['Lamine Yamal', ...TALENT.map(t => t[0])].slice(0, 9).map((n, i) => `<span style="--i:${i}">${esc(n)}${i < 8 ? ',' : '.'}</span>`).join(' '));
 fill('ideas', IDEAS.map((f, i) => `<article class="v-idea${i ? '' : ' on'}" data-idea="${i}">
-  <div class="v-idea-t"><p class="mono v-idea-n">${f.n} / ${pad2(IDEAS.length)} · ${esc(f.kind)}</p><h3 class="v-idea-h">${f.title.join(' ')}</h3><p class="v-idea-p">${esc(f.teaser || f.intro)}</p><a class="v-more mono" href="${B}thinking/${f.id}/"><span>Read the idea</span><i aria-hidden="true">→</i></a></div>
+  <div class="v-idea-t"><p class="mono v-idea-n">${esc(f.kind)}</p><h3 class="v-idea-h">${f.title.join(' ')}</h3><p class="v-idea-p">${esc(f.teaser || f.intro)}</p><a class="v-more mono" href="${B}thinking/${f.id}/"><span>Read the idea</span><i aria-hidden="true">→</i></a></div>
   <figure class="v-idea-ph"><img src="${B}photos/${f.photo[0]}" alt="${esc(f.photo[3])}" loading="lazy" decoding="async"${f.photo[4] || FOCUS[f.photo[0]] ? ` style="object-position:${f.photo[4] || FOCUS[f.photo[0]]}"` : ''}><figcaption class="mono">${esc(f.photo[1])}</figcaption></figure>
 </article>`).join(''));
 fill('idea-steps', IDEAS.map(f => `<span><i></i><b class="mono">${f.n}</b></span>`).join(''));
@@ -80,7 +81,7 @@ const heroTick = () => { if (!bannerImg) return; const y = Math.min(scrollY, vh 
   if (!reduced) bannerImg.style.transform = `translate3d(0,${(y * 0.12).toFixed(1)}px,0)`; };
 
 /* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes *//* ---------- the scenes */
-const ideas = $$('[data-idea]'), ideaSteps = $$('[data-list="idea-steps"] span'), ideaCount = $('[data-ideas-count]'); let ideaAt = -1;
+const ideas = $$('[data-idea]'), ideaSteps = $$('[data-list="idea-steps"] span'); let ideaAt = -1;
 $('.v-ideas').style.setProperty('--len', (ideas.length * 0.85).toFixed(2));
 const coSec = $('.v-proof'), pinned = () => !coSec.classList.contains('free');
 // the snap: when scrolling stops with the record nearly in place, it settles exactly into place, where it holds
@@ -109,7 +110,7 @@ function scenes() {
   if (coSec) coSec.style.setProperty('--p', pinned() ? prog(pins.proof).toFixed(4) : clamp((vh - coSec.getBoundingClientRect().top) / (coSec.offsetHeight + vh)).toFixed(4));
   // five ideas: one on screen at a time
   const x = prog(pins.ideas) * ideas.length, at = Math.min(ideas.length - 1, Math.floor(x));
-  if (at !== ideaAt) { ideaAt = at; ideas.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); }); ideaCount.textContent = `${pad2(at + 1)} / ${pad2(ideas.length)}`; }
+  if (at !== ideaAt) { ideaAt = at; ideas.forEach((el, i) => { el.classList.toggle('on', i === at); el.classList.toggle('was', i < at); }); }
   ideaSteps.forEach((st, i) => { st.style.setProperty('--f', clamp(x - i).toFixed(3)); st.classList.toggle('on', i === at); });
   // the stands: the strip travels its whole length while the section is held
   const over = Math.max(0, track.scrollWidth - track.parentElement.clientWidth); track.style.transform = `translate3d(${(-prog(pins.strip) * over).toFixed(1)}px,0,0)`;
