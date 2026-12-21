@@ -136,15 +136,9 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 $$('[data-r]').forEach(el => io.observe(el));
 let vw = innerWidth, vh = innerHeight;
 
-/* ---------- the pass: it hangs from a strap, swings when the page moves, and leans toward the cursor */
+/* ---------- the pass: it hangs from a strap, and swings when the page moves */
 const rig = $('[data-rig]'), swing = $('[data-swing]');
-const mouse = { x: vw * 0.75, y: vh * 0.4 }, phys = { a: reduced ? 0 : -7, v: 0, rx: 0, ry: 0 };
-addEventListener('pointermove', e => {
-  if (e.pointerType === 'touch') return; const dx = e.clientX - mouse.x; mouse.x = e.clientX; mouse.y = e.clientY;
-  if (field) field.point(e.clientX / vw, 1 - e.clientY / (canvas.clientHeight || vh));
-  // brushing past the pass gives it a push
-  if (!reduced) { const r = pass.getBoundingClientRect(); if (e.clientX > r.left - 40 && e.clientX < r.right + 40 && e.clientY > r.top - 40 && e.clientY < r.bottom + 40) phys.v += clamp(dx, -40, 40) * 0.16; }
-}, { passive: true });
+const phys = { a: reduced ? 0 : -7, v: 0, rx: 0, ry: 0 };
 // grab it and let go: while held, the pass hangs from wherever the pointer is; released, it keeps the speed it had
 let drag = null;
 pass.addEventListener('pointerdown', e => { if (reduced || (e.pointerType === 'mouse' && e.button)) return; drag = { id: e.pointerId, to: phys.a }; try { pass.setPointerCapture(e.pointerId); } catch { /* not capturable */ } rig.classList.add('grab'); });
@@ -166,14 +160,11 @@ function tick(now) {
     // a damped pendulum: scrolling shoves it, gravity brings it back; while held, it follows the hand
     if (drag) { const was = phys.a; phys.a = lerp(phys.a, drag.to, 0.3); phys.v = clamp((phys.a - was) / dt, -420, 420); }
     else { phys.v += clamp(d, -90, 90) * 0.05; phys.v += (-phys.a * 46 - phys.v * 5.2) * dt; phys.a = clamp(phys.a + phys.v * dt, -70, 70); }
-    const r = pass.getBoundingClientRect(), on = r.bottom > 0 && r.top < vh;
-    const tx = on && fine ? clamp(((mouse.x - (r.left + r.width / 2)) / vw) * 34, -13, 13) : 0, ty = on && fine ? clamp(((mouse.y - (r.top + r.height / 2)) / vh) * -22, -9, 9) : 0;
-    phys.ry = lerp(phys.ry, tx, 0.08); phys.rx = lerp(phys.rx, ty, 0.08);
     swing.style.transform = `rotateZ(${phys.a.toFixed(2)}deg)`;
     pass.style.transform = `rotateX(${phys.rx.toFixed(2)}deg) rotateY(${(phys.ry + phys.a * 0.5).toFixed(2)}deg)`;
     pass.style.setProperty('--gx', `${(50 + phys.ry * 3.2).toFixed(1)}%`); pass.style.setProperty('--gy', `${(22 - phys.rx * 3).toFixed(1)}%`);
   }
-  if (field) field.frame({ time, dt, scroll: sy / vh, flow: d / (canvas.clientHeight || vh), vel, grain: 0.05, theme: theme.gl, blob, energy: 0.8, quads: [], duoLo: C.raven, duoHi: C.sky, accent: C.poppy });
+  if (field) field.frame({ time, dt, scroll: sy / vh, flow: d / (canvas.clientHeight || vh), vel, grain: 0.05, theme: theme.gl, blob, energy: 0.5, quads: [], duoLo: C.raven, duoHi: C.sky, accent: C.poppy });
   requestAnimationFrame(tick);
 }
 addEventListener('resize', () => { vw = innerWidth; vh = innerHeight; field?.resize?.(); });
