@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: plain post on Tevez's boots and patchwork shirt ("The best stories are in the player's cupboard."); replies to @TouchlineX (Tevez line-up), @SBDetroit (Kith One Ring, about 60 hours old) and @roastbrief (Porsche, 17 Dec; nothing newer found with a direct link)
 - Checked and too old: Smilla Holmberg joins On (On covered 19 Dec); adidas giant-crest anthem jackets (leak)
 - Avoided: Premier League and Puma deflating balls (dispute); Ajax Bob Marley, Brazil WWC, Man United, Fulham and PSV kit leaks; FIFA half-time show (report only); Netflix World Cup rights
+- Matt's pick: 3 (Porsche "Business Card" sequel). Written for the preview 21 Dec.
 
 ## 2026-12-20 (morning run)
 - Suggested 1: Clash Royale "Sir": Supercell and agency L&C used login data to find five players who have logged in every day since the global launch in 2016; each gets a message from the King, a permanent "Sir" title, a badge, in-game privileges and a physical plaque; a QR code in the film gives a reward to other long-time players; follows November's "Royale Interest" for lapsed players (film 17 Dec; LBB, Ads of the World, Roastbrief 18 Dec, ContentGrip)
