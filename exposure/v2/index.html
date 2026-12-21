@@ -1,63 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" data-root="./" data-page="home">
+<html lang="en" data-root="./" data-page="home" data-ground="night">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0f0a07"><meta name="robots" content="noindex,nofollow">
 <title>Matt King v2</title>
 <meta name="description" content="A design preview of the next version of bymattking.com.">
 </head>
 <body>
-<div class="stage" aria-hidden="true"></div>
-<nav class="rail" aria-label="On this page"></nav>
+<canvas class="line" aria-hidden="true"></canvas>
 <main id="main">
-<section class="s" id="start" data-room="piccadilly" data-name="Start" style="--len:1.25"><div class="hold"><div class="copy">
+<section class="sc hero" id="start" data-shape="hero" data-ground="night"><div class="hold"><div class="tx">
   <h1>I help sport and fashion brands win new fans.</h1>
   <p class="lead">Clubs, fashion labels and rights holders work with me to reach people through the music, creators and culture they already love.</p>
-  <p class="acts"><a class="btn red" href="https://www.bymattking.com/book/">Book Matt <i aria-hidden="true">→</i></a><a class="btn line" href="./work/index.html">See the work</a></p>
-</div><p class="cue small" aria-hidden="true"><i></i>Scroll to step inside</p></div></section>
+  <p class="acts"><a class="btn red" href="./book/index.html">Book Matt <i aria-hidden="true">→</i></a><a class="btn line-b" href="./work/index.html">See the work</a></p>
+</div><img class="me" src="../photos/about-portrait.webp" srcset="../photos/about-portrait-sm.webp 900w, ../photos/about-portrait.webp 1600w" sizes="(max-width:899px) 90vw, 50vw" width="1600" height="1600" alt="Matt King, in a black hoodie, looking straight at the camera" fetchpriority="high"></div></section>
 
-<section class="s film" id="idea" data-room="film" data-name="The idea" style="--len:1.6"><div class="hold"><div class="copy">
-  <h2 class="t1" data-say>Nobody falls for 90 minutes. They fall for the story.</h2>
-  <p class="lead">Reach people through what they already love. Then put the sport in that world.</p>
+<section class="sc story" id="idea" data-shape="pitch" data-ground="night" style="--len:1.7"><div class="hold">
+  <h2 class="huge" data-at="0"><span>Nobody falls for</span><span>90 minutes.</span></h2>
+  <p class="huge" data-at="1"><span>They fall for</span><span>the story.</span></p>
+</div></section>
+
+<section class="sc side" id="side-door" data-ground="ivory" style="--len:3.2"><div class="hold">
+  <h2 class="t3 fix">Culture is the side door.</h2>
+  <div class="steps">
+    <article data-at="0" data-shape="record"><p class="huge">Music.</p><p class="lead">The halftime show is part of the product. An artist with fans in a new market can open it faster than any advert.</p></article>
+    <article data-at="1" data-shape="shirt"><p class="huge">Fashion.</p><p class="lead">The tunnel is the new runway. Every arrival is a fit check, and fashion audiences watch closely.</p></article>
+    <article data-at="2" data-shape="pad"><p class="huge">Games.</p><p class="lead">Most new fans don't find sport through a match. They find it through a game, a song, a streamer or a meme.</p></article>
+    <article data-at="3" data-shape="phone"><p class="huge">Creators.</p><p class="lead">Influencers inform, idols sell. Who carries the message decides whether people notice or buy.</p></article>
+  </div>
+  <div class="tabs" role="group" aria-label="Ways in"></div>
+</div></section>
+
+<section class="sc nums" id="results" data-ground="red" style="--len:3.4"><div class="hold"><div class="steps">
+  <article data-at="0" data-shape="bowl" data-fill="0"><h2 class="t1">Millions already care.</h2><p class="lead">Most of them have never been given anything to watch. I call it dormant demand, and my job is to fill the seats.</p><a class="more" href="./ideas/dormant-demand/index.html">Read the idea <i aria-hidden="true">→</i></a></article>
+  <article data-at="1" data-shape="bowl" data-fill=".3"><p class="num">3M+</p><p class="t3 h">fans brought from FIFA+ onto DAZN</p></article>
+  <article data-at="2" data-shape="bowl" data-fill=".55"><p class="num">+600%</p><p class="t3 h">reach for The Couture Club, with Phil Foden and Molly-Mae Hague</p></article>
+  <article data-at="3" data-shape="bowl" data-fill=".8"><p class="num">+450%</p><p class="t3 h">fan engagement at Crewe Alexandra</p></article>
+  <article data-at="4" data-shape="bowl" data-fill="1"><p class="num">8</p><p class="t3 h">football rights portfolios led at DAZN, including the World Cup and the Champions League</p></article>
 </div></div></section>
 
-<section class="s" id="ideas" data-room="living" data-name="Ideas" style="--len:2.3"><div class="hold"><div class="copy steps">
-  <div data-step><h2>Dormant demand.</h2><p class="lead">Millions of people already care about sport's people. Most of them have never been given anything to watch. That gap is the biggest opportunity in sports marketing.</p><a class="more" href="https://www.bymattking.com/thinking/dormant-demand/">Read the idea <i aria-hidden="true">→</i></a></div>
-  <div data-step><h2>Culture is the side door.</h2><p class="lead">Nobody walks in through the front door of a sport they don't follow. So go round the side, through the music, fashion and creators they already love.</p><a class="more" href="https://www.bymattking.com/thinking/the-side-door/">Read the idea <i aria-hidden="true">→</i></a></div>
-  <div data-step><h2>Idols sell, influencers inform.</h2><p class="lead">At The Couture Club, influencers sold the womenswear. The menswear didn't move until footballers wore it. Then it sold out.</p><a class="more" href="https://www.bymattking.com/thinking/idols-sell-influencers-inform/">Read the idea <i aria-hidden="true">→</i></a></div>
+<section class="flow work" id="work" data-shape="frames" data-ground="ivory">
+  <div class="head"><h2 class="t1">Phil Foden wore it. Then it sold out.</h2><p class="lead">The Couture Club's menswear didn't move until footballers put it on.</p></div>
+  <div class="hang">
+    <figure data-frame><img src="../photos/foden-couture.jpg" width="1050" height="1400" alt="Phil Foden in The Couture Club store" loading="lazy"><figcaption>Phil Foden, in the store</figcaption></figure>
+    <figure data-frame><img src="../photos/yamal-couture.jpg" width="1118" height="1400" alt="Lamine Yamal and a friend in Couture Club twinsets, sat on the bonnet of a black car" loading="lazy"><figcaption>Lamine Yamal, in the twinset</figcaption></figure>
+    <figure data-frame><img src="../photos/man-city-couture.jpg" width="1050" height="1400" alt="Matt carrying Couture Club bags into the Manchester City training ground" loading="lazy"><figcaption>Into Manchester City's training ground</figcaption></figure>
+  </div>
+  <p class="mid"><a class="btn line-b" href="./work/index.html">See all the work <i aria-hidden="true">→</i></a></p>
+  <h2 class="t2 cmp">The company I keep.</h2><ul class="logos"></ul>
+</section>
+
+<section class="flow writing" id="writing" data-shape="frames" data-ground="night">
+  <h2 class="t1">What everyone's talking about, and what to steal from it.</h2>
+  <div class="latest"></div>
+  <p class="mid"><a class="btn line-b" href="./writing/index.html">All the writing <i aria-hidden="true">→</i></a></p>
+</section>
+
+<section class="sc talk" id="speaking" data-shape="wave" data-ground="night" style="--len:.7"><div class="hold"><div class="tx" data-at="0">
+  <h2 class="t1">Put me on your stage.</h2>
+  <ul class="talks"><li><a href="./book/index.html?for=talk"><b>Sport's next fans aren't watching yet</b><span>For leagues, clubs and rights holders</span></a></li><li><a href="./book/index.html?for=talk"><b>Go round the side</b><span>For brands, agencies and marketing teams</span></a></li><li><a href="./book/index.html?for=talk"><b>Idols sell, influencers inform</b><span>For brands, talent teams and creators</span></a></li></ul>
+  <a class="btn line-b" href="./speaking/index.html">Talks, podcasts and panels <i aria-hidden="true">→</i></a>
 </div></div></section>
 
-<section class="s right" id="results" data-room="trophies" data-name="Results" style="--len:2.9"><div class="hold"><div class="copy steps">
-  <div data-step><p class="num">3M+</p><p class="t3 h">fans brought from FIFA+ onto DAZN</p></div>
-  <div data-step><p class="num">8</p><p class="t3 h">football rights portfolios led at DAZN, including the World Cup and the Champions League</p></div>
-  <div data-step><p class="num">+600%</p><p class="t3 h">reach for The Couture Club, with Phil Foden and Molly-Mae Hague</p></div>
-  <div data-step><p class="num">+450%</p><p class="t3 h">fan engagement at Crewe Alexandra</p></div>
-  <div data-step><h2>The company I keep.</h2><ul class="logos"></ul></div>
-</div></div></section>
-
-<section class="s" id="work" data-room="wardrobe" data-name="Work" style="--len:2.3"><div class="hold"><div class="copy steps">
-  <div data-step><h2>Phil Foden wore it. Then it sold out.</h2><p class="lead">The Couture Club's menswear didn't move until footballers put it on. Reach went up 600%.</p><a class="more" href="./work/index.html">See the work <i aria-hidden="true">→</i></a></div>
-  <div data-step><h2>Lamine Yamal, in the twinset.</h2><p class="lead">On The Couture Club's own feed, in the brand's own clothes. The right person for the idea beats the biggest name.</p><a class="more" href="./work/index.html">See the work <i aria-hidden="true">→</i></a></div>
-  <div data-step><h2>Into the training ground.</h2><p class="lead">Carrying The Couture Club into Manchester City. Every arrival is a fit check.</p><a class="more" href="./work/index.html">See the work <i aria-hidden="true">→</i></a></div>
-</div><div class="prints" aria-hidden="true"><img src="../photos/foden-couture.jpg" alt=""><img src="../photos/yamal-couture.jpg" alt=""><img src="../photos/man-city-couture.jpg" alt=""></div></div></section>
-
-<section class="s" id="writing" data-room="office" data-name="Writing" style="--len:1.6"><div class="hold"><div class="copy">
-  <h2>On the wall this week.</h2>
-  <ul class="wall"></ul>
-  <a class="btn line" href="./writing/index.html">All the writing <i aria-hidden="true">→</i></a>
-</div></div></section>
-
-<section class="s right" id="speaking" data-room="jet" data-name="Speaking" style="--len:1.6"><div class="hold"><div class="copy">
-  <h2>Have talk, will travel.</h2>
-  <ul class="talks"><li><a href="https://www.bymattking.com/book/?for=talk"><b>Sport's next fans aren't watching yet</b><span>For leagues, clubs and rights holders</span></a></li><li><a href="https://www.bymattking.com/book/?for=talk"><b>Go round the side</b><span>For brands, agencies and marketing teams</span></a></li><li><a href="https://www.bymattking.com/book/?for=talk"><b>Idols sell, influencers inform</b><span>For brands, talent teams and creators</span></a></li></ul>
-  <a class="btn line" href="https://www.bymattking.com/speaking/">Talks, podcasts and panels <i aria-hidden="true">→</i></a>
-</div></div></section>
-
-<section class="s" id="book" data-room="close" data-name="Book" style="--len:1"><div class="hold"><div class="copy">
-  <h2 class="t1">Off the pitch. Into culture.</h2>
-  <p class="acts"><a class="btn red" href="https://www.bymattking.com/book/">Book Matt <i aria-hidden="true">→</i></a><a class="btn line" href="mailto:Matt17King@gmail.com">Email me</a></p>
-  <ul class="routes"><li><a href="https://www.bymattking.com/book/?for=podcast">Podcasts</a></li><li><a href="https://www.bymattking.com/book/?for=talk">Talks</a></li><li><a href="https://www.bymattking.com/book/?for=panel">Panels</a></li><li><a href="https://www.bymattking.com/book/?for=brand">Brand work</a></li><li><a href="https://www.bymattking.com/book/?for=press">Press comment</a></li></ul>
-  <p class="small ftl"><a href="https://linkedin.com/in/mattking17">LinkedIn</a><a href="https://instagram.com/mattking.17">Instagram</a><a href="https://world.bymattking.com/">Walk round the world</a><span>© 2026 Matt King</span></p>
-</div></div></section>
+<section class="sc close" id="book" data-shape="door" data-ground="red" style="--len:.5"><div class="hold"><div class="tx" data-at="0">
+  <h2 class="huge">Off the pitch. Into culture.</h2>
+  <p class="acts"><a class="btn solid" href="./book/index.html">Book Matt <i aria-hidden="true">→</i></a><a class="btn line-b" href="mailto:Matt17King@gmail.com">Email me</a></p>
+</div><p class="ftl"><span>© 2026 Matt King</span><a href="https://linkedin.com/in/mattking17">LinkedIn</a><a href="https://instagram.com/mattking.17">Instagram</a><a href="https://world.bymattking.com/">The virtual world</a></p></div></section>
 </main>
 <script type="module" src="../src/v2/home.js"></script>
 </body></html>

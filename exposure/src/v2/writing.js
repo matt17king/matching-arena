@@ -1,5 +1,5 @@
 import { $, $$, esc, day, LIVE } from './base.js'; import './pages.css'; import POSTS from './posts.json';
-const A = (document.documentElement.dataset.assets || '../../') + 'photos/', url = p => `${LIVE}writing/${p.slug}/`, N = 11, lead = POSTS[0], l = $('[data-lead]');
+const A = (document.documentElement.dataset.assets || '../../') + 'photos/', url = p => p.here ? `./${p.slug}/index.html` : `${LIVE}writing/${p.slug}/`, N = 11, lead = POSTS[0], l = $('[data-lead]');
 l.href = url(lead); l.innerHTML = `<img src="${A}${lead.img}" alt="${esc(lead.alt)}" fetchpriority="high"><div><p>${lead.topic}, ${day(lead.date)}</p><h2 class="t2">${esc(lead.h)}</h2><span class="btn red">Read it <i aria-hidden="true">→</i></span></div>`;
 let topic = 'All', q = '', n = N; const tops = ['All', 'Sport', 'Fashion', 'Culture', 'Brands'], chips = $('.chips');
 chips.innerHTML = tops.map(t => `<button type="button" aria-pressed="${t === topic}">${t}</button>`).join('');

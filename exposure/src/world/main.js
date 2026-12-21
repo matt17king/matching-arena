@@ -1,7 +1,7 @@
 // The virtual world: Matt's penthouse, one picture per room. Arrows (or the room names) walk between rooms; markers on
 // the things in each room open a card about the work they stand for. The rooms and everything in them are listed in rooms.js.
 import { root, $, $$, clamp, reduced, params, grainURL } from '../kit.js';
-import '../styles/world.css';
+import '../styles/world.css'; import '../styles/world2.css';
 import { LOCATIONS } from './rooms.js';
 import { createSky, sunHeight, londonWeather, WEATHERS, TIMES } from './sky.js';
 
@@ -27,7 +27,7 @@ const rooms = ROOMS.map((r, i) => {
   el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
     + (r.screens || []).map((sc, k) => `<button class="wd-screen" type="button" data-screen="${k}" aria-label="Play the video on ${esc(sc.label)} full screen"><video muted loop playsinline preload="none" poster="../video/${sc.poster}"></video><i aria-hidden="true"></i></button><span class="wd-screen-hint mono" aria-hidden="true" style="left:${(sc.quad[0][0] + sc.quad[2][0]) / 2}%;top:${(sc.quad[0][1] + sc.quad[2][1]) / 2}%">Watch full screen</span>`).join('')
     + (r.board ? '<canvas class="wd-board" aria-hidden="true"></canvas>' + r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
-    + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + '</div>';
+    + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t || (t.game ? 'play' : 'open'))}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + (r.glow ? `<i class="wd-glow" aria-hidden="true" style="left:${r.glow[0]}%;top:${r.glow[1]}%;width:${r.glow[2]}%"></i>` : '') + '</div>';
   stage.append(el);
   return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, el) : null };
 });
@@ -234,6 +234,12 @@ addEventListener('load', () => { fit(); setTimeout(fit, 400); setTimeout(fit, 15
   stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
 }
 
+/* ---------- what has been found: every marker opened is remembered on this device, so the world can say how much is left */
+const KEY = 'wd-found', found = new Set(); try { JSON.parse(localStorage.getItem(KEY) || '[]').forEach(k => found.add(k)); } catch {}
+const TOTAL = rooms.reduce((n, r) => n + r.things.length, 0), idOf = (r, j) => `${r.id}/${r.things[j].label}`, seen = r => r.things.filter((t, j) => found.has(idOf(r, j))).length, sum = () => rooms.reduce((n, r) => n + seen(r), 0);
+const ticks = r => $$('.wd-dot', r.el).forEach((b, j) => b.classList.toggle('found', found.has(idOf(r, j)))); rooms.forEach(ticks);
+function find(r, j) { const k = idOf(r, j); if (found.has(k)) return; found.add(k); try { localStorage.setItem(KEY, JSON.stringify([...found])); } catch {} ticks(r); label(); }
+
 /* ---------- walking between rooms */
 const wrap = i => (i + rooms.length) % rooms.length;
 // the room to one side, within the place you are in: the arrows never leave it
@@ -241,8 +247,10 @@ const side = d => { const mine = rooms.map((r, i) => i).filter(i => rooms[i].loc
 const first = l => rooms.findIndex(r => r.loc === l), fly = $('[data-fly]');
 // Explore: on the left the rooms of the penthouse, as it always was; in the bottom right corner, the other places, by name
 const places = $('[data-places]'), home = LOCATIONS[0];
+const map = document.createElement('div'); map.className = 'wd-map'; map.innerHTML = '<p class="wd-map-t">The penthouse</p><p class="wd-map-t">Further afield</p>';
+$('.wd-map-t', map).after(menu); map.append(places); shade.after(map); map.addEventListener('click', e => { if (e.target === map) closeMenu(true); });
 function buildMenu() {
-  const add = (to, text, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'wd-menu-i'; b.textContent = text; if (i === cur) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => { closeMenu(); show(i); }); to.append(b); };
+  const add = (to, text, i) => { const r = rooms[i], n = seen(r), all = r.things.length, b = document.createElement('button'); b.type = 'button'; b.className = 'wd-menu-i'; b.innerHTML = `<img src="../rooms/thumbs/${r.file}" alt="" loading="lazy" decoding="async"><b>${esc(text)}</b><span>${n === all ? 'All found' : `${n} of ${all} found`}</span>`; if (i === cur) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => { closeMenu(); show(i); }); to.append(b); };
   menu.innerHTML = ''; rooms.forEach((r, i) => r.loc === home && add(menu, r.name, i));
   places.innerHTML = ''; LOCATIONS.forEach(l => l !== home && add(places, l.hub ? l.name : l.place, first(l)));
 }
@@ -255,10 +263,10 @@ function buildFly() {
 }
 fly.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) show(first(LOCATIONS.find(l => l.id === b.dataset.to))); });
 function label() {
-  const r = rooms[cur], a = rooms[side(-1)], b = rooms[side(1)];
-  root.classList.toggle('wd-solo', r.loc.rooms.length < 2); buildMenu(); buildFly(); setLight();
-  $('b', prevBtn).textContent = `Enter ${a.name}`; prevBtn.setAttribute('aria-label', `Go to the ${a.name.toLowerCase()}`);
-  $('b', nextBtn).textContent = `Enter ${b.name}`; nextBtn.setAttribute('aria-label', `Go to the ${b.name.toLowerCase()}`);
+  const r = rooms[cur], a = rooms[side(-1)], b = rooms[side(1)]; bar();
+  root.classList.toggle('wd-solo', r.loc.rooms.length < 2); root.classList.toggle('wd-aboard', !!r.loc.hub); buildMenu(); buildFly(); setLight();
+  $('b', prevBtn).textContent = a.name; prevBtn.setAttribute('aria-label', `Go to the ${a.name.toLowerCase()}`);
+  $('b', nextBtn).textContent = b.name; nextBtn.setAttribute('aria-label', `Go to the ${b.name.toLowerCase()}`);
   where.textContent = `${r.loc.name}, ${r.loc.place}: ${r.name}`; root.style.setProperty('--arrow-y', `${r.arrows || 50}%`);
 }
 function show(i, dir) {
@@ -268,19 +276,19 @@ function show(i, dir) {
   to.c.x = to.focus[0] / 100; to.c.y = to.focus[1] / 100; place(to);
   from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered); board(from, false); board(to, entered);
   if (!reduced && from !== to) {
-    // the old room smears away in the direction of travel; the new one arrives from the other side
-    const o = { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' };
-    from.el.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: `translateX(${-dir * 5}%) scale(1.03)`, filter: 'blur(22px)' }], { ...o, duration: 700 });
-    to.el.animate([{ opacity: 0, transform: `translateX(${dir * 5}%) scale(1.03)`, filter: 'blur(22px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], o);
+    // the new room is drawn across the old one, in the direction of travel. Nothing blurs or zooms, so the pictures stay sharp
+    from.el.getAnimations().forEach(a => a.cancel()); to.el.style.zIndex = 1; from.el.style.zIndex = 0;
+    from.el.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 1, visibility: 'visible' }], { duration: 850 });
+    to.el.animate([{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 850, easing: 'cubic-bezier(.7,0,.15,1)' });
   } else { from.el.getAnimations().forEach(a => a.cancel()); to.el.getAnimations().forEach(a => a.cancel()); }
-  label(); if (entered) history.replaceState(null, '', '#' + to.id);
+  label(); arrive(); if (entered) history.replaceState(null, '', '#' + to.id);
 }
 prevBtn.addEventListener('click', () => show(side(-1), -1)); nextBtn.addEventListener('click', () => show(side(1), 1));
 
 /* ---------- Explore: the list of rooms, over the blurred room */
-function openMenu() { closeCard(); root.classList.add('wd-exploring'); explore.setAttribute('aria-expanded', 'true'); menu.inert = false; places.inert = false; rooms[cur].el.inert = true; }
-function closeMenu(refocus) { if (!root.classList.contains('wd-exploring')) return; root.classList.remove('wd-exploring'); explore.setAttribute('aria-expanded', 'false'); menu.inert = true; places.inert = true; rooms[cur].el.inert = false; if (refocus) explore.focus({ preventScroll: true }); }
-explore.addEventListener('click', () => (root.classList.contains('wd-exploring') ? closeMenu() : openMenu()));
+function openMenu() { closeCard(); listOpen(false); explore.textContent = 'Close'; root.classList.add('wd-exploring'); explore.setAttribute('aria-expanded', 'true'); menu.inert = false; places.inert = false; rooms[cur].el.inert = true; }
+function closeMenu(refocus) { if (!root.classList.contains('wd-exploring')) return; root.classList.remove('wd-exploring'); explore.textContent = 'All rooms'; explore.setAttribute('aria-expanded', 'false'); menu.inert = true; places.inert = true; rooms[cur].el.inert = false; if (refocus) explore.focus({ preventScroll: true }); }
+explore.addEventListener('click', e => { if (root.classList.contains('wd-exploring')) return closeMenu(); openMenu(); if (!e.detail) setTimeout(() => $('[aria-current]', map)?.focus({ preventScroll: true }), 80); }); // opened by keyboard: start on the room you are in
 shade.addEventListener('click', () => closeMenu());
 
 /* ---------- the cinema: a screen's video, full screen, with sound and controls. It picks up where the screen had got to,
@@ -341,7 +349,7 @@ async function openCard(t, btn) {
     + `<div class="wd-card-foot"><p class="wd-card-p">${esc(t.p)}</p>${href ? `<a class="btn" href="${out(href)}"><span>${esc(label_)}</span><i aria-hidden="true">→</i></a>` : ''}</div>`;
   card.classList.toggle('tall', !!tall); card.classList.toggle('wide', !!dim && !tall); card.scrollTop = 0;
   $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
-  card.hidden = false; card.getBoundingClientRect(); root.classList.add('wd-carded'); card.focus({ preventScroll: true });
+  nextRow(btn); card.hidden = false; card.getBoundingClientRect(); root.classList.add('wd-carded'); bringIn(btn); card.focus({ preventScroll: true });
   card.classList.toggle('modelled', !!t.model);
   if (t.model) {
     const box = $('[data-model]', stand); box.setAttribute('aria-label', t.model[1]); stand.hidden = false; stand.getBoundingClientRect(); root.classList.add('wd-showing');
@@ -361,7 +369,7 @@ stage.addEventListener('click', e => {
     if (a.video) return openCinema({ v: document.createElement('video'), b: pb, video: a.video, poster: a.poster });
     if (pb.classList.contains('open')) return closeCard(true);
     return openCard({ k: a.k || '', t: a.t || '', p: a.p || '', link: a.link, photo: a.img ? [a.img, a.t || 'Advert'] : null }, pb); }
-  const b = e.target.closest('.wd-dot'); if (!b) return; const t = rooms[cur].things[+b.dataset.thing];
+  const b = e.target.closest('.wd-dot'); if (!b) return; const t = rooms[cur].things[+b.dataset.thing]; find(rooms[cur], +b.dataset.thing);
   if (t.spotify) return music.hidden ? openMusic(t.spotify) : closeMusic();
   if (t.game) return openGame(t.game, b);
   if (b.classList.contains('open')) return closeCard(true); openCard(t, b);
@@ -372,15 +380,49 @@ addEventListener('keydown', e => {
   if (!entered || e.metaKey || e.ctrlKey || e.altKey) return;
   if (root.classList.contains('wd-gaming')) return;
   if (cinemaOf) { if (e.key === 'Escape') closeCinema(); return; }
-  if (e.key === 'Escape') { if (root.classList.contains('wd-exploring')) closeMenu(true); else closeCard(true); } else if (root.classList.contains('wd-exploring')) return; else if (e.key === 'ArrowLeft') show(side(-1), -1); else if (e.key === 'ArrowRight') show(side(1), 1);;
+  if (e.key === 'Escape') { if (root.classList.contains('wd-exploring')) closeMenu(true); else closeCard(true); } else if (root.classList.contains('wd-exploring')) return; else if (root.classList.contains('wd-carded') && opener?.classList.contains('wd-dot') && /^Arrow(Left|Right)$/.test(e.key)) step(e.key === 'ArrowRight' ? 1 : -1); else if (e.key === 'ArrowLeft') show(side(-1), -1); else if (e.key === 'ArrowRight') show(side(1), 1);;
 });
 
 /* ---------- the way in: the page opens straight into the first room, which comes up out of the dark once its picture has loaded */
 function go() {
   if (entered) return; entered = true; root.classList.add('wd-in');
   rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true); board(rooms[cur], true);
-  load(rooms[wrap(cur + 1)]); load(rooms[wrap(cur - 1)]);
+  load(rooms[wrap(cur + 1)]); load(rooms[wrap(cur - 1)]); hello() || arrive();
 }
+
+/* ---------- the bar along the bottom: the room you are in, what is in it, and a way to be shown round */
+const panel = document.createElement('div'); panel.className = 'wd-list'; panel.id = 'wd-list'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'In this room');
+const barEl = document.createElement('div'); barEl.className = 'wd-bar'; explore.textContent = 'All rooms';
+barEl.innerHTML = '<button type="button" class="wd-pill" data-inroom aria-expanded="false" aria-controls="wd-list"><b></b><span></span></button><button type="button" class="wd-pill solid" data-tour>Show me round</button>';
+$('.wd-ex').append(barEl); barEl.prepend(explore); document.querySelector('main').append(panel);
+const placeName = r => (r.loc.rooms.length > 1 ? r.name : r.loc.hub ? r.loc.name : r.loc.place);
+const inroom = $('[data-inroom]', barEl), nameEl = document.createElement('p'); nameEl.className = 'wd-name'; nameEl.setAttribute('aria-hidden', 'true'); stage.after(nameEl);
+function bar() {
+  const r = rooms[cur], n = seen(r); $('b', inroom).textContent = placeName(r); $('span', inroom).textContent = `${n} of ${r.things.length} found`;
+  panel.innerHTML = `<p class="wd-list-t">${esc(r.name)}<span>${sum()} of ${TOTAL} found in all</span></p><ul>${r.things.map((t, j) => `<li><button type="button" data-j="${j}"${found.has(idOf(r, j)) ? ' class="found"' : ''}><i aria-hidden="true"></i><b>${esc(t.label)}</b><span>${esc(t.game ? 'Play' : t.spotify ? 'Listen' : t.t || '')}</span></button></li>`).join('')}</ul><p><button type="button" class="wd-pill solid wd-list-go">Show me round</button></p>`;
+}
+const listOpen = o => { panel.hidden = !o; inroom.setAttribute('aria-expanded', o); root.classList.toggle('wd-listing', o); };
+inroom.addEventListener('click', () => { closeCard(); listOpen(panel.hidden); if (!panel.hidden) $('button', panel)?.focus({ preventScroll: true }); });
+panel.addEventListener('click', e => { if (e.target.closest('.wd-list-go')) return $('[data-tour]', barEl).click(); const b = e.target.closest('[data-j]'); if (!b) return; listOpen(false); $$('.wd-dot', rooms[cur].el)[+b.dataset.j].click(); });
+addEventListener('pointerdown', e => { if (!panel.hidden && !e.target.closest('.wd-list,[data-inroom]')) listOpen(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { listOpen(false); inroom.focus({ preventScroll: true }); } });
+// being shown round is the cards, one after another: every card has a way on to the next thing, then the next room
+const cards = r => r.things.map((t, j) => j).filter(j => !r.things[j].spotify && !r.things[j].game), after = i => (rooms[i].loc.rooms.length > 1 && rooms[wrap(i + 1)].loc === rooms[i].loc ? wrap(i + 1) : wrap(i + 1));
+const press = j => { const b = $$('.wd-dot', rooms[cur].el)[j]; if (b && !b.classList.contains('open')) b.click(); };
+function step(d) { const js = cards(rooms[cur]), at = js.indexOf(+opener?.dataset.thing), k = at + d; if (js[k] != null) return press(js[k]); const i = d > 0 ? after(cur) : wrap(cur - 1); show(i, d); const n = cards(rooms[i]); setTimeout(() => { if (cur === i) press(d > 0 ? n[0] : n[n.length - 1]); }, reduced ? 0 : 1000); }
+function nextRow(btn) { if (!btn.classList.contains('wd-dot')) return; const r = rooms[cur], js = cards(r), at = js.indexOf(+btn.dataset.thing), last = at === js.length - 1, nr = rooms[after(cur)], row = document.createElement('div'); row.className = 'wd-step';
+  row.innerHTML = `<button type="button" data-d="-1" aria-label="Back one">←</button><button type="button" data-d="1"><span>Next: ${esc(last ? (placeName(nr)) : r.things[js[at + 1]].label)}</span> <i aria-hidden="true">→</i></button>`; row.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) step(+b.dataset.d); }); $('[data-card-body]', card).append(row); }
+$('[data-tour]', barEl).addEventListener('click', () => { listOpen(false); const r = rooms[cur], js = cards(r); press(js.find(j => !found.has(idOf(r, j))) ?? js[0]); });
+// where the picture is bigger than the screen, it slides along until the open marker can be seen beside its card
+let gliding = 0; function bringIn(btn) { if (!btn.classList.contains('wd-dot') || !root.classList.contains('wd-pan')) return; const r = rooms[cur], x = parseFloat(btn.style.left) / 100, y = parseFloat(btn.style.top) / 100, phone = W < 821, tx = phone ? x : x + W * .18 / pw, ty = phone ? y + H * .3 / ph : y, fx = r.c.x, fy = r.c.y, t0 = performance.now(), id = ++gliding;
+  const f = now => { if (id !== gliding || rooms[cur] !== r) return; const p = reduced ? 1 : Math.min(1, (now - t0) / 700), e = 1 - (1 - p) ** 3; r.c.x = fx + (tx - fx) * e; r.c.y = fy + (ty - fy) * e; place(r); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+stage.addEventListener('pointerdown', () => gliding++);
+// on the way in, the room says its name and every marker says what it is, for a moment
+let naming = 0; function arrive() { if (!entered) return; const r = rooms[cur]; nameEl.textContent = placeName(r); root.classList.remove('wd-naming'); void nameEl.offsetWidth; root.classList.add('wd-naming'); clearTimeout(naming); naming = setTimeout(() => root.classList.remove('wd-naming'), 3600); }
+// the first visit starts with a hello
+function hello() { let been = found.size > 0; try { been = been || localStorage.getItem('wd-hello') === '1'; } catch {} if (been || params.get('game') || location.search.includes('quiet')) return false;
+  const el = document.createElement('div'); el.className = 'wd-hello'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'wd-hello-t'); el.innerHTML = `<div><h2 id="wd-hello-t">Come in. Have a look round.</h2><p>This is my career as a place. There are ${TOTAL} things to find in ${rooms.length} rooms, and each one opens a story.</p><div><button type="button" class="wd-pill solid" data-a="tour">Show me round</button><button type="button" class="wd-pill" data-a="go">I'll explore</button></div></div>`;
+  document.body.append(el); root.classList.add('wd-greeting'); const shut = a => { try { localStorage.setItem('wd-hello', '1'); } catch {} el.remove(); root.classList.remove('wd-greeting'); if (a === 'tour') $('[data-tour]', barEl).click(); else arrive(); };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) shut(b.dataset.a); else if (e.target === el) shut(); }); el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } }); $('button', el).focus({ preventScroll: true }); return true; }
 
 fit();
 { // start in the room the address names (#casino), or in the place it names (/miami), or at the beginning

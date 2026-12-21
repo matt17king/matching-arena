@@ -9,9 +9,9 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit
 h1,h2,h3,.h{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;line-height:.98;text-wrap:balance}h1,.t1{font-size:var(--t1)}h2,.t2{font-size:var(--t2)}h3,.t3{font-size:var(--t3);line-height:1.12;letter-spacing:-.02em}
 .lead{font-size:var(--t4);line-height:1.5;color:var(--stone);max-width:34em;text-wrap:pretty}.small{font-size:var(--t6);color:var(--stone)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:550;font-size:var(--t5);white-space:nowrap;transition:transform .5s var(--out),background .3s,color .3s}
-.btn.red{background:var(--red);color:#fff}.btn.line{box-shadow:inset 0 0 0 1.5px rgb(247 241 232/.55)}.btn i{font-style:normal;transition:transform .5s var(--out)}
-@media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover i{transform:translateX(4px)}.btn.line:hover{background:var(--ivory);color:var(--night)}.btn.red:hover{background:#ec1129}}
-.more{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-weight:550;border-bottom:1.5px solid rgb(247 241 232/.5)}.more:hover{border-color:var(--ivory)}
+.btn.red{background:var(--red);color:#fff}.btn.line,.btn.line-b{box-shadow:inset 0 0 0 1.5px currentColor}.btn i{font-style:normal;transition:transform .5s var(--out)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover i{transform:translateX(4px)}.btn.line:hover,.btn.line-b:hover{background:var(--ivory);color:var(--night)}[data-ground=ivory] .btn.line-b:hover{background:var(--night);color:var(--ivory)}.btn.red:hover{background:#ec1129}}
+.more{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-weight:550;border-bottom:1.5px solid currentColor}
 .skip{position:fixed;z-index:99;left:16px;top:-80px;background:var(--ivory);color:var(--night);padding:14px 20px;border-radius:99px}.skip:focus{top:12px}
 /* header */
 .hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:14px var(--gut);height:80px}
@@ -21,6 +21,9 @@ h1,h2,h3,.h{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;line-
 .hd .btn{min-height:44px;padding:0 20px}.hd-menu{display:none;width:44px;height:44px;place-items:center}.hd-menu span,.hd-menu span::before{display:block;width:24px;height:2px;background:var(--ivory);content:'';transition:transform .4s var(--out)}.hd-menu span::before{transform:translateY(8px)}
 .hd-menu[aria-expanded=true] span{transform:rotate(45deg)}.hd-menu[aria-expanded=true] span::before{transform:rotate(-90deg)}
 .menu{position:fixed;inset:0;z-index:19;background:var(--night);display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 32px;gap:2px}.menu[hidden]{display:none}.menu a{font:600 clamp(2rem,9.5vw,3rem)/1.24 var(--disp);letter-spacing:-.035em}.menu p{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap}.menu p a{font:500 1rem/44px var(--sans);letter-spacing:0}
+/* the header takes its colour from the ground it is over */
+.hd{transition:color .35s}html[data-ground] .hd::before{opacity:0}html[data-ground=ivory] .hd{color:var(--night)}html[data-ground=ivory] .hd-menu:not([aria-expanded=true]) span,html[data-ground=ivory] .hd-menu:not([aria-expanded=true]) span::before{background:var(--night)}html[data-ground=red] .hd .btn.red{background:var(--ivory);color:var(--night)}html[data-ground=ivory] .hd nav a:hover{background:rgb(15 10 7/.1)}html[data-ground] .hd:has([aria-expanded=true]){color:var(--ivory)}
+html[data-ground] .hd::before{bottom:0;transition:opacity .3s;background:var(--night)}html[data-ground=ivory] .hd::before{background:var(--ivory)}html[data-flow=on] .hd::before{opacity:1}
 @media(max-width:900px){.hd nav{display:none}.hd-menu{display:grid}.hd{height:68px;gap:12px}}
 .ft{padding:56px var(--gut) 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.ft a{min-height:44px;display:flex;align-items:center}.ft span{margin-right:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
