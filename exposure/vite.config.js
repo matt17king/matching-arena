@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rollupOptions: { input: { main: page('./index.html'), book: page('./book/index.html'), world: page('./world/index.html'),
+      v2: page('./v2/index.html'), 'v2-work': page('./v2/work/index.html'), 'v2-writing': page('./v2/writing/index.html'),
       ...reading, ...ai } },
   },
 });
