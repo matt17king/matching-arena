@@ -62,36 +62,6 @@
       }
     },
     {
-      "src": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "ai.bymattking.com"
-        }
-      ],
-      "dest": "/ai/index.html"
-    },
-    {
-      "src": "/(work|services|about|contact)/?",
-      "has": [
-        {
-          "type": "host",
-          "value": "ai.bymattking.com"
-        }
-      ],
-      "dest": "/ai/$1/index.html"
-    },
-    {
-      "src": "/work/([a-z0-9-]+)/?",
-      "has": [
-        {
-          "type": "host",
-          "value": "ai.bymattking.com"
-        }
-      ],
-      "dest": "/ai/work/$1/index.html"
-    },
-    {
       "handle": "filesystem"
     }
   ]
