@@ -62,7 +62,7 @@ addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mo
 const hd = $('.hd'); let hidden = false; const born = performance.now(); let last = born, T = 0, sy = scrollY, vel = 0, shift = 0;
 
 function step(now) {
-  lenis?.raf(now); const dt = Math.min(.1, (now - last) / 1000); last = now; const y = scrollY, d = y - sy; sy = y; if (!reduced) T += dt; vel = mix(vel, clamp(d / vh * 9, -1, 1), 1 - Math.exp(-dt * 9)); shift += reduced ? 0 : d / vh * .55;
+  lenis?.raf(now); const dt = Math.min(.1, (now - last) / 1000); last = now; const y = scrollY, d = y - sy; sy = y; if (!reduced) T += dt; vel = mix(vel, clamp(d / vh / Math.max(dt, .004) * .12, -1, 1), 1 - Math.exp(-dt * 9)); shift += reduced ? 0 : d / vh * .55;
   // which section, and how far the ground has turned into the next
   let i = 0, m = 0; for (let n = 1; n < secs.length; n++) { const s = secs[n], a = s.top - vh * (s.pin && secs[n - 1].pin ? .5 : .78), b = s.top - vh * (s.pin && secs[n - 1].pin ? .0 : .34); if (y >= b) i = n; else if (y > a) { i = n - 1; m = (y - a) / (b - a); break; } else break; }
   const A0 = secs[i], A1 = secs[Math.min(secs.length - 1, i + 1)], s0 = SC[A0.k], s1 = SC[A1.k], e = ss(0, 1, m); for (const k of ['p', 'q', 'box']) for (let n = 0; n < 4; n++) cur[k][n] = mix(s0[k][n], s1[k][n], e); cur.dim = mix(s0.dim, s1.dim, e) * (1 - Math.sin(e * Math.PI) * .9);
@@ -88,7 +88,7 @@ function step(now) {
     L.begin({ t: 8 + T, dt, shift: shift + (reduced ? 0 : -.9 * Math.pow(1 - clamp((now - born) / 2600), 3)), v: vel, m: A0.g === A1.g ? 0 : m, g0: G[A0.g], g1: G[A1.g], p: cur.p, q: cur.q, mouse: [mouse.x, mouse.y, mouse.k], n: phone ? 3 : 4, ink: .8, box: cur.box, dim: cur.dim });
     const lamp = r => mouse.k > .05 ? [mix(.2, ((mouse.x / (vw / vh) + .5) * vw - r.x) / r.w, mouse.k), mix(.34, ((.5 - mouse.y) * vh - r.y) / r.h, mouse.k)] : [.2, .34];
     // the pictures that travel with the page
-    for (const p of pics) { if (!p.tex) continue; const r = p.e.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40 || r.right < -vw * .2 || r.left > vw * 1.2) continue; if (!p.t0) p.t0 = now; const k = reduced ? 0 : Math.pow(1 - clamp((now - p.t0) / 1300), 3), run = p.e.closest('.track') ? Math.abs(vel) * .5 : 0, R = { x: r.left, y: r.top, w: r.width, h: r.height };
+    for (const p of pics) { if (!p.tex) continue; const r = p.e.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40 || r.right < -vw * .2 || r.left > vw * 1.2) continue; if (!p.t0) p.t0 = now; const k = reduced ? 0 : Math.pow(1 - clamp((now - p.t0) / 1300), 3), run = p.e.closest('.track') ? vel * vel * .45 : 0, R = { x: r.left, y: r.top, w: r.width, h: r.height };
       if ('portrait' in p.d) L.pic(p.tex, R, { ar: p.ar, portrait: 1, light: lamp(R), tint: [1, .5, .34], b: k, a: 1 - k * .6 }); else L.pic(p.tex, R, { ar: p.ar, pos: p.pos, b: k * 1.1 + run, a: 1 - k * .7, leak: 'leak' in p.d ? +(p.d.leak || 1) : 0, pl: 'leak' in p.d ? .8 : 0, rad: +p.d.rad || 0, dk: +p.d.fade || 0, mul: +p.d.mul || 1 }); }
     // the hero portrait
     if (hero.tex && hp < 1) { const r = heroImg.getBoundingClientRect(), k = reduced ? 0 : Math.pow(1 - clamp((now - hero.t0) / 1900), 3), R = { x: r.left, y: r.top, w: r.width, h: r.height }; L.pic(hero.tex, R, { ar: 1, portrait: 1, light: lamp(R), tint: [1, .46, .22], b: k * .9 + out * out * 2.2, a: (1 - k) * (1 - ss(.55, 1, out)), dk: phone ? .5 : 1 }); }

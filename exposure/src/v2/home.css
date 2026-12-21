@@ -27,7 +27,7 @@ html[data-ground=ivory] .hd{color:var(--night)}html[data-ground=ivory] .hd .line
 .me{position:absolute;right:0;bottom:0;height:min(104%,64vw);width:auto;max-width:none;aspect-ratio:1}
 .gl .me,.gl [data-pic].ok{opacity:0}
 /* the idea */
-.say{margin-top:-45svh}.say .in{display:grid;align-content:center;padding:0 var(--gut)}.say h2{font-size:min(11.4vw,25vh);line-height:.9;letter-spacing:-.055em}.say h2>span{display:block}.say em,.press em{color:var(--red)}.say .lead{position:absolute;right:var(--gut);bottom:9vh;font-size:clamp(1.125rem,1.7vw,1.75rem);max-width:22em}
+.say{margin-top:-45svh}.say .in{display:grid;align-content:center;padding:0 var(--gut)}.say h2{font-size:min(11.4vw,25vh);line-height:.9;letter-spacing:-.055em}.say h2>span{display:block}.say em{white-space:nowrap}.say em .w{white-space:nowrap}.say em,.press em{color:var(--red)}.say .lead{position:absolute;right:var(--gut);bottom:9vh;font-size:clamp(1.125rem,1.7vw,1.75rem);max-width:22em}
 /* the record */
 .nums{margin-top:-45svh}.nums .k,.ihead{position:absolute;left:var(--gut);right:var(--gut);top:104px}.nums li{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut)}.nums b{font:650 min(31vw,66vh)/.8 var(--disp);letter-spacing:-.075em;font-variant-numeric:lining-nums;margin-left:-.03em}.nums .c{margin-top:clamp(24px,5vh,56px)}.nums .c p{font:600 clamp(1.5rem,2.8vw,3rem)/1.08 var(--disp);letter-spacing:-.035em;max-width:19em;text-wrap:balance}.nums .c span{color:var(--bz);display:block;margin-top:8px}
 .ticks{position:absolute;left:var(--gut);right:var(--gut);bottom:34px;display:flex;gap:10px}.ticks i{flex:1;height:2px;background:linear-gradient(90deg,var(--ivory),var(--red)) no-repeat 0/calc(var(--f,0)*100%) 100%,rgb(247 241 232/.22)}
@@ -56,7 +56,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;gap:0 26px;margin-top:5vh;f
 @media(max-width:1180px){.hd nav{display:none}.hd-menu{display:grid}}
 @media(max-width:820px){
   .hd{height:70px}.hd-w{display:none}
-  .hero h1{font-size:min(14.6vw,9.4svh);line-height:.92}.go{display:grid;gap:20px}.who b{display:block}.who{max-width:min(56vw,15em)}.hero .tx{bottom:26px}.me{height:auto;width:112vw;top:calc(100svh*.5 - 74vw);bottom:auto}
+  .hero h1{font-size:min(14.6vw,9.4svh);line-height:.92}.go{display:grid;gap:20px}.who b{display:block}.who{max-width:min(50vw,15em)}.hero .tx{bottom:26px}.me{height:auto;width:112vw;top:calc(100svh*.5 - 74vw);bottom:auto}
   .say h2{font-size:19vw;line-height:.88}.say .lead{left:var(--gut);bottom:7vh}
   .nums b{font-size:min(29.5vw,34vh)}.nums .k,.ihead{top:80px}
   .idea{justify-content:flex-end;padding-bottom:64px}.idea h3{font-size:min(15.4vw,10svh)}.idea figure{width:100vw;height:56svh}.idea figcaption{bottom:auto;top:calc(56svh - 90px)}.idea .b{margin-top:16px;gap:6px}.ihead .more{font-size:1rem}
