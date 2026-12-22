@@ -40,12 +40,21 @@ def build(M):
         for y in range(6): dr.rectangle([0, y * 9 + 4, 400, y * 9 + 7], fill='#f3efe9'); dr.rectangle([0, 1590 - y * 9, 400, 1593 - y * 9], fill='#f3efe9')
         t = Image.new('RGBA', (1000, 230), (0, 0, 0, 0)); say(ImageDraw.Draw(t), (500, 115), 'CREWE', 215, '#f3efe9', FX); t = t.rotate(-90, expand=True); im.paste(t, (85, 540), t); logo(im, 'crewe-alexandra', (200, 270, 230, 230)); logo(im, 'crewe-alexandra', (200, 1330, 230, 230))
     sm = picmat('scarf', art('scarf', 400, 1600, sc, '#c01522'), .95); sm.use_backface_culling = False; bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap'); G = []; n = 48   # it goes up the back, over the top and down the front
-    for i in range(n + 1):
-        t = i / n * 1.5; s0 = .72
-        if t < s0: y, z = -.47 - .10 * (t / s0), .62 + t
-        elif t < s0 + .12: a = (t - s0) / .12 * pi; y, z = -.51 + .062 * -cos(a), 1.34 + .06 * sin(a)
-        else: q = t - s0 - .12; y, z = -.445 + .15 * q + .012 * sin(q * 9), 1.33 - q
-        G.append([bm.verts.new((-.085 + .17 * j / 6, y + .006 * sin(j * 1.9 + i * .3), z)) for j in range(7)])
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update(); hit = [q for q in o if q.name.startswith(('chb', 'chh'))]; trees = []
+    for q in hit: e = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); e.transform(q.matrix_world); trees.append(BVHTree.FromPolygons([v.co.copy() for v in e.vertices], [tuple(f.vertices) for f in e.polygons]))
+    def skin(z, side, x=0):   # where the outside of the chair's back is, at this height
+        r = [h[0].y for h in (t.ray_cast(Vector((x, side * 2, z)), Vector((0, -side, 0))) for t in trees) if h[0]]; return (max(r) if side > 0 else min(r)) + side * .012 if r else None
+    top = max((h[0].z for h in (t.ray_cast(Vector((0, y / 100, 3)), Vector((0, 0, -1))) for t in trees for y in range(-60, 20)) if h[0])); P = []; last = None
+    for side, zs in ((-1, [.66 + (top - .03 - .66) * i / 24 for i in range(25)]), (1, [top - .03 - (top - .03 - .62) * i / 26 for i in range(27)])):
+        run = []; prev = None
+        for z in zs: y = skin(z, side); y = prev if y is None else y; run.append([y, z]); prev = y
+        f = next(q[0] for q in run if q[0] is not None); [q.__setitem__(0, f) for q in run if q[0] is None]
+        for _ in range(3): run = [[run[i][0] if i in (0, len(run) - 1) else max(side * run[i][0], side * (run[i - 1][0] + run[i + 1][0]) / 2) * side, run[i][1]] for i in range(len(run))]
+        if side > 0: ya = P[-1][0]; yb = run[0][0]; P += [[(ya + yb) / 2 - (yb - ya) / 2 * cos(a), top - .03 + .045 * sin(a)] for a in [k * pi / 7 for k in range(1, 7)]]
+        P += run
+    n = len(P) - 1
+    for i, (y, z) in enumerate(P): G.append([bm.verts.new((-.085 + .17 * j / 6 + .004 * sin(i * .35), y + (.004 * sin(j * 1.9 + i * .3) + .004) * (1 if i > n / 2 else -1), z)) for j in range(7)])
     for i in range(n):
         for j in range(6):
             f = bm.faces.new((G[i][j], G[i][j + 1], G[i + 1][j + 1], G[i + 1][j]))
@@ -53,7 +62,7 @@ def build(M):
     o.append(obj('scarf', bm, sm)); move(o, (chx, chy, 0), pi / 2 + .22); solid(chx - .3, chy - .3, chx + .3, chy + .3)
     # three framed shirts
     for i, (nm, y, pic) in enumerate((('foden', 2.75, shirt('foden', '#8fc3e8', '47', 'FODEN', '#ffffff', trim='#ffffff')), ('yamal', 1.1, shirt('yamal', '#1b3a86', '10', 'LAMINE YAMAL', '#f7c531', stripes='#a01c3b')), ('arsenal', -.55, shirt('arsenal', '#d1121f', '39', 'BRUNO G.', '#ffffff', sleeve='#f5f2ee')))):
-        f = frame(M, 'fs' + nm, 1.05, 1.32, (X - .02, y, 1.35), -pi / 2, None, t=.07, b=.03); shirtmesh(M, 'sh_' + nm, pic, .8, (X - .055, y, 1.62), (0, 0, -pi / 2), .09); spot('sspot', (X - 1.1, y, H - .2), (X, y, 1.95), 60, angle=46); cyl('dl', .045, .01, (X - 1.1, y, H - .168), M['blackp'], 24)
+        f = frame(M, 'fs' + nm, 1.05, 1.32, (X - .02, y, 1.35), -pi / 2, None, t=.1, b=.03); shirtmesh(M, 'sh_' + nm, pic, .8, (X - .078, y, 1.62), (0, 0, -pi / 2), .09); spot('sspot', (X - 1.1, y, H - .2), (X, y, 1.95), 60, angle=46); cyl('dl', .045, .01, (X - 1.1, y, H - .168), M['blackp'], 24)
     # shelves on the left wall, a reading chair, a tree
     box('cred', (.45, 2.8, .6), (-X + .25, .9, .12), M['walnut_h'], .004, along='y'); box('credt', (.47, 2.84, .03), (-X + .25, .9, .72), M['black'], .003); solid(-X, -.5, -X + .5, 2.3); books(M, (-X + .25, 1.9, .75), 4, .2, 3); bring('Camera_01', width=.18, loc=(-X + .27, 1.4, .75), rot=pi / 2 + .3); bring('brass_vase_01', height=.36, loc=(-X + .25, -.1, .75)); sculpture(M, (-X + .25, .5, .75), .3, 'ceramic')
     for i, (y, p, w, h) in enumerate(((1.75, 'working', 1.0, .8), (.35, 'tennis', .8, 1.0))): frame(M, 'of' + p, w, h, (-X + .02, y, 1.3), pi / 2, f"{os.environ['PHOTOS']}/{p}.jpg", mount=.08); spot('ofs', (-X + 1.1, y, H - .2), (-X, y, 1.8), 40, angle=48)

@@ -28,6 +28,8 @@ const maps = (flat, shine) => `
       vec3 wn = inverseTransformDirection(geometryNormal, viewMatrix); vec4 q = uMirM * vec4(vWP.x, uMirH, vWP.z, 1.); vec2 u = q.xy / q.w + wn.xz * vec2(.045, .06); float l = 1.2 + material.roughness * 7.; vec2 e = exp2(l) * .62 / vec2(textureSize(uMirT, 0));
       vec3 r = (textureLod(uMirT, u + e * vec2(.9, .3), l).rgb + textureLod(uMirT, u + e * vec2(-.3, .9), l).rgb + textureLod(uMirT, u + e * vec2(-.9, -.3), l).rgb + textureLod(uMirT, u + e * vec2(.3, -.9), l).rgb + textureLod(uMirT, u, l * .7).rgb) * .2;
       rad = mix(rad, min(r, vec3(9.)), uMirOn * clamp(uGloss, 0., 1.)); }` : ''}
+    { vec3 rw = inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix);   // polished metal picks up the lamp that is aimed at it, which a view from the middle of the room cannot show
+      rad += bk * metalnessFactor * (1. - .5 * material.roughness) * (.35 + 2.2 * smoothstep(.25, .95, rw.y) + 1.1 * smoothstep(.72, .96, abs(rw.x)) * smoothstep(-.6, .2, rw.y)); }
     radiance += rad;
     #ifdef USE_CLEARCOAT
       clearcoatRadiance += getIBLRadiance(geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness) * so;
@@ -53,7 +55,7 @@ export function glass(m, u) {
     Object.assign(s.uniforms, u, { uTime: time, uFlick: flick, uTint: { value: tint } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD.replace(/uniform sampler2D uMirT.*\n/, '')}uniform float uTint;`).replace('#include <envmap_physical_pars_fragment>', boxed(THREE.ShaderChunk.envmap_physical_pars_fragment))
-      .replace('#include <opaque_fragment>', 'vec3 sp = reflectedLight.indirectSpecular * .8; gl_FragColor = vec4(sp + diffuseColor.rgb * uTint * .16, clamp(uTint + max(sp.r, max(sp.g, sp.b)) * .25, 0., .92));').replace('#include <premultiplied_alpha_fragment>', '');
+      .replace('#include <opaque_fragment>', 'vec3 sp = reflectedLight.indirectSpecular * .7; gl_FragColor = vec4(sp * .75 + diffuseColor.rgb * uTint * .04, clamp(uTint * .35 + max(sp.r, max(sp.g, sp.b)) * .12, 0., .9));').replace('#include <premultiplied_alpha_fragment>', '');
   };
   m.customProgramCacheKey = () => 'glass'; return m;
 }

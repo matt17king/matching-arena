@@ -10,13 +10,13 @@ def build(M):
     for i in range(4): plane('gdp', (.94, gh - .12), (gx0 + .5 + i, Y + .04, gh / 2), M['smoke'], (pi / 2, 0, 0), kind='G')
     box('bf', (6, 6, .1), (2.4, Y + 3.1, -.1), con, 0); box('bw', (6, .1, 3.4), (2.4, Y + 6, 0), M['blackp'], 0); [box('bw', (.1, 6, 3.4), (2.4 + s * 3, Y + 3.1, 0), M['blackp'], 0) for s in (-1, 1)]; box('bw', (6, 6, .1), (2.4, Y + 3.1, 3.4), M['blackp'], 0); c2 = bring('car', height=1.28, loc=(2.3, Y + 2.9, 0), rot=.35, maxf=12000, name='car2'); recolor(c2, '#7c1518', None, match='Material.003', plain=True, name='car2'); recolor(c2, '#7c1518', None, match='Material.013', name='car2'); [box('bl', (.04, 4, .02), (2.4 + s * 1.6, Y + 3, 3.36), M['ledw'], 0, kind='E') for s in (-1, 1)]; area('bla', (3, 4), (2.4, Y + 3, 3.3), (0, 0, 0), 26, '#ffe6c8')
     # the car, in its gold-lined bay
-    cx, cy, a = .35, .4, -.22; c = bring('car', height=1.28, loc=(cx, cy, 0), rot=a, maxf=60000); recolor(c, '#8f9196', .24, .75, match='Material.003', plain=True, name='car1'); R = Matrix.Rotation(a, 3, 'Z')
+    cx, cy, a = .35, .4, -.22; c = bring('car', height=1.28, loc=(cx, cy, 0), rot=a, maxf=60000); recolor(c, '#c3c7cf', .2, .7, match='Material.003', plain=True, name='car1'); R = Matrix.Rotation(a, 3, 'Z')
     for s in (-1, 1): p = R @ Vector((s * 1.45, 0, 0)); box('gline', (.06, 5.6, .003), (cx + p.x, cy + p.y, 0), M['gold'], 0, rot=(0, 0, a)); p = R @ Vector((0, s * 2.77, 0)); box('gline', (2.96, .06, .003), (cx + p.x, cy + p.y, 0), M['gold'], 0, rot=(0, 0, a))
     solid(cx - 1.25, cy - 2.4, cx + 1.25, cy + 2.4)
     for dx, L in ((0, 4.6),): box('lin', (.12, L, .07), (cx + dx, cy, 2.95), M['iron'], .006, rot=(0, 0, a)); box('linl', (.09, L - .04, .008), (cx + dx, cy, 2.945), M['ledw'], 0, rot=(0, 0, a), kind='E'); area('lina', (.1, L), (cx + dx, cy, 2.93), (0, 0, a), 420, '#fff0dc'); [tube('wire', [(cx + (R @ Vector((0, s * 1.9, 0))).x, cy + (R @ Vector((0, s * 1.9, 0))).y, 3.0), (cx + (R @ Vector((0, s * 1.9, 0))).x, cy + (R @ Vector((0, s * 1.9, 0))).y, Hh)], .003, M['iron'], 6) for s in (-1, 1)]
     # the long shelf: helmet, passes, poster
     sy, sz = .1, 1.05; box('shelf', (.42, 4.4, .07), (-X + .24, sy, sz), M['walnut_h'], .005, along='y'); area('shg', (.03, 4.2), (-X + .1, sy, sz - .01), (0, 0, 0), 14); box('shl', (.02, 4.2, .008), (-X + .08, sy, sz - .008), M['led'], 0, kind='E'); z = sz + .07; solid(-X, sy - 2.2, -X + .5, sy + 2.2)
-    cyl('hst', .11, .05, (-X + .27, sy - 1.8, z), M['blackp']); h = bring('helmet', height=.31, loc=(-X + .27, sy - 1.8, z + .04), rot=pi / 2 + .5, maxf=22000); recolor(h, '#f2c51b', .16, match='helmet_base', plain=True, name='hel'); recolor(h, '#f2c51b', .16, match='helmet_black', plain=True, name='hel')
+    cyl('hst', .11, .05, (-X + .27, sy - 1.8, z), M['blackp']); racehelmet(M, (-X + .27, sy - 1.8, z + .05), pi / 2 + .5)
     for i, (y, t, n) in enumerate(((sy - 1.1, '#c8232c', 'Goodwood'), (sy - .45, '#1f4fb0', 'Monaco'))): frame(M, 'pf' + n, .46, .62, (-X + .12, y, z), pi / 2 + .0, None, t=.05, b=.025); plane('pfb', (.41, .57), (-X + .125, y, z + .31), M['matte'], (pi / 2, 0, pi / 2), kind='V'); lanyard(M, (-X + .15, y, z + .27), pi / 2, t, n, flat=False, s=1.05)
     def poster(im, d):
         for y in range(1000): d.line([(0, y), (700, y)], fill=tuple(int(a + (b - a) * y / 1000) for a, b in zip((240, 208, 150), (226, 128, 76))))
@@ -38,6 +38,36 @@ def build(M):
     for x, y in ((-2.8, -3.6), (0, -4.2), (3, -3.4), (3.6, 4.4), (-4, 2.2)): cyl('dl', .05, .01, (x, y, Hh - .01), M['blackp'], 24); cyl('dlg', .034, .004, (x, y, Hh - .013), M['ledw'], 20, kind='E'); spot('dl', (x, y, Hh - .04), (x, y, 0), 110, angle=66)
     for x in (-4.4, -3.2, -1.0): spot('wash', (x, Y - 1.3, Hh - .05), (x, Y, 1.6), 120, angle=58)
     [area('fillc', (1.2, 4), (cx + s * 3.0, cy, Hh - .1), (0, s * .5, 0), 60, '#ffe2c0') for s in (-1, 1)]
-    sky(elev=10, turn=0, strength=.05, sun=0); META.update(size=[W, D, Hh], out='none', dust=0, mirror=.85, exposure=1.15)
+    sky(elev=10, turn=0, strength=.05, sun=0); META.update(size=[W, D, Hh], out='none', dust=0, mirror=.85, exposure=1.75)
     anchor('The car', (cx - .3, cy - .9, .8), (cx - 2.9, cy - 3.6, 1.35)); anchor('The helmet', (-X + .27, sy - 1.8, z + .2), (-X + 1.9, sy - 2.3, 1.5)); anchor('The passes', (-X + .16, sy - .78, z + .32), (-X + 2.0, sy - .9, 1.5)); anchor('The spikes', (rx + .2, ry - .1, .75), (rx + .4, ry - 1.8, 1.4)); anchor('The racket bag', (X - .14, by, 1.35), (X - 2.0, by - .2, 1.5)); anchor('The bags', (X - .28, by - .1, .72), (X - 1.9, by - .7, 1.35))
     META['hero'] = dict(eye=[3.5, -4.7, 1.7], look=[-.9, 1.2, .95]); META['probe'] = [-1.6, -1.6, 1.2]
+
+def racehelmet(M, loc, rot):
+    """A full-face racing helmet: a yellow shell with a black band, a dark visor, vents and a trimmed neck. Faces local -Y."""
+    ye, bk, vz, gd = mat('helm_y', '#f0b90f', .1, coat=1), mat('helm_k', '#0b0b0d', .12, coat=1), mat('helm_v', '#1a1208', .04, .6, coat=1), M['gold']; n, k = 72, 44; parts = []
+    def sh(u, v):   # u goes round from the back, v from neck to crown
+        a = u * 2 * pi; f = cos(a - pi); e = -1.12 + v * (pi / 2 + 1.12); r = cos(e) if e > -.35 else cos(e) * (1 + .10 * max(0, f) * min(1, (-.35 - e) * 2.2)); x = .122 * r * sin(a - pi); y = -(.150 if f > 0 else .152) * r * f; zz = .148 + .148 * sin(e) + (.012 * max(0, -f) * (1 - v)); chin = max(0, f) ** 3 * math.exp(-((e + .72) / .32) ** 2) * .022
+        return Vector((x, y - chin, max(zz, .012)))
+    def patch(name, m, test, lift=0):
+        bm = bmesh.new(); vs = {}; g = lambda i, j: vs.setdefault((i % n, j), bm.verts.new(sh((i % n) / n, j / k))) if (i % n, j) not in vs else vs[(i % n, j)]
+        for i in range(n):
+            for j in range(k):
+                if not test((i + .5) / n, (j + .5) / k): continue
+                q = [g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)]
+                if j == k - 1: q = q[:3]
+                try: bm.faces.new(q)
+                except ValueError: pass
+        bm.normal_update()
+        if lift:
+            c = Vector((0, 0, .15))
+            for v in bm.verts: v.co += (v.co - c).normalized() * lift
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); o = obj(name, bm, m); md = o.modifiers.new('s', 'SOLIDIFY'); md.thickness = .004; md.offset = -1; parts.append(mesh(o, m)); return o
+    fr = lambda u: abs(u - .5); vis = lambda u, v: fr(u) < .215 and .40 < v < .64; band = lambda u, v: v > .5 and (fr(u) < .045 or fr(u) > .455); low = lambda u, v: v < .1
+    patch('hshell', ye, lambda u, v: not vis(u, v) and not band(u, v) and not low(u, v)); patch('hband', bk, lambda u, v: (band(u, v) or low(u, v)) and not vis(u, v)); patch('hvis', vz, lambda u, v: fr(u) < .225 and .385 < v < .655, .003)
+    for s in (-1, 1): parts.append(cyl('hpiv', .016, .008, (s * .121, -.018, .16), gd, 32, (0, s * pi / 2, 0)))
+    for i in range(5): parts.append(box('hvent', (.05, .006, .0045), (0, -.166 + abs(i - 2) * .0005, .052 + i * .008), bk, .001, kind='V'))
+    for s in (-1, 1): parts.append(box('hvt', (.022, .03, .007), (s * .045, -.07, .272), bk, .003, kind='V'))
+    parts.append(lathe('hneck', [(.092, .0), (.108, .004), (.11, .014), (.1, .02)], (0, .0, .0), bk, 48)); parts[-1].scale = (1, 1.2, 1); bpy.context.view_layer.update()
+    for a in range(1): parts.append(plane('hnum', (.05, .05), (0, .1565, .15), picmat('hnum', art('hnum', 200, 200, lambda im, d: (d.ellipse([4, 4, 196, 196], fill='#f4f1ea'), say(d, (100, 104), '1', 170, '#0b0b0d', FX)), '#f0b90f'), .2), (pi / 2, 0, pi), kind='V', fit=True))
+    for q in parts: q.matrix_world = Matrix.Scale(1.02, 4) @ q.matrix_world
+    move(parts, loc, rot)

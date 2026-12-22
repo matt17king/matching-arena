@@ -85,8 +85,8 @@ def sofa(M, length, seats, m='leather', depth=1.0, arm=(1, 1), pil=(), back=True
 def frame(M, name, w, h, loc, rot, picture=None, m='blackp', t=.035, b=.022, mount=.05, glass=False):
     """A framed picture standing or hanging, facing -Y before rot."""
     o = [box(name + 'f', (w, t, b), (0, 0, 0), M[m], .002, kind='V'), box(name + 'f', (w, t, b), (0, 0, h - b), M[m], .002, kind='V'), box(name + 'f', (b, t, h), (-w / 2 + b / 2, 0, 0), M[m], .002, kind='V'), box(name + 'f', (b, t, h), (w / 2 - b / 2, 0, 0), M[m], .002, kind='V'),
-         plane(name + 'm', (w - b, h - b), (0, .004, h / 2), M['paper'], (pi / 2, 0, 0), kind='V')]
-    if picture: o.append(plane(name + 'p', (w - 2 * b - 2 * mount, h - 2 * b - 2 * mount), (0, .001, h / 2), mat('pic_' + name, image=picture, rough=.6), (pi / 2, 0, 0), kind='V', fit=True))
+         plane(name + 'm', (w - b, h - b), (0, .004, h / 2), M['paper'], (pi / 2, 0, 0), kind='V', cuts=9)]
+    if picture: o.append(plane(name + 'p', (w - 2 * b - 2 * mount, h - 2 * b - 2 * mount), (0, .001, h / 2), mat('pic_' + name, image=picture, rough=.6), (pi / 2, 0, 0), kind='V', fit=True, cuts=9))
     if glass: o.append(plane(name + 'g', (w - b, h - b), (0, -.012, h / 2), M['glass'], (pi / 2, 0, 0), kind='G'))
     move(o, loc, rot); return o
 def downlights(M, pts, z=H - .16, watts=26, angle=62):

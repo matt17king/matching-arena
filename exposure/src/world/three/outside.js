@@ -12,9 +12,9 @@ export const SKY = `
 uniform vec3 uZen, uHor, uSunC, uSunD; uniform float uSkyK, uCloud;
 vec3 skyAt(vec3 d) {
   float y = max(d.y, 0.), s = max(dot(d, uSunD), 0.); vec3 c = mix(uHor, uZen, pow(smoothstep(0., .62, y), .62));
-  c = mix(c, uSunC, exp(-y * 9.) * (.25 + .6 * pow(s, 3.)));
+  c = mix(c, uSunC * uSunC * 1.25, exp(-y * 8.) * (.16 + .8 * pow(s, 2.5)));
   if (uCloud > 0. && d.y > .005) { vec2 p = d.xz / (d.y + .16) * 1.15; float t = uTime * .004, f = fbm(p * vec2(.75, 1.5) + t), g = smoothstep(.44, .82, f) * uCloud * smoothstep(.01, .16, d.y);
-    vec3 lit = mix(uHor * 1.15, uSunC * 1.6 + .1, .35 + .5 * pow(s, 2.)), shade = mix(uZen, uHor, .45) * .8; c = mix(c, mix(lit, shade, smoothstep(.55, .95, f + .16 * fbm(p * 3. - t))), g * .85); }
+    vec3 lit = mix(uHor * 1.15, uSunC * uSunC * 1.7 + .08, .35 + .5 * pow(s, 2.)), shade = mix(uZen, uHor, .45) * .8; c = mix(c, mix(lit, shade, smoothstep(.55, .95, f + .16 * fbm(p * 3. - t))), g * .85); }
   c += uSunC * (pow(s, 900.) * 26. + pow(s, 60.) * .7 + pow(s, 9.) * .22); return c * uSkyK;
 }`;
 const c3 = h => new THREE.Color(h);
@@ -30,18 +30,23 @@ export function skyDome(u) {
 }
 
 /* ---------- London: a few thousand buildings in one go, lit by the same low sun, with their lights coming on */
-const seeded = s => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9 | 0), ((s ^ (s >>> 13)) >>> 0) / 4294967296);
-export function london(u, down = 150, many = 3400) {
-  const g = new THREE.Group(), r = seeded(77), uni = { ...u, uDown: { value: -down } };
-  const mat = (inst, glassy) => new THREE.ShaderMaterial({ uniforms: uni, side: THREE.DoubleSide, defines: { ...(inst ? { INST: 1 } : {}), ...(glassy ? { GLASSY: 1 } : {}) },
+export const seeded = s => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9 | 0), ((s ^ (s >>> 13)) >>> 0) / 4294967296);
+function blocks(uni, { tones, haze = 1, roofs } = {}) {
+  return (inst, glassy) => new THREE.ShaderMaterial({ uniforms: { ...uni, uTone: { value: (tones || ['#fff', '#fff', '#fff', '#fff']).map(c3) }, uRoof: { value: c3(roofs || '#fff') } }, side: THREE.DoubleSide, defines: { HAZE: haze.toFixed(3), ...(tones ? { TONES: 1 } : {}), ...(roofs ? { ROOFS: 1 } : {}), ...(inst ? { INST: 1 } : {}), ...(glassy ? { GLASSY: 1 } : {}) },
     vertexShader: `varying vec3 vP, vN; varying float vS; void main() { vec4 p = vec4(position, 1.); vec3 n = normal; vS = .37;
       #ifdef INST
         p = instanceMatrix * p; vS = fract(instanceMatrix[3][0] * .137 + instanceMatrix[3][2] * .291); mat3 im = mat3(instanceMatrix); n = normalize(im * (n / vec3(dot(im[0], im[0]), dot(im[1], im[1]), dot(im[2], im[2]))));
       #endif
       p = modelMatrix * p; vP = p.xyz; vN = normalize(mat3(modelMatrix) * n); gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `varying vec3 vP, vN; varying float vS; uniform float uTime, uDown; ${NOISE}${SKY}
+    fragmentShader: `varying vec3 vP, vN; varying float vS; uniform float uTime, uDown; uniform vec3 uTone[4], uRoof; ${NOISE}${SKY}
       void main() { vec3 n = normalize(vN), toC = vP - cameraPosition; float dist = length(toC); vec3 v = toC / dist; if (dot(n, v) > 0.) n = -n;
         vec3 base = mix(vec3(.32, .29, .27), vec3(.55, .5, .46), fract(vS * 7.3)); if (fract(vS * 13.7) > .62) base = mix(vec3(.1, .13, .17), vec3(.2, .24, .28), vS);
+        #ifdef TONES
+          float tk = fract(vS * 17.3) * 4.; base = tk < 1. ? uTone[0] : tk < 2. ? uTone[1] : tk < 3. ? uTone[2] : uTone[3]; base *= .5 + .25 * fract(vS * 31.);
+        #endif
+        #ifdef ROOFS
+          if (n.y > .5) base = uRoof * (.45 + .4 * fract(vS * 5.7));
+        #endif
         float sun = max(dot(n, uSunD), 0.); vec3 amb = mix(uHor, uZen, .5 + .5 * n.y) * .55, col = base * (amb + uSunC * sun * 2.4);
         float up = abs(n.y), across = abs(n.x) > abs(n.z) ? vP.z : vP.x, floorH = 3.6 + vS, bay = 2.6 + fract(vS * 5.) * 2.; vec2 w = vec2(across / bay, (vP.y - uDown) / floorH), id = floor(w), f = fract(w), fw = fwidth(w);
         float aa = clamp(1.2 - max(fw.x, fw.y) * 1.1, 0., 1.), pane = smoothstep(.12, .2, f.x) * smoothstep(.12, .2, 1. - f.x) * smoothstep(.2, .3, f.y) * smoothstep(.1, .18, 1. - f.y); pane = mix(.5, pane, aa) * step(up, .5);
@@ -49,8 +54,30 @@ export function london(u, down = 150, many = 3400) {
         #ifdef GLASSY
           fr = .42 + .58 * fr;
         #endif
+        
+        #ifdef TONES
+          fr *= .45; pane *= .8; col += base * mix(uHor, vec3(1.), .5) * .5;
+        #endif
         col = mix(col, mix(base * .1, rf, fr), pane * .85); float on = step(.8, h21(id + vS * 91.)) * (.35 + .65 * h21(id * 1.7 + vS)); on = mix(.1, on, aa); col += vec3(1., .66, .34) * on * pane * uDark();
-        float hz = 1. - exp(-dist * .00062 - max(0., 60. - (vP.y - uDown)) * .004 * smoothstep(100., 900., dist)); col = mix(col, skyAt(normalize(vec3(v.x, .02, v.z))) / uSkyK, clamp(hz, 0., .97)); gl_FragColor = vec4(col * uSkyK, 1.); }`.replace('void main()', 'uniform float uLamp; float uDark() { return uLamp; } void main()') });
+        float hz = 1. - exp(-dist * .00062 * HAZE - max(0., 60. - (vP.y - uDown)) * .004 * HAZE * smoothstep(100., 900., dist)); col = mix(col, skyAt(normalize(vec3(v.x, .02, v.z))) / uSkyK, clamp(hz, 0., .97)); gl_FragColor = vec4(col * uSkyK, 1.); }`.replace('void main()', 'uniform float uLamp; float uDark() { return uLamp; } void main()') });
+}
+// any list of buildings, as [x, y, z, width, height, depth, turn]
+export function buildings(u, list, { down = 0, lamps = 1.15, ...o } = {}) {
+  const uni = { ...u, uDown: { value: -down }, uLamp: { value: lamps } }, box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0); const im = new THREE.InstancedMesh(box, blocks(uni, o)(true), list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+  list.forEach(([x, y, z, w, h, d, t], i) => im.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(Y, t), new THREE.Vector3(w, h, d)))); im.frustumCulled = false; return im;
+}
+// the hills behind Monaco: a height for every place, and a surface coloured like scrub and pale rock
+const soft3 = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+export function hillside(u, { x0, sea }) {
+  const sn = Math.sin, bump = (x, y) => sn(x * .011 + 1) * sn(y * .013) * .5 + sn(x * .027 + y * .021) * .25 + sn(x * .061 - y * .047) * .11, at = (x, y) => { const d = Math.max(x - x0 - 10, (y - 330) * .85, 0) + Math.min(Math.max(x - x0 - 10, 0), Math.max(y - 330, 0)) * .25, k = Math.min(1, d / 160); return sea + 2 + 95 * (1 - Math.exp(-d / 330)) + bump(x, y) * 26 * k + 120 * soft3((d - 420) / 900) * (1 + bump(x * .5, y * .5) * 1.1); };
+  const g = new THREE.PlaneGeometry(1, 1, 150, 150), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = -900 + (p.getX(i) + .5) * 2700, y = -900 + (p.getY(i) + .5) * 2700, inland = x > x0 - 14 || y > 318; p.setXYZ(i, x, inland ? at(x, y) - (x < x0 && y < 330 ? 6 : 0) : sea - 12, -y); } g.computeVertexNormals();
+  const m = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, vertexShader: 'varying vec3 vP, vN; void main() { vP = position; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vP, vN; uniform float uTime; ${NOISE}${SKY} void main() { vec3 n = normalize(vN); if (n.y < 0.) n = -n; vec3 toC = vP - cameraPosition; float d = length(toC); vec3 v = toC / d; float f = fbm(vP.xz * .03), g = fbm(vP.xz * .16), rock = smoothstep(.45, .62, f + (1. - n.y) * .55 + smoothstep(140., 420., vP.y) * .22);
+      vec3 c = mix(mix(vec3(.11, .17, .07), vec3(.25, .29, .13), g), vec3(.62, .55, .46) * (.7 + .5 * g), rock); vec3 l = mix(uHor, uZen, .6) * .5 + uSunC * max(dot(n, uSunD), 0.) * 2.2; c *= l; float hz = 1. - exp(-d * .00036); c = mix(c, mix(uHor, uZen, .22), clamp(hz, 0., .85)); gl_FragColor = vec4(c * uSkyK, 1.); }` });
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; return { mesh, at };
+}
+export function london(u, down = 150, many = 3400) {
+  const g = new THREE.Group(), r = seeded(77), uni = { ...u, uDown: { value: -down } }, mat = blocks(uni);
   uni.uLamp = u.uLamp || { value: 1.15 };
   // the river bends through the middle distance; nothing is built on it
   const river = x => -720 + Math.sin(x * .0021 + .5) * 210 + Math.sin(x * .0052) * 40, onRiver = (x, z) => Math.abs(z - river(x)) < 92;
@@ -71,8 +98,8 @@ export function london(u, down = 150, many = 3400) {
   { const s = new THREE.TorusGeometry(66, 1.6, 6, 90); s.translate(0, 70, 0); const o = put(s, -820, -620); o.rotation.y = .7; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 16, l = new THREE.BoxGeometry(130, .5, .5); l.rotateZ(a); l.translate(0, 70, 0); const e = put(l, -820, -620); e.rotation.y = .7; } }     // the Eye
   // the ground, with streets glowing between the roofs, and the river holding the sky
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 6000, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: uni, vertexShader: 'varying vec3 vP; void main() { vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
-    fragmentShader: `varying vec3 vP; uniform float uTime; ${NOISE}${SKY} void main() { vec3 toC = vP - cameraPosition; float d = length(toC); vec3 v = toC / d; float x = vP.x, rz = -720. + sin(x * .0021 + .5) * 210. + sin(x * .0052) * 40., rv = smoothstep(84., 78., abs(vP.z - rz));
-      vec2 s = abs(fract(vP.xz / vec2(74., 58.)) - .5); float road = smoothstep(.44, .47, max(s.x, s.y)), car = step(.9, h21(floor(vP.xz / 5.) + floor(uTime * .6))) * road; vec3 c = mix(vec3(.10, .11, .08), vec3(.08), road) * (uHor + uZen) * .5 + vec3(1., .55, .22) * road * .22 + vec3(1., .75, .5) * car * .8 * smoothstep(1400., 200., d);
+    fragmentShader: `varying vec3 vP; uniform float uTime; ${NOISE}${SKY} void main() { vec3 toC = vP - cameraPosition; float d = length(toC); vec3 v = toC / d; float x = vP.x, rz = -720. + sin(x * .0021 + .5) * 210. + sin(x * .0052) * 40., rv = 1. - smoothstep(78., 84., abs(vP.z - rz));
+      vec2 s = abs(fract(vP.xz / vec2(74., 58.)) - .5); float road = smoothstep(.44, .47, max(s.x, s.y)), car = step(.9, h21(floor(vP.xz / 5.) + floor(uTime * .6))) * road; vec3 c = mix(vec3(.10, .11, .08), vec3(.08), road) * (uHor + uZen) * .5 + vec3(1., .55, .22) * road * .22 + vec3(1., .75, .5) * car * .8 * (1. - smoothstep(200., 1400., d));
       vec2 rp = vP.xz * .05 + uTime * .06; vec3 n = normalize(vec3(n2(rp * 3.) - .5, 7., n2(rp * 3. + 9.) - .5)); vec3 w = skyAt(normalize(reflect(v, n) * vec3(1., 1., 1.))) / uSkyK * .8; c = mix(c, w, rv);
       float hz = 1. - exp(-d * .0009); c = mix(c, skyAt(normalize(vec3(v.x, .02, v.z))) / uSkyK, clamp(hz, 0., .98)); gl_FragColor = vec4(c * uSkyK, 1.); }` })); ground.position.set(0, -down, -2400); g.add(ground);
   return g;
@@ -109,7 +136,7 @@ export function fire([x, z, y], w, h) {
     vertexShader: `varying vec2 vU; uniform float uTime; void main() { vU = uv; vec3 c = (modelMatrix * vec4(0., 0., 0., 1.)).xyz, r = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0])); vec3 p = c + r * position.x + vec3(0., position.y, 0.); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
     fragmentShader: `varying vec2 vU; uniform float uTime, uSeed; ${NOISE}
       void main() { vec2 u = vec2(vU.x * 2. - 1., vU.y); float t = uTime * 1.15 + uSeed; vec2 q = vec2(u.x * 2.1, u.y * 1.5 - t); float w = fbm(q * 1.4) - .5; u.x += w * .75 * u.y; float n = fbm(vec2(u.x * 3.4, u.y * 1.9 - t * 1.5) + w);
-        float tongues = .45 + .5 * n2(vec2(u.x * 2.4 + uSeed, t * .55)), body = (1. - pow(abs(u.x) * 1.08, 2.4)) * smoothstep(0., .08, u.y); float f = body * smoothstep(0., .55, n * 1.35 + .22 - u.y / tongues * .78); f *= smoothstep(1., .72, u.y);
+        float tongues = .45 + .5 * n2(vec2(u.x * 2.4 + uSeed, t * .55)), body = (1. - pow(abs(u.x) * 1.08, 2.4)) * smoothstep(0., .08, u.y); float f = body * smoothstep(0., .55, n * 1.35 + .22 - u.y / tongues * .78); f *= (1. - smoothstep(.72, 1., u.y));
         vec3 c = mix(vec3(1., .16, .02), vec3(1., .5, .1), smoothstep(.1, .6, f)); c = mix(c, vec3(1., .86, .5), smoothstep(.55, 1., f)); gl_FragColor = vec4(c * f * 4.2, 1.); }` });
   const g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0); const o = new THREE.Group();
   for (const [dx, k] of [[0, 1], [.06, .72]]) { const s = new THREE.Mesh(g, m.clone()); s.material.uniforms.uTime = time; s.material.uniforms.uSeed.value = x + dx * 60; s.position.set(x, y, -z + dx); s.scale.set(k, k, 1); s.renderOrder = 5; s.frustumCulled = false; o.add(s); } return o;
@@ -118,6 +145,6 @@ export function fire([x, z, y], w, h) {
 export function dust(size, n = 220) {
   const p = new Float32Array(n * 3), r = seeded(5); for (let i = 0; i < n; i++) { p[i * 3] = (r() - .5) * size[0]; p[i * 3 + 1] = r() * 3; p[i * 3 + 2] = -(r() - .15) * size[1] * .55; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  const m = new THREE.ShaderMaterial({ uniforms: { uTime: time, uPx: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying float vA; uniform float uTime, uPx; void main() { vec3 p = position; float s = fract(p.x * 7.1 + p.z * 3.3); p += vec3(sin(uTime * .11 + s * 40.), sin(uTime * .07 + s * 80.) * .6, cos(uTime * .09 + s * 60.)) * .4; vec4 v = modelViewMatrix * vec4(p, 1.); vA = (.35 + .65 * sin(uTime * .8 + s * 90.)) * smoothstep(.3, 1.4, -v.z); gl_PointSize = uPx * (2.2 + s * 3.) / max(.6, -v.z); gl_Position = projectionMatrix * v; }', fragmentShader: 'varying float vA; void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(1., .82, .58) * smoothstep(.5, .1, d) * vA * .42, 1.); }' });
+  const m = new THREE.ShaderMaterial({ uniforms: { uTime: time, uPx: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying float vA; uniform float uTime, uPx; void main() { vec3 p = position; float s = fract(p.x * 7.1 + p.z * 3.3); p += vec3(sin(uTime * .11 + s * 40.), sin(uTime * .07 + s * 80.) * .6, cos(uTime * .09 + s * 60.)) * .4; vec4 v = modelViewMatrix * vec4(p, 1.); vA = (.35 + .65 * sin(uTime * .8 + s * 90.)) * smoothstep(.3, 1.4, -v.z); gl_PointSize = min(9., uPx * (1.6 + s * 2.2) / max(.9, -v.z)); gl_Position = projectionMatrix * v; }', fragmentShader: 'varying float vA; void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(1., .82, .58) * (1. - smoothstep(.1, .5, d)) * vA * .42, 1.); }' });
   const o = new THREE.Points(g, m); o.frustumCulled = false; o.renderOrder = 6; return o;
 }

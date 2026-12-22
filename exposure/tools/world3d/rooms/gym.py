@@ -29,11 +29,11 @@ def build(M):
                 for lp, uvv in zip(f.loops, ((0, 1 - k / 8), (0, 1 - (k + 1) / 8), (1, 1 - (k + 1) / 8), (1, 1 - k / 8))): lp[uv].uv = uvv
             obj('ribbon', bm, m)
         mt = [M['gold'], mat('silverm2', '#cfd0d4', .24, 1), M['bronze']][i % 3]; z = 2.32 - l - .035; cyl('medal', .036, .006, (x - .016, y, z), mt, 36, (0, -pi / 2, 0), bevel=.0015); lathe('medalr', [(.026, 0), (.029, .002), (.032, 0)], (x - .0222, y, z), mt, 32, (0, -pi / 2, 0)); text('medaln', ['10K', '21K', '42K'][i % 3], .02, (x - .023, y, z), mt, (pi / 2, 0, -pi / 2), .001)
-    spot('med', (X - 1.5, py, H - .2), (X - .3, py, 1.9), 110, angle=42)
+    spot('med', (X - 1.5, py, H - .2), (X - .3, py, 1.9), 34, angle=48)
     # an adjustable bench
     cx, cy = 2.2, -.35; o = [cushion('bs', (.32, .42, .08), (0, -.42, .42), M['leather'], puff=.2, r=.035, wrinkle=.002)]; bk = [cushion('bb', (.32, .86, .08), (0, .46, 0), M['leather'], puff=.15, r=.035, wrinkle=.002), cushion('bh', (.26, .24, .08), (0, 1.03, 0), M['leather'], puff=.2, r=.035, wrinkle=.002)]
     for q in bk: q.matrix_world = Matrix.Translation((0, -.2, .42)) @ Matrix.Rotation(.95, 4, 'X') @ q.matrix_world
-    ir = M['iron']; o += bk + [tube('bf', p, .03, ir, 8) for p in ([(0, -.75, .06), (0, -.45, .4)], [(0, -.45, .38), (0, .6, .06)], [(0, .1, .22), (0, .22, .72)], [(-.3, .6, .035), (.3, .6, .035)], [(-.28, -.78, .035), (.28, -.78, .035)])] + [cyl('roll', .05, .18, (s * .2 - .09, -.7, z), M['rubber'], 24, (0, pi / 2, 0)) for s in (-1, 1) for z in (.2, .36)]; move(o, (cx, cy, .02), 2.3); solid(cx - .5, cy - .7, cx + .5, cy + .7)
+    ir = M['iron']; o += bk + [tube('bf', p, .03, ir, 8) for p in ([(0, -.75, .06), (0, -.45, .4)], [(0, -.45, .38), (0, .6, .06)], [(0, .1, .22), (0, .22, .72)], [(-.3, .6, .035), (.3, .6, .035)], [(-.28, -.78, .035), (.28, -.78, .035)])] + [cyl('roll', .05, .18, (s * .2 - .09, -.7, z), M['rubber'], 24, (0, pi / 2, 0)) for s in (-1, 1) for z in (.2, .36)]; move(o, (cx, cy, .02), .75); solid(cx - .5, cy - .7, cx + .5, cy + .7)
     # the running machine by the glass; a shelf with a mat and towels
     t = bring('tread', width=1.95, loc=(3.0, 3.0, 0), rot=pi + .0, maxf=16000); solid(1.95, 2.45, 4.1, 3.6); spot('trd', (2.4, 2.2, H - .2), (3, 3, .6), 60, angle=52)
     sy = 2.9; box('shf', (.36, 1.7, .06), (X - .18, sy + .1, 1.95), M['walnut_h'], .004, along='y'); area('shg', (.03, 1.5), (X - .1, sy + .1, 1.94), (0, 0, 0), 5); n = []

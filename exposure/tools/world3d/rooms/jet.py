@@ -10,7 +10,7 @@ def prof(z0, z1, n): return [(side(z0 + (z1 - z0) * i / n), z0 + (z1 - z0) * i /
 def skin(name, pts, x0, x1, m, s, cuts=1, kind='L', off=0):
     bm = bmesh.new(); g = [[bm.verts.new((x0 + (x1 - x0) * k / cuts, s * (y - off), z)) for y, z in pts] for k in range(cuts + 1)]
     for a, b in zip(g, g[1:]):
-        for i in range(len(pts) - 1): f = (a[i], a[i + 1], b[i + 1], b[i]); bm.faces.new(f if s > 0 else f[::-1])
+        for i in range(len(pts) - 1): f = (a[i], a[i + 1], b[i + 1], b[i]); bm.faces.new(f[::-1] if s > 0 else f)
     o = obj(name, bm, m, kind); o.data.set_sharp_from_angle(angle=pi); boxuv(o); return o
 def seat(M, loc, rot):
     o = [box('sbase', (.56, .62, .16), (0, 0, .02), M['walnut_h'], .02, 3, kind='V'), cushion('sq', (.5, .6, .2), (0, .03, .27), M['cream'], puff=.45, r=.06, wrinkle=.004), cushion('sfront', (.5, .1, .26), (0, .33, .12), M['cream'], puff=.1, r=.04, wrinkle=.002)]
@@ -38,7 +38,7 @@ def build(M):
             pn = obj('winp', bm, hd2, 'V'); bmesh_fix(pn, s); q = lathe_ring(cxx, s, zc, rx * 1.12, rz * 1.09, M)
             area('win', (.3, .42), (cxx, s * (side(zc) - .02), zc), (s * pi / 2, 0, 0), 15 if s > 0 else 8, '#ffe8cc', 'ELLIPSE')
         skin('band', [(side(.66) - .02, .66), (side(.66) - .05, .69), (side(.75) - .05, .735), (side(.75), .745)], -X, X, M['walnut_h'], s); skin('band2', [(side(1.6), 1.6), (side(1.6) - .045, 1.61), (side(1.7) - .05, 1.70), (side(1.72), 1.72)], -X, X, M['walnut_h'], s)
-        skin('gapd', prof(0, 2.15, 20), -X, X, M['blackp'], s, off=-.012); box('cove', (L, .02, .012), (0, s * (side(1.73) - .07), 1.725), M['led'], 0, kind='E'); area('covl', (L, .05), (0, s * (side(1.73) - .1), 1.75), (pi + s * .35, 0, 0), 70, '#ffe9d2'); area('flr', (L, .04), (0, s * 2.36, .1), (s * .9, 0, 0), 14, '#ffbf80')
+        skin('gapd', prof(0, .88, 6), -X, X, M['blackp'], s, off=-.012); skin('gapd', prof(1.46, 2.15, 10), -X, X, M['blackp'], s, off=-.012); [skin('gapd', prof(.8, 1.56, 6), -X + i * w - .012, -X + i * w + .012, M['blackp'], s, off=-.008) for i in range(n + 1)]; box('cove', (L, .02, .012), (0, s * (side(1.73) - .07), 1.725), M['led'], 0, kind='E'); area('covl', (L, .05), (0, s * (side(1.73) - .16), 1.76), (pi + s * .75, 0, 0), 30, '#ffe9d2'); area('flr', (L, .04), (0, s * 2.36, .1), (s * .9, 0, 0), 14, '#ffbf80')
     [cyl('dlg', .025, .004, (x, 0, 2.392), M['ledw'], 20, kind='E') or spot('dl', (x, 0, 2.37), (x, 0, 0), 26, '#ffeedd', 80) for x in (-4.5, -2.2, 0, 2.2)]
     # bulkheads: walnut fore and aft, with the galley let into the far one
     def bulk(x, face, hole=None):
@@ -67,7 +67,7 @@ def build(M):
     for i, p in enumerate(('portrait', 'tennis', 'barcelona', 'goodwood')):
         q = [box('mag', (.21, .285, .006), (0, 0, 0), M['paper'], .001, 1, kind='V'), plane('magc', (.21, .285), (0, 0, .0066), mat('mag_' + p, image=f"{os.environ['PHOTOS']}/{p}.jpg", rough=.25), kind='V', fit=True)]; move(q, (kx - .75 + i * .075, -1.98, z + i * .0072), .35 - i * .26)
     bring('hphone', width=.2, loc=(kx + .05, -1.96, z), rot=2.6, maxf=9000); lx = kx + .8; cyl('lb', .09, .02, (lx, -2.02, z), M['bronze']); cyl('ls', .022, .28, (lx, -2.02, z), M['bronze']); lathe('lsh', [(.0, .1), (.13, .09), (.155, .05), (.155, 0), (.145, 0), (.12, .07), (0, .08)], (lx, -2.02, z + .27), M['bronze'], 48); cyl('lbu', .1, .008, (lx, -2.02, z + .325), M['ledw'], 32, kind='E'); point('lmp', (lx, -2.02, z + .25), 11, '#ffc98a', .05); spot('mgs', (kx - .4, -1.0, 2.3), (kx - .4, -2.0, z), 24, angle=42)
-    sky(elev=9, turn=-52, strength=1.7, sun=7, suncolor='#ffb876', hor='#ffd3ad', zen='#6f95cf'); META.update(size=[L, 4.9, 2.42], out='clouds', dust=.0, exposure=1.05, walk=[[-X + .5, -1.2, X - .5, .7]], eye=1.55, skyK=1.7)
+    sky(elev=9, turn=-52, strength=1.7, sun=7, suncolor='#ffb876', hor='#ffd3ad', zen='#6f95cf'); META.update(size=[L, 4.9, 2.42], out='clouds', dust=.0, exposure=1.1, bloom=.1, walk=[[-X + .5, -1.2, X - .5, .7]], eye=1.55, skyK=1.7)
     anchor('The laptop', (tx - .1, 1.55, T + .13), (tx + .35, .15, 1.45)); anchor('The magazines', (kx - .62, -1.95, z + .05), (kx - .75, -.6, 1.4)); anchor('The headphones', (kx + .05, -1.95, z + .06), (kx + .1, -.65, 1.35))
     META['hero'] = dict(eye=[-5.7, -.85, 1.6], look=[1.2, .65, .98], fov=80); META['probe'] = [-1.2, 0, 1.35]; META['mirror'] = 0
 def bmesh_fix(o, s):

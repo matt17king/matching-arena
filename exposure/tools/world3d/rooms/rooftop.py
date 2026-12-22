@@ -34,4 +34,4 @@ def build(M):
     seatset(M, 2.7, 0, (-4.6, -4.4, 0), 7); box('ct', (1.3, .8, .3), (-4.6, -2.8, .02), M['black'], .005); solid(-6, -5, -3.2, -3.9); solid(-5.3, -3.2, -3.9, -2.4); books(M, (-4.9, -2.8, .32), 2, .3, 5); bring('wooden_bowl_01', width=.3, loc=(-4.3, -2.75, .32))
     sky(elev=7, turn=-26, strength=2.7, sun=13, suncolor='#ff9e58', hor='#ffb184', zen='#5f7fb8'); META['sky'].update(cloud=1); META.update(size=[20, 24, 8], open=1, walk=[[-9.2, -6.8, 9.2, 3.6], [-7.6, 4.6, 7.6, 12]], down=170, dust=0, exposure=1.0, lamps=1.6)
     anchor('The rackets', (bx - .2, by, T + .08), (bx + .4, by - 1.7, 1.35)); anchor('The court', (-1.5, 6.4, 1.0), (-1.6, 1.9, 1.75)); anchor('The bar', (ax, ay - .1, 1.15), (ax - 1.4, ay - 2.9, 1.6))
-    META['hero'] = dict(eye=[-5.6, -5.6, 2.1], look=[1.3, 4.0, 1.15], fov=78); META['probe'] = [0, -1.5, 1.7]; META['mirror'] = 0
+    META['hero'] = dict(eye=[-3.9, -4.9, 1.95], look=[2.6, 3.2, 1.1], fov=78); META['probe'] = [0, -1.5, 1.7]; META['mirror'] = 0

@@ -11,3 +11,7 @@
 .wd-load p { margin: 0; font: 600 clamp(44px, 7.4vw, 116px)/.92 var(--disp); letter-spacing: -.05em; } .wd-load i { display: block; height: 3px; background: rgb(var(--ice-c) / .2); } .wd-load b { display: block; height: 100%; background: var(--ice); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s ease; }
 .wd-waiting::after { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: 3px; background: var(--ice); transform-origin: 0 50%; animation: wd-wait 1.6s ease-in-out infinite; } @keyframes wd-wait { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wd-waiting::after { animation: none; } }
+
+/* who made what */
+.wd-credits { margin-top: 48px; color: var(--ice); font: 450 14px/1.55 var(--sans); } .wd-credits summary { display: inline-block; padding: 12px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; } .wd-credits summary::-webkit-details-marker { display: none; }
+.wd-credits p { max-width: 68ch; margin: 6px 0 18px; } .wd-credits ul { margin: 0; padding: 0; list-style: none; columns: 280px; column-gap: 28px; } .wd-credits li { padding: 4px 0; break-inside: avoid; } .wd-credits a { color: inherit; }

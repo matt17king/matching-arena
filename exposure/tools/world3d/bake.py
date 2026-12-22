@@ -38,21 +38,43 @@ def run(room, sc, T, args):
     c = np.clip(px[..., :3] / LM_MAX, 0, 1) ** (1 / 3); c = c + (np.random.default_rng(1).random(c.shape) - .5) / 255
     from PIL import Image
     Image.fromarray((np.clip(c[::-1], 0, 1) * 255 + .5).astype('uint8')).save(out + '/light.png'); print('LIGHT mean %.3f p99 %.2f max %.1f' % (px[..., :3].mean(), np.percentile(px[..., :3], 99), px[..., :3].max()))
-    # ---- detailed things
+    # ---- detailed things. A leaf is a see-through sheet and its corners are the see-through part, so for this it is made evenly thin instead
+    thin = {}
+    for m in bpy.data.materials:
+        b = m.node_tree and m.node_tree.nodes.get('Principled BSDF')
+        if b and b.inputs['Alpha'].is_linked: thin[m.name] = b.inputs['Alpha'].links[0].from_socket; m.node_tree.links.remove(b.inputs['Alpha'].links[0]); b.inputs['Alpha'].default_value = .5
     for o in [props] + movers:
+        thinv = set(); me = o.data; leafp = [q for q in me.polygons if 'leaf' in o.data.materials[q.material_index].name]; own = None
+        if leafp:   # leaves are drawn as one soft crown, but the light must land on each as it really lies
+            own = np.empty(len(me.loops) * 3, 'f4'); me.corner_normals.foreach_get('vector', own); own = own.reshape(-1, 3); flat_ = own.copy()
+            for q in leafp: flat_[q.loop_start:q.loop_start + q.loop_total] = q.normal
+            me.normals_split_custom_set(flat_.tolist())
         for a in list(o.data.color_attributes): o.data.color_attributes.remove(a)
         a = o.data.color_attributes.new('bk', 'FLOAT_COLOR', 'POINT'); o.data.color_attributes.active_color = a; only(o); sc.cycles.samples = int(spp * 1.5)
         bpy.ops.object.bake(type='DIFFUSE', target='VERTEX_COLORS', use_clear=True); n = len(o.data.vertices); v = np.empty(n * 4, 'f4'); o.data.color_attributes['bk'].data.foreach_get('color', v); v = np.nan_to_num(v.reshape(n, 4)[:, :3])
+        for q in o.data.polygons:
+            if o.data.materials[q.material_index].name in thin: thinv.update(q.vertices)
+        if thinv: v[list(thinv)] *= 2
+        if leafp:
+            from mathutils.kdtree import KDTree
+            me.normals_split_custom_set(own.tolist()); ids = np.array(sorted({i for q in leafp for i in q.vertices})); kd = KDTree(len(ids)); [kd.insert(me.vertices[int(i)].co, k) for k, i in enumerate(ids)]; kd.balance(); lv = v[ids].copy()
+            for k, i in enumerate(ids): v[i] = lv[k] * .35 + lv[[h[1] for h in kd.find_n(me.vertices[int(i)].co, 14)]].mean(0) * .65
         e = np.empty(len(o.data.edges) * 2, 'i4'); o.data.edges.foreach_get('vertices', e); e = e.reshape(-1, 2)
         lum = v.mean(1); ok = (lum > 1e-4).astype('f4')[:, None]                      # points buried inside something else take their neighbours' light
         for k in range(4):
             s = np.zeros_like(v); w = np.zeros((n, 1), 'f4'); np.add.at(s, e[:, 0], v[e[:, 1]] * ok[e[:, 1]]); np.add.at(s, e[:, 1], v[e[:, 0]] * ok[e[:, 0]]); np.add.at(w, e[:, 0], ok[e[:, 1]]); np.add.at(w, e[:, 1], ok[e[:, 0]])
             f = (ok[:, 0] == 0) & (w[:, 0] > 0); v[f] = s[f] / w[f]; ok[f] = 1
+        bad = np.nonzero(ok[:, 0] == 0)[0]                                            # a sheet whose every corner is tucked behind a frame: take the light from the nearest thing that has some
+        if len(bad) and len(bad) < n:
+            from mathutils.kdtree import KDTree
+            good = np.nonzero(ok[:, 0])[0]; kd = KDTree(len(good)); [kd.insert(o.data.vertices[int(i)].co, k) for k, i in enumerate(good)]; kd.balance(); print('dark points', len(bad), 'of', n)
+            for i in bad: v[i] = np.mean([v[good[h[1]]] / (1 + 40 * h[2]) for h in kd.find_n(o.data.vertices[int(i)].co, 4)], 0)
         nm = np.empty(n * 3, 'f4'); o.data.vertices.foreach_get('normal', nm); nm = nm.reshape(n, 3); wt = np.clip((nm[e[:, 0]] * nm[e[:, 1]]).sum(1), 0, 1)[:, None] ** 6      # and the speckle is smoothed out, but never across a crease
         for k in range(7):
             lg = np.log(v.mean(1) + .02); ww = wt * np.exp(-((lg[e[:, 0]] - lg[e[:, 1]]) / (1.1 if k < 3 else .5)) ** 2)[:, None]; s = v * .5; w = np.full((n, 1), .5, 'f4'); np.add.at(s, e[:, 0], v[e[:, 1]] * ww); np.add.at(s, e[:, 1], v[e[:, 0]] * ww); np.add.at(w, e[:, 0], ww); np.add.at(w, e[:, 1], ww); v = s / w
         o.data.color_attributes.remove(o.data.color_attributes['bk']); q = o.data.attributes.new('_LIGHT', 'FLOAT_VECTOR', 'POINT'); q.data.foreach_set('vector', (np.clip(v / VL_MAX, 0, 1) ** (1 / 3)).astype('f4').ravel())
     T('points baked')
+    for n, k in thin.items(): t = bpy.data.materials[n].node_tree; t.links.new(k, t.nodes['Principled BSDF'].inputs['Alpha'])
     for n, v in keep.items(): bpy.data.materials[n].node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = v
     for m in bpy.data.materials:
         if m.node_tree and 'BAKE' in m.node_tree.nodes: m.node_tree.nodes.remove(m.node_tree.nodes['BAKE'])

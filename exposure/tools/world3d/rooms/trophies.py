@@ -53,3 +53,4 @@ def build(M):
     b = bring('football', height=.24, loc=(0, 1.35, .84), maxf=None, only=('inflated',)); group([b], 'ball', (0, 1.35, .96), kind='spin', speed=.3); spot('bsp', (0, .9, H - .1), (0, 1.35, .95), 70, angle=20)
     downlights(M, [(-2.5, -3), (2.5, -3), (0, -3)], H, 20); point('fill', (0, -1.5, 2.9), 26, '#ffcf9f', .8)
     sky(elev=20, turn=0, strength=.0, sun=0); META['out'] = 'none'; META['hero'] = dict(eye=[-.9, -3.75, 1.75], look=[.25, 3.4, 1.12], fov=82); META['probe'] = [0, -.4, 1.5]; META['mirror'] = .85; META['exposure'] = 1.15; META['dust'] = 0
+    META.update(size=[W, D, H], doorY=DOOR_Y, out='none', dust=0)

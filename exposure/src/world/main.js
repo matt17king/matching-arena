@@ -256,7 +256,11 @@ const first = l => rooms.findIndex(r => r.loc === l), fly = $('[data-fly]');
 // Explore: on the left the rooms of the penthouse, as it always was; in the bottom right corner, the other places, by name
 const places = $('[data-places]'), home = LOCATIONS[0];
 const map = document.createElement('div'); map.className = 'wd-map'; map.innerHTML = '<p class="wd-map-t">The penthouse</p><p class="wd-map-t">Further afield</p>';
-$('.wd-map-t', map).after(menu); map.append(places); shade.after(map); map.addEventListener('click', e => { if (e.target === map) closeMenu(true); });
+$('.wd-map-t', map).after(menu); map.append(places); shade.after(map);
+if (deep) {   // the rooms are my own models; the things in them that other people made are credited here
+  const d = document.createElement('details'); d.className = 'wd-credits'; d.innerHTML = '<summary>3D model credits</summary><p>The rooms were modelled and lit for this site. These objects were made by other artists, are used under Creative Commons Attribution 4.0, and have been resized, simplified or recoloured to fit. Other objects and surfaces are from Poly Haven, or were made here.</p><ul></ul>'; map.append(d);
+  d.addEventListener('toggle', () => { const u = $('ul', d); if (d.open && !u.children.length) fetch('../world3d/credits.json').then(r => r.json()).then(l => (u.innerHTML = l.map(([t, by, at]) => `<li><a href="${esc(at)}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(by)}</li>`).join(''))).catch(() => {}); });
+} map.addEventListener('click', e => { if (e.target === map) closeMenu(true); });
 function buildMenu() {
   const add = (to, text, i) => { const r = rooms[i], n = seen(r), all = r.things.length, b = document.createElement('button'); b.type = 'button'; b.className = 'wd-menu-i'; b.innerHTML = `<img src="../rooms/thumbs/${r.file}" alt="" loading="lazy" decoding="async"><b>${esc(text)}</b><span>${n === all ? 'All found' : `${n} of ${all} found`}</span>`; if (i === cur) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => { closeMenu(); show(i); }); to.append(b); };
   menu.innerHTML = ''; rooms.forEach((r, i) => r.loc === home && add(menu, r.name, i));
@@ -446,7 +450,7 @@ async function startDeep(r) {
   const { createEngine } = await import('./three/engine.js'); const dots = rooms.map(q => $$('.wd-dot', q.el));
   E = createEngine({ host: stage, reduced, coarse, small: coarse || innerWidth < 821, base: '../world3d/', board: () => rooms[cur].wall || rooms.find(q => q.wall)?.wall, onPick: o => {
     if (o.screen) return openCinema(rooms[cur].tvs.find(t => t.label === o.screen.label) || rooms[cur].tvs[0]);
-    if (o.board) { const w = rooms[cur].wall, x = o.uv.x * w.size[0], y = (1 - o.uv.y) * w.size[1], k = w.panels.findIndex(({ rect: [a, b, c, d] }) => x >= a && x < a + c && y >= b && y < b + d); if (k >= 0) w.panels[k].b.click(); } },
+    if (o.board) { const w = rooms[cur].wall, x = o.uv.x * w.size[0], y = o.uv.y * w.size[1], k = w.panels.findIndex(({ rect: [a, b, c, d] }) => x >= a && x < a + c && y >= b && y < b + d); if (k >= 0) w.panels[k].b.click(); } },
     onFrame: project => { const q = rooms[cur], D = dots[cur]; q.things.forEach((t, j) => { const a = project(t.label), d = D[j]; if (!a || a[0] < -40 || a[1] < -40 || a[0] > W + 40 || a[1] > H + 40) { d.style.visibility = 'hidden'; return; } d.style.visibility = ''; d.style.transform = `translate3d(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px,0)`; d.classList.toggle('flip', a[0] > W * 0.76); }); } });
   if (!E) return fallBack(); window.__world = E; W = stage.clientWidth; H = stage.clientHeight; E.onProgress((id, p) => { if (id === r.id) $('b', wait).style.transform = `scaleX(${p})`; });
   await E.first(r.id); wait.classList.add('gone'); setTimeout(() => wait.remove(), 900);
