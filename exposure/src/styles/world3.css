@@ -1,0 +1,13 @@
+/* The world in 3D: the canvas behind everything, and the markers riding on it. */
+.wd-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wd-three .wd-plate { width: 100%; height: 100%; transform: none; will-change: auto; pointer-events: none; } .wd-three .wd-plate :is(.wd-day, .wd-glow, .wd-board, .wd-screen-hint) { display: none; }
+.wd-three .wd-room { pointer-events: none; } .wd-three .wd-dot { left: 0 !important; top: 0 !important; pointer-events: auto; will-change: transform; transition: opacity .45s ease; }
+.wd-three :is(.wd-screen, .wd-panel) { opacity: 0; pointer-events: none; }
+.wd-three .wd-stage { cursor: grab; } .wd-three .wd-stage.point { cursor: pointer; } .wd-three .wd-stage.drag { cursor: grabbing; } .wd-three .grain { display: none; }
+.wd-three.wd-moving .wd-dot { opacity: 0; pointer-events: none; } .wd-three.wd-carded .wd-dot { opacity: 0; pointer-events: none; }
+.wd-three.wd-exploring .wd-stage { transform: none; }
+/* while a room is on its way */
+.wd-load { position: fixed; inset: 0; z-index: 40; display: grid; align-content: end; gap: 18px; padding: var(--gut); padding-bottom: clamp(28px, 6vh, 64px); background: var(--raven); color: var(--ice); pointer-events: none; transition: opacity .8s ease; } .wd-load.gone { opacity: 0; }
+.wd-load p { margin: 0; font: 600 clamp(44px, 7.4vw, 116px)/.92 var(--disp); letter-spacing: -.05em; } .wd-load i { display: block; height: 3px; background: rgb(var(--ice-c) / .2); } .wd-load b { display: block; height: 100%; background: var(--ice); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s ease; }
+.wd-waiting::after { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: 3px; background: var(--ice); transform-origin: 0 50%; animation: wd-wait 1.6s ease-in-out infinite; } @keyframes wd-wait { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wd-waiting::after { animation: none; } }
