@@ -7,7 +7,7 @@ const C = h => new THREE.Color(h);
 // and what the room's two layers of light are multiplied by (from outside, from its lamps).
 export const HOURS = {
   day: { top: '#7fa6d6', hor: '#e9f0f7', sun: '#fff4e2', city: 1.0, night: 0, day: ['#ffffff', 1], lamp: ['#ffffff', 1], bright: 1.55, haze: 1, sy: .62 },
-  golden: { top: '#6b90c4', hor: '#ffe0bd', sun: '#ffc27a', city: .8, night: .08, day: ['#ffe6cb', .9], lamp: ['#fff6ec', 1.1], bright: 1.15, haze: 1, sy: .16 },
+  golden: { top: '#5f8fd0', hor: '#ffdcb8', sun: '#ffc27a', city: 1, night: .16, day: ['#ffe6cb', .9], lamp: ['#fff6ec', 1.1], bright: 1.3, haze: .42, sy: .2 },
   sunset: { top: '#4a5f92', hor: '#ff9d62', sun: '#ff7d3c', city: .5, night: .35, day: ['#ffb088', .5], lamp: ['#ffffff', 1.15], bright: .82, haze: .9, sy: .05 },
   dusk: { top: '#1d2f5c', hor: '#8a7f9f', sun: '#d07a6a', city: .2, night: .8, day: ['#8fa6ff', .2], lamp: ['#ffffff', 1.25], bright: .42, haze: .75, sy: -.04 },
   night: { top: '#050a18', hor: '#1d2440', sun: '#000000', city: .05, night: 1, day: ['#7d95ff', .055], lamp: ['#ffffff', 1.3], bright: .3, haze: .55, sy: -.3 },
