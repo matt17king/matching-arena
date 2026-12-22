@@ -208,3 +208,25 @@ html.wd-exploring .wd-music { opacity: 0; pointer-events: none; }
 .wd-panel { all: unset; position: absolute; cursor: pointer; transition: background-color .3s ease; }
 .wd-panel:hover, .wd-panel:focus-visible { background: rgb(255 255 255 / .12); } .wd-panel.open { background: rgb(255 255 255 / .16); }
 @media (prefers-reduced-motion: reduce) { .wd-board, .wd-panel { transition: none; } }
+
+/* ==== the world in 3D ==== */
+.wd-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s ease; }
+.wd-in .wd-gl { opacity: 1; } .wd-lost .wd-gl { opacity: 0; }
+.wd-3d .wd-stage { cursor: grab; } .wd-3d .wd-stage.hit { cursor: pointer; } .wd-3d .wd-stage.drag { cursor: grabbing; }
+.wd-3d .grain { display: none; }   /* the grain is in the picture itself */
+.wd-3d .wd-room { transition: opacity .5s ease; pointer-events: none; } .wd-3d .wd-room .wd-dot { pointer-events: auto; left: 0; top: 0; will-change: transform; } .wd-3d .wd-room:not(.on) .wd-dot { pointer-events: none; }
+.wd-3d.wd-loading:not(.wd-first) .wd-dot { opacity: 0; transition: opacity .3s ease; }
+.wd-3d.wd-carded .wd-dot:not(.open) { opacity: .0; pointer-events: none; transition: opacity .4s ease; } .wd-3d.wd-carded .wd-dot.open { opacity: 0; transition: opacity .5s ease; }
+.wd-key:focus-visible { clip-path: none; width: auto; height: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 18px; border-radius: 999px; background: var(--ice); color: var(--raven); font: 600 15px/1 var(--disp); pointer-events: auto; }
+.wd-3d .wd-exploring .wd-stage, .wd-3d.wd-exploring .wd-stage { filter: blur(18px) brightness(.62) saturate(1.1); }
+/* waiting for a room */
+.wd-wait { position: fixed; z-index: 21; left: 50%; bottom: clamp(24px, 5vh, 44px); transform: translate(-50%, 10px); display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; color: var(--ink); background: rgb(var(--raven-c) / .62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s ease, transform .6s var(--expo); }
+.wd-slow .wd-wait, .wd-first.wd-loading .wd-wait { opacity: 1; transform: translate(-50%, 0); }
+.wd-wait i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgb(var(--ice-c) / .28); border-top-color: var(--ice); animation: wd-turn .9s linear infinite; } @keyframes wd-turn { to { transform: rotate(1turn); } }
+/* stepping inside */
+.wd-walk { all: unset; box-sizing: border-box; cursor: pointer; display: none; position: fixed; z-index: 20; right: var(--gut); bottom: clamp(16px, 3.4vh, 30px); align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px; border: 2px solid var(--ice); color: var(--ice); background: rgb(var(--raven-c) / .32); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transition: opacity .8s ease .7s, background-color .3s ease, color .3s ease; }
+.wd-3d .wd-walk { display: flex; } .wd-in .wd-walk { opacity: 1; } .wd-walk b { font: 600 17px/1 var(--disp); letter-spacing: -.01em; } .wd-walk i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgb(var(--ice-c) / .22); }
+.wd-walk:hover, .wd-walking .wd-walk { background: var(--ice); color: var(--raven); } .wd-walk:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+html.wd-exploring .wd-walk, html.wd-carded .wd-walk, html.wd-watching .wd-walk { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.wd-3d.wd-in:not(.wd-dragged):not(.wd-carded):not(.wd-loading) .wd-hint { opacity: 1; transition-delay: 1.4s; }
+@media (prefers-reduced-motion: reduce) { .wd-wait i { animation: none; } }

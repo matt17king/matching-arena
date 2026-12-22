@@ -1,5 +1,6 @@
-// The virtual world: Matt's penthouse, one picture per room. Arrows (or the room names) walk between rooms; markers on
-// the things in each room open a card about the work they stand for. The rooms and everything in them are listed in rooms.js.
+// The virtual world: Matt's penthouse and the places beyond it, room by room, drawn live in 3D (see three/index.js). Arrows
+// (or the room names) go between rooms; markers on the things in each room open a card about the work they stand for. The
+// rooms and everything in them are listed in rooms.js. Where a browser cannot draw 3D (or with ?flat) each room is its picture.
 import { root, $, $$, clamp, reduced, params, grainURL } from '../kit.js';
 import '../styles/world.css';
 import { LOCATIONS } from './rooms.js';
@@ -15,6 +16,11 @@ const out = href => (href.startsWith('../') ? HOME + href.slice(3) : href);
 $$('a[href^="../"]').forEach(a => (a.href = out(a.getAttribute('href'))));
 { const g = grainURL(); $('[data-grain]').style.backgroundImage = g; root.style.setProperty('--grain', g); }
 
+// can this browser draw the world live? If not, everything below falls back to the pictures
+const D3 = !params.has('flat') && (() => { try { const g = document.createElement('canvas').getContext('webgl2'); const ok = !!(g && (g.getExtension('EXT_color_buffer_float') || g.getExtension('EXT_color_buffer_half_float'))); g?.getExtension('WEBGL_lose_context')?.loseContext(); return ok; } catch { return false; } })();
+root.classList.toggle('wd-3d', D3);
+let world = null;
+
 const IW = 2000, IH = 1116; // every room picture is this shape
 const stage = $('[data-stage]');
 const menu = $('[data-menu]'), explore = $('[data-explore]'), shade = $('[data-shade]'), card = $('[data-card]');
@@ -24,11 +30,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* ---------- build: a plate per room (the picture and its markers), and a line in the Explore menu per room */
 const rooms = ROOMS.map((r, i) => {
   const el = document.createElement('section'); el.className = 'wd-room'; el.setAttribute('aria-label', r.name); el.inert = true;
-  el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
+  const dots = r.things.map((t, j) => `<button class="wd-dot${!D3 && t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${D3 ? 0 : t.at[0]}%;top:${D3 ? 0 : t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('');
+  if (D3) el.innerHTML = `<p class="wd-sr">${esc(r.alt)}</p>` + dots + (r.screens || []).map((sc, k) => `<button class="wd-sr wd-key" type="button" data-screen="${k}">Play the video on ${esc(sc.label)} full screen</button>`).join('') + (r.board ? r.board.panels.map((pn, k) => `<button class="wd-sr wd-key" type="button" data-panel="${k}">Open the advert on screen ${k + 1} of ${esc(r.board.label)}</button>`).join('') : '');
+  else el.innerHTML = `<div class="wd-plate"><img class="wd-day" alt="${esc(r.alt)}" decoding="async" draggable="false">${r.sky ? '<canvas class="wd-lit" aria-hidden="true"></canvas>' : ''}`
     + (r.screens || []).map((sc, k) => `<button class="wd-screen" type="button" data-screen="${k}" aria-label="Play the video on ${esc(sc.label)} full screen"><video muted loop playsinline preload="none" poster="../video/${sc.poster}"></video><i aria-hidden="true"></i></button><span class="wd-screen-hint mono" aria-hidden="true" style="left:${(sc.quad[0][0] + sc.quad[2][0]) / 2}%;top:${(sc.quad[0][1] + sc.quad[2][1]) / 2}%">Watch full screen</span>`).join('')
     + (r.board ? '<canvas class="wd-board" aria-hidden="true"></canvas>' + r.board.panels.map((pn, k) => `<button class="wd-panel" type="button" data-panel="${k}" aria-label="Open the advert on screen ${k + 1} of ${esc(r.board.label)}"></button>`).join('') : '')
-    + r.things.map((t, j) => `<button class="wd-dot${t.at[0] > 78 ? ' flip' : ''}${t.spotify ? ' wd-dot-music' : ''}${t.game ? ' wd-dot-game' : ''}" type="button" data-thing="${j}" style="left:${t.at[0]}%;top:${t.at[1]}%" aria-label="${esc(t.label)}: ${esc(t.t)}"><i aria-hidden="true"></i><span aria-hidden="true">${esc(t.label)}</span></button>`).join('') + '</div>';
+    + dots + '</div>';
   stage.append(el);
+  if (D3) return { ...r, file: r.img, el, dots: $$('.wd-dot', el), tvs: $$('[data-screen]', el).map((b, k) => ({ b, v: document.createElement('video'), ...r.screens[k] })), wall: null, loaded: null };
   return { ...r, file: r.img, el, plate: $('.wd-plate', el), img: $('.wd-day', el), c: { x: r.focus[0] / 100, y: r.focus[1] / 100 }, loaded: null, lit: $('.wd-lit', el), maskImg: null, tvs: $$('.wd-screen', el).map((b, k) => ({ b, v: $('video', b), ...r.screens[k] })), wall: r.board ? buildBoard(r.board, el) : null };
 });
 /* ---------- the board: a wall of advertising screens, painted onto one canvas laid over the building. Each panel is
@@ -122,13 +131,15 @@ function board(r, on) {
   clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
 }
 const fetched = (img, src) => new Promise(res => { img.addEventListener('load', () => res(true), { once: true }); img.addEventListener('error', () => res(false), { once: true }); img.src = src; });
-function load(r) { // the picture, and with it the room's light mask. Resolves once both are in; the room is then painted for the hour.
+function load(r) {
+  if (D3) return r.loaded || (r.loaded = making.then(() => world.load(r)).then(() => { r.ready = true; }).catch(e => { console.error(e); r.loaded = null; }));
+  // the picture, and with it the room's light mask. Resolves once both are in; the room is then painted for the hour.
   if (!r.loaded) r.loaded = Promise.all([fetched(r.img, `../rooms/${r.file}`), r.sky && sky ? fetched((r.maskImg = new Image()), `../rooms/masks/${r.id}.png`) : false]).then(([a, b]) => { r.ready = a && b; r.el.style.setProperty('--bg', `url("${r.img.currentSrc || r.img.src}")`); paint(r); });
   return r.loaded;
 }
 
 /* ---------- London's light: the hour and the weather there, live, relighting each room (see sky.js) */
-const coarse = matchMedia('(pointer: coarse)').matches, sky = params.has('sky') ? createSky(coarse) : null,   // switched off for now: it only runs when ?sky is added to the address
+const coarse = matchMedia('(pointer: coarse)').matches, sky = params.has('sky') ? (D3 ? {} : createSky(coarse)) : null,   // switched off for now: it only runs when ?sky is added to the address
    locLabel = $('[data-loc]');
 const light = { sun: 40, cloud: 0, rain: 0, label: '' }, aim = { sun: 40, cloud: 0, rain: 0 }; let liveWeather = null, clock = 0, settled = false;
 // for looking at a particular moment: ?time=night (or day, golden, sunset, dusk, or 21:30) and ?weather=rain (or clear, cloudy, storm)
@@ -154,9 +165,10 @@ function ease(dt) {
   light.cloud = go(light.cloud, aim.cloud, 0.006); light.rain = go(light.rain, aim.rain, 0.006);
 }
 // in clear daylight an indoor room is exactly its picture, so nothing is drawn over it
-const plain = r => !r.sky.outdoor && light.sun >= 12 && light.cloud < 0.05 && !light.rain;
+const plain = r => !D3 && !r.sky.outdoor && light.sun >= 12 && light.cloud < 0.05 && !light.rain;
 const moving = r => !!(sky && r.sky && r.ready && !reduced && (light.rain > 0 || (r.sky.outdoor && light.cloud > 0.2 && light.sun > -6)));
 function paint(r) {
+  if (D3) { if (sky) world?.relight(light); return; }
   if (!sky || !r.sky || !r.ready) return;
   if (plain(r)) return r.lit.classList.remove('on');
   if (r.lit.width !== sky.width) { r.lit.width = sky.width; r.lit.height = sky.height; }
@@ -198,7 +210,7 @@ function pin(q) { // q: four corners in pixels, clockwise from top left. Returns
   return `matrix3d(${[h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].map(n => +n.toFixed(6)).join(',')})`;
 }
 // only the room on screen plays; with reduced motion the still stays up and the click still opens the video
-function screens(r, on) { for (const t of r.tvs) { if (on && !reduced) { if (!t.v.getAttribute('src')) t.v.src = `../video/${t.video}`; t.v.play().catch(() => {}); } else t.v.pause(); } }
+function screens(r, on) { if (D3) { if (r === rooms[cur]) world?.play(on); return; } for (const t of r.tvs) { if (on && !reduced) { if (!t.v.getAttribute('src')) t.v.src = `../video/${t.video}`; t.v.play().catch(() => {}); } else t.v.pause(); } }
 
 /* ---------- fit: the picture always covers the screen. Where it is bigger than the screen, it can be dragged. */
 let W = 1, H = 1, pw = 1, ph = 1, cur = 0, entered = false;
@@ -208,6 +220,7 @@ function place(r) {
 }
 function fit() {
   W = stage.clientWidth; H = stage.clientHeight;
+  if (D3) { world?.size(); root.classList.add('wd-pan'); return; }
   if (W < 2 || H < 2) return;   // not laid out yet: wait for the next measure rather than size the picture to nothing
   const s = Math.max(W / IW, H / IH); pw = IW * s; ph = IH * s;
   rooms.forEach(r => { r.plate.style.width = pw.toFixed(1) + 'px'; r.plate.style.height = ph.toFixed(1) + 'px'; place(r); for (const t of r.tvs) t.b.style.transform = pin(t.quad.map(([x, y]) => [x / 100 * pw, y / 100 * ph]));
@@ -224,7 +237,7 @@ if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
 addEventListener('load', () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); });
 
 /* ---------- drag to look around (only does anything when the picture is bigger than the screen) */
-{ let p = null;
+if (!D3) { let p = null;
   stage.addEventListener('pointerdown', e => { if (!entered || e.target.closest('button')) return; p = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 }; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => {
     if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy);
@@ -233,6 +246,46 @@ addEventListener('load', () => { fit(); setTimeout(fit, 400); setTimeout(fit, 15
   const lift = e => { if (!p || e.pointerId !== p.id) return; if (p.moved < 5) closeCard(); p = null; stage.classList.remove('drag'); };
   stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
 }
+
+/* ---------- in 3D: drag to turn, scroll or pinch to come closer, and the markers follow the things they belong to */
+const making = D3 ? import('./three/index.js').then(m => { const canvas = document.createElement('canvas'); canvas.className = 'wd-gl'; canvas.setAttribute('aria-hidden', 'true'); stage.prepend(canvas);
+  canvas.addEventListener('webglcontextlost', () => { root.classList.add('wd-lost'); });
+  return m.createWorld({ canvas, coarse, reduced, pixel: +params.get('px') || 0, hourOf: () => (sky ? m.hourFor(light.sun) : null), rain: () => (sky ? light.rain : 0) }); }).then(w => { world = w; w.onframe = follow; if (params.has('debug')) window.__world = w; return w; })
+  .catch(e => { console.error(e); const u = new URL(location.href); if (!u.searchParams.has('flat')) { u.searchParams.set('flat', ''); location.replace(u); } return new Promise(() => {}); }) : Promise.resolve(null);
+function follow() { // put each marker where its thing is on the screen, this frame
+  const r = rooms[cur]; if (!r.dots || !world.room || world.room.id !== r.id) return; const w = stage.clientWidth, h = stage.clientHeight, feet = world.rig.s.walk;
+  r.dots.forEach((d, i) => { const a = world.room.meta.anchors[i]; if (!a) return void (d.style.visibility = 'hidden'); const q = world.project(a.at), on = q.ok && q.x > -30 && q.y > -30 && q.x < w + 30 && q.y < h + 30 && (!feet || q.d < 7); d.style.visibility = on ? '' : 'hidden'; if (!on) return;
+    d.style.transform = `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,0)`; d.classList.toggle('flip', q.x > w * .78); });
+}
+if (D3) { const pts = new Map(); let p = null, pinch = 0;
+  stage.addEventListener('pointerdown', e => { if (!entered || e.target.closest('button')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); stage.setPointerCapture(e.pointerId); if (pts.size === 1) p = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }; else { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); if (p) p.moved = 99; } });
+  stage.addEventListener('pointermove', e => {
+    if (world && fine_) world.rig.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+    if (!pts.has(e.pointerId)) { if (world && fine_ && entered) stage.classList.toggle('hit', !e.target.closest('button') && !!world.pick(e.clientX, e.clientY)); return; }
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch && d) world.rig.zoom(pinch / d); pinch = d; return; }
+    if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy);
+    if (p.moved > 4) { stage.classList.add('drag'); if (p.moved > 60) root.classList.add('wd-dragged'); world.rig.drag(dx, dy, stage.clientWidth); }
+  });
+  const lift = e => { pts.delete(e.pointerId); if (!p || e.pointerId !== p.id) return; const tap = p.moved < 6 && e.type === 'pointerup'; p = null; stage.classList.remove('drag'); if (!tap) return;
+    const hit = world.pick(e.clientX, e.clientY); if (hit) return void press(hit);
+    if (root.classList.contains('wd-carded')) return closeCard(); if (world.rig.s.walk) { const to = world.floor(e.clientX, e.clientY); if (to) world.rig.goto(to); } };
+  stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
+  stage.addEventListener('wheel', e => { e.preventDefault(); if (entered) world?.rig.zoom(Math.exp(clamp(e.deltaY, -120, 120) * .0011)); }, { passive: false });
+}
+const fine_ = matchMedia('(hover: hover) and (pointer: fine)').matches;
+function press(hit) { // something in the room itself was clicked: the TV, or a screen on the lights
+  const r = rooms[cur]; if (hit.name === 'tv' && r.tvs[0]) return openCinema(r.tvs[0]);
+  if (hit.name.startsWith('panel')) openAdvert(+hit.name.slice(5));
+}
+function openAdvert(k) { const r = rooms[cur], a = r.board.ads[world.room.shows?.(k) ?? 0], b = $(`[data-panel="${k}"]`, r.el); if (a.video) return openCinema({ v: document.createElement('video'), b, video: a.video, poster: a.poster }); openCard({ k: a.k || '', t: a.t || '', p: a.p || '', link: a.link, photo: a.img ? [a.img, a.t || 'Advert'] : null }, b); }
+
+/* ---------- on foot: down from the bird's-eye view to eye level, to walk round the room */
+const walkBtn = $('[data-walk]');
+function walk(on) { if (!D3 || !world?.room) return; closeCard(); world.rig.walk(on); root.classList.toggle('wd-walking', world.rig.s.walk); walkBtn.setAttribute('aria-pressed', String(world.rig.s.walk)); $('b', walkBtn).textContent = world.rig.s.walk ? 'Step back' : 'Step inside'; $('[data-hint]').textContent = world.rig.s.walk ? (coarse ? 'Tap the floor to walk · Drag to look' : 'W A S D to walk · Drag to look') : 'Drag to look around'; }
+walkBtn.addEventListener('click', () => walk(!world?.rig.s.walk));
+const STEPS = { w: 'f', s: 'b', a: 'l', d: 'r', q: 'tl', e: 'tr', arrowup: 'f', arrowdown: 'b', arrowleft: 'tl', arrowright: 'tr', shift: 'run' };
+if (D3) { addEventListener('keyup', e => { const k = STEPS[e.key.toLowerCase()]; if (k) world?.rig.s.keys.delete(k); }); addEventListener('blur', () => world?.rig.s.keys.clear()); }
 
 /* ---------- walking between rooms */
 const wrap = i => (i + rooms.length) % rooms.length;
@@ -263,7 +316,9 @@ function label() {
 }
 function show(i, dir) {
   i = wrap(i); if (i === cur && rooms[cur].el.classList.contains('on')) return;
-  closeCard(); const from = rooms[cur], to = rooms[i]; if (dir == null) dir = i > cur ? 1 : -1; cur = i;
+  closeCard(); const from = rooms[cur], to = rooms[i]; if (dir == null) dir = i > cur ? 1 : -1;
+  if (D3) return go3d(from, to, i, dir);
+  cur = i;
   warm(to); paint(to); load(to).then(() => load(rooms[wrap(i + 1)])); load(rooms[wrap(i - 1)]);
   to.c.x = to.focus[0] / 100; to.c.y = to.focus[1] / 100; place(to);
   from.el.classList.remove('on'); from.el.inert = true; to.el.classList.add('on'); to.el.inert = !entered; screens(from, false); screens(to, entered); board(from, false); board(to, entered);
@@ -275,10 +330,17 @@ function show(i, dir) {
   } else { from.el.getAnimations().forEach(a => a.cancel()); to.el.getAnimations().forEach(a => a.cancel()); }
   label(); if (entered) history.replaceState(null, '', '#' + to.id);
 }
+let going = 0;
+async function go3d(from, to, i, dir) { // the room you are in stays up until the next one is ready to walk into
+  const id = ++going; from.el.inert = true; root.classList.add('wd-loading'); $('[data-wait]').textContent = `${to.loc === from.loc ? 'Entering' : 'Travelling to'} ${to.loc === from.loc ? to.name : to.loc.place === 'In the air' ? to.loc.name : to.loc.place}`; const slowly = setTimeout(() => id === going && root.classList.add('wd-slow'), 350);
+  await load(to); if (id !== going) return; clearTimeout(slowly); if (!to.ready) { root.classList.remove('wd-loading', 'wd-slow'); from.el.inert = false; return; }
+  from.el.classList.remove('on'); walk(false); await world.show(to, dir); cur = i; to.el.classList.add('on'); to.el.inert = !entered; root.classList.remove('wd-loading', 'wd-slow'); warm(to); label(); world.play(entered); if (entered) history.replaceState(null, '', '#' + to.id);
+  setTimeout(() => { if (id === going) load(rooms[side(1)]).then(() => id === going && !coarse && load(rooms[side(-1)])); }, 1500);
+}
 prevBtn.addEventListener('click', () => show(side(-1), -1)); nextBtn.addEventListener('click', () => show(side(1), 1));
 
 /* ---------- Explore: the list of rooms, over the blurred room */
-function openMenu() { closeCard(); root.classList.add('wd-exploring'); explore.setAttribute('aria-expanded', 'true'); menu.inert = false; places.inert = false; rooms[cur].el.inert = true; }
+function openMenu() { closeCard(); world?.rig.s.keys.clear(); root.classList.add('wd-exploring'); explore.setAttribute('aria-expanded', 'true'); menu.inert = false; places.inert = false; rooms[cur].el.inert = true; }
 function closeMenu(refocus) { if (!root.classList.contains('wd-exploring')) return; root.classList.remove('wd-exploring'); explore.setAttribute('aria-expanded', 'false'); menu.inert = true; places.inert = true; rooms[cur].el.inert = false; if (refocus) explore.focus({ preventScroll: true }); }
 explore.addEventListener('click', () => (root.classList.contains('wd-exploring') ? closeMenu() : openMenu()));
 shade.addEventListener('click', () => closeMenu());
@@ -289,10 +351,10 @@ const cinema = $('[data-cinema]'), cinemaV = $('[data-cinema-video]'); let cinem
 function openCinema(t) {
   closeCard(); cinemaOf = t; t.v.pause(); board(rooms[cur], false); cinemaV.src = `../video/${t.video}`; cinemaV.poster = `../video/${t.poster}`;
   const at = t.v.currentTime || 0; cinemaV.addEventListener('loadedmetadata', () => { try { cinemaV.currentTime = at; } catch {} }, { once: true });
-  cinema.hidden = false; cinema.getBoundingClientRect(); root.classList.add('wd-watching'); cinemaV.play().catch(() => {}); $('[data-cinema-close]').focus({ preventScroll: true });
+  cinema.hidden = false; cinema.getBoundingClientRect(); root.classList.add('wd-watching'); world?.pause(true); world?.play(false); cinemaV.play().catch(() => {}); $('[data-cinema-close]').focus({ preventScroll: true });
 }
 function closeCinema() {
-  if (!cinemaOf) return; const t = cinemaOf; cinemaOf = null; root.classList.remove('wd-watching'); cinemaV.pause();
+  if (!cinemaOf) return; const t = cinemaOf; cinemaOf = null; world?.pause(false); if (D3) world?.play(true); root.classList.remove('wd-watching'); cinemaV.pause();
   try { if (t.v.getAttribute('src')) t.v.currentTime = cinemaV.currentTime; } catch {}
   cinemaV.removeAttribute('src'); cinemaV.load(); cinema.hidden = true; if (rooms[cur].tvs.includes(t)) screens(rooms[cur], true); board(rooms[cur], true); t.b.focus({ preventScroll: true });
 }
@@ -342,7 +404,7 @@ async function openCard(t, btn) {
   card.classList.toggle('tall', !!tall); card.classList.toggle('wide', !!dim && !tall); card.scrollTop = 0;
   $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open')); btn.classList.add('open'); opener = btn;
   card.hidden = false; card.getBoundingClientRect(); root.classList.add('wd-carded'); card.focus({ preventScroll: true });
-  card.classList.toggle('modelled', !!t.model);
+  card.classList.toggle('modelled', !!t.model); if (D3) { const j = rooms[cur].things.indexOf(t); world.focus(j < 0 ? null : j); world.dim(t.model ? .35 : 0); }
   if (t.model) {
     const box = $('[data-model]', stand); box.setAttribute('aria-label', t.model[1]); stand.hidden = false; stand.getBoundingClientRect(); root.classList.add('wd-showing');
     ballJs().then(m => m.mountModel(box, `../models/${t.model[0]}`, reduced)).then(u => { if (id === asked) unmount = u; else u(); }).catch(() => box.classList.add('failed'));
@@ -350,12 +412,13 @@ async function openCard(t, btn) {
 }
 function closeCard(refocus) {
   asked++;
-  if (!root.classList.contains('wd-carded')) return; root.classList.remove('wd-carded'); $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open'));
+  if (!root.classList.contains('wd-carded')) return; world?.focus(null); world?.dim(0); root.classList.remove('wd-carded'); $$('.wd-dot.open, .wd-panel.open').forEach(d => d.classList.remove('open'));
   endShow(); setTimeout(() => { if (!root.classList.contains('wd-carded')) card.hidden = true; }, reduced ? 0 : 500);
   if (refocus && opener) opener.focus({ preventScroll: true }); opener = null;
 }
 stage.addEventListener('click', e => {
   const sb = e.target.closest('.wd-screen'); if (sb) return openCinema(rooms[cur].tvs[+sb.dataset.screen]);
+  if (D3) { const k = e.target.closest('.wd-key'); if (k) return k.dataset.screen ? openCinema(rooms[cur].tvs[+k.dataset.screen]) : openAdvert(+k.dataset.panel); }
   const pb = e.target.closest('.wd-panel'); if (pb) { // a screen on the board: its advert opens as a card, or plays if it is a film
     const w = rooms[cur].wall, a = w.ads[w.panels[+pb.dataset.panel].shows];
     if (a.video) return openCinema({ v: document.createElement('video'), b: pb, video: a.video, poster: a.poster });
@@ -372,6 +435,7 @@ addEventListener('keydown', e => {
   if (!entered || e.metaKey || e.ctrlKey || e.altKey) return;
   if (root.classList.contains('wd-gaming')) return;
   if (cinemaOf) { if (e.key === 'Escape') closeCinema(); return; }
+  if (world?.rig.s.walk && !root.classList.contains('wd-exploring')) { const k = STEPS[e.key.toLowerCase()]; if (k) { e.preventDefault(); closeCard(); world.rig.s.keys.add(k); return; } if (e.key === 'Escape' && !root.classList.contains('wd-carded')) return walk(false); }
   if (e.key === 'Escape') { if (root.classList.contains('wd-exploring')) closeMenu(true); else closeCard(true); } else if (root.classList.contains('wd-exploring')) return; else if (e.key === 'ArrowLeft') show(side(-1), -1); else if (e.key === 'ArrowRight') show(side(1), 1);;
 });
 
@@ -379,6 +443,7 @@ addEventListener('keydown', e => {
 function go() {
   if (entered) return; entered = true; root.classList.add('wd-in');
   rooms[cur].el.inert = false; history.replaceState(null, '', '#' + rooms[cur].id); screens(rooms[cur], true); board(rooms[cur], true);
+  if (D3) { world.play(true); setTimeout(() => { if (!going) load(rooms[side(1)]); }, 2500); return; }
   load(rooms[wrap(cur + 1)]); load(rooms[wrap(cur - 1)]);
 }
 
@@ -386,5 +451,5 @@ fit();
 { // start in the room the address names (#casino), or in the place it names (/miami), or at the beginning
   const byRoom = rooms.findIndex(r => r.id === location.hash.slice(1)), byPlace = rooms.findIndex(r => r.loc.id === location.pathname.split('/').filter(Boolean).pop());
   const start = byRoom >= 0 ? byRoom : Math.max(0, byPlace); cur = start; const r = rooms[start];
-  r.el.classList.add('on'); label(); warm(r);
-  setLight(); settled = true; load(r).then(() => { go(); if (params.get('game')) openGame(params.get('game')); }); }   // ?game=blackjack opens a table straight away, for testing
+  r.el.classList.add('on'); label(); warm(r); if (D3) { root.classList.add('wd-loading', 'wd-first'); $('[data-wait]').textContent = `Entering ${r.loc.name.toLowerCase()}`; }
+  setLight(); settled = true; load(r).then(() => D3 && world.show(r, 1, true)).then(() => { root.classList.remove('wd-loading'); go(); if (params.get('game')) openGame(params.get('game')); }); }   // ?game=blackjack opens a table straight away, for testing
