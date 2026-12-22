@@ -145,6 +145,10 @@ def cab(M, tone='#08090b'):
     return o
 def mesh_keep(ob):
     dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); ob.modifiers.clear(); ob.data = me; boxuv(ob); [setattr(p, 'use_smooth', True) for p in me.polygons]; return ob
+def noglass(o):
+    """The lamp's thin panes break up when the model is lightened, and the glowing globe inside does the job without them."""
+    bm = bmesh.new(); bm.from_mesh(o.data); g = {i for i, m in enumerate(o.data.materials) if m and 'glass' in m.name.lower()}
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in g], context='FACES'); bm.to_mesh(o.data); bm.free(); return o
 def eros(M, x, y):
     br = mat('erosb', '#3d3a34', .38, .75); al = mat('erosa', '#8f938f', .34, .8); st = mat('stone', tex='stone', rough=.85, scale=3.2)
     for i in range(6): r = 4.9 - i * .46; lathe('step', [(0, .0), (r, 0), (r, .17), (0, .17)], (x, y, .12 + i * .17), mat('stepst', tex='paving', rough=.5, scale=2.0), 8, (0, 0, pi / 8)).data.set_sharp_from_angle(angle=.3)
@@ -231,7 +235,7 @@ def build(M):
     gx, gy = 1.9, -8.6; [tube('gst', [(gx, gy + .12, z), (gx + dx, gy + dy, z + .42)], .012, M['iron']) for dx, dy in ((-.12, .1), (.12, .1))]; g = bring('guitar', height=1.02, loc=(0, 0, 0), maxf=14000); g.matrix_world = Matrix.Translation((gx, gy, z + .06)) @ Matrix.Rotation(.12, 4, 'Z') @ Matrix.Rotation(-.2, 4, 'X'); bpy.context.view_layer.update(); bring('amp', height=.42, loc=(gx + .95, gy + .25, z), rot=-.35, maxf=8000)
     gcase(M, gx + .1, gy - .75, z, .25); st_ = [tube('mst', [(gx - .55, gy - .1, z + .02), (gx - .55, gy - .1, z + 1.45)], .011, M['chrome']), cyl('msb', .15, .02, (gx - .55, gy - .1, z), M['iron']), tube('msc', [(gx - .55, gy - .1, z + 1.45), (gx - .4, gy - .12, z + 1.55)], .008, M['chrome']), lathe('msm', [(.012, 0), (.018, .1), (.026, .12), (.026, .15), (0, .175)], (gx - .4, gy - .12, z + 1.52), M['blackp'], 20, (0, .9, 0))]; spot('busk', (gx - 1.0, gy - 2.4, 5.2), (gx, gy, .3), 150, '#ffe0b4', 40); solid(gx - .7, gy - 1.1, gx + 1.2, gy + .5)
     # lamps down the streets, and signals at the crossing
-    for x, y in ((-13.8, 9), (-13.8, 24), (4.4, 38), (-6.6, 48), (4.4, 58), (-6.6, 70), (12.5, 14.5), (30, 12.6), (14, -7.8), (-1.5, -4.0), (-24, -5.4), (30, -8)): l = bring('street_lamp_01', height=4.6, loc=(x, y, z), maxf=2600); point('sl', (x, y, 4.55), 130, '#ffcf92', .16); lathe('slg', spline([(0, 0), (.1, .04), (.13, .2), (.0, .32)], 3), (x, y, 4.0), mat('globe2', '#000000', 1, emit='#ffdca8', power=8), 12, kind='E')
+    for x, y in ((-13.8, 9), (-13.8, 24), (4.4, 38), (-6.6, 48), (4.4, 58), (-6.6, 70), (12.5, 14.5), (30, 12.6), (14, -7.8), (-1.5, -4.0), (-24, -5.4), (30, -8)): l = noglass(bring('street_lamp_01', height=4.6, loc=(x, y, z), maxf=2600)); point('sl', (x, y, 4.55), 130, '#ffcf92', .16); lathe('slg', spline([(0, 0), (.1, .04), (.13, .2), (.0, .32)], 3), (x, y, 4.0), mat('globe2', '#000000', 1, emit='#ffdca8', power=8), 12, kind='E')
     for x, y, a in ((4.6, 27, 0), (-12.8, 29, 0), (-1.2, -3.6, pi)): o = [cyl('tlp', .055, 3.1, (0, 0, 0), M['iron']), box('tlb', (.32, .22, .95), (0, -.05, 2.5), M['blackp'], .03, kind='V')] + [cyl('tll', .09, .02, (0, -.165, 2.68 + i * .29), mat('tl' + c, '#000000', 1, emit=c, power=9) if i == 2 else mat('tloff' + c, c, .4), 20, (pi / 2, 0, 0), kind='E' if i == 2 else 'V') for i, c in enumerate(('#0f5a34', '#6a4a10', '#ff2a1a'))]; move(o, (x, y, z), a)
     [cyl('bol', .06, .95, (x, y, z), M['iron'], 16) for x, y in [(-12.6 + i * 1.8, -3.3) for i in range(4)] + [(8 + i * 1.9, -4.4 - i * .55) for i in range(4)]]
     # light on the stone: a warm wash up the fronts

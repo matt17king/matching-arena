@@ -106,7 +106,7 @@ function setAd(w, pn, idx, how, whole, delay = 0) {
 const WAYS = ['rise', 'slide', 'drop', 'fold', 'fade'];
 function boardTick(w) {
   if (!w.on) return;
-  const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (!w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
+  const free = () => { for (let k = 0; k < w.ads.length; k++) { w.next = (w.next + 1) % w.ads.length; if (w.imgs[w.next].naturalWidth && !w.panels.some(p => p.ad === w.next)) return w.next; } return w.next; };
   w.step++;
   if (w.took >= 0) {   // a takeover is up: break it back into separate adverts, one panel after another
     w.took = -1; w.panels.forEach((p, k) => setAd(w, p, free(), 'rise', false, k * 0.14));
@@ -122,7 +122,8 @@ function boardTick(w) {
 // only the room on screen runs its board; with reduced motion it shows one advert per panel and stays put
 function board(r, on) {
   const w = r.wall; if (!w) return;
-  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => { w.panels.forEach(p => (p.dirty = true)); kick(w); }; im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
+  // a screen still waiting for its advert shows whichever is ready
+  if (on && !w.filled) { w.filled = true; w.imgs.forEach((im, i) => { im.decoding = 'async'; im.onload = () => { w.panels.forEach(p => (p.dirty = true)); const dark = !w.panels.some(p => p.ad === i) && w.panels.find(p => p.cur && !p.cur.whole && !w.imgs[p.cur.idx].naturalWidth); if (dark) setAd(w, dark, i); else kick(w); }; im.src = w.ads[i].img ? `../photos/${w.ads[i].img}` : `../video/${w.ads[i].poster}`; });
     w.panels.forEach((p, k) => setAd(w, p, k % w.ads.length)); w.next = w.panels.length - 1; sizeBoard(w); }
   clearTimeout(w.timer); w.on = on && !reduced; if (w.on) w.timer = setTimeout(() => boardTick(w), 2600);
 }

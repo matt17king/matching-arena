@@ -17,6 +17,6 @@ const { EXTTextureWebP } = await get('@gltf-transform/extensions'); doc.createEx
 await doc.transform(F.weld(), F.reorder({ encoder: MeshoptEncoder }), F.quantize({ quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 13, quantizeGeneric: 12 }));
 const { EXTMeshoptCompression } = await get('@gltf-transform/extensions'); doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
 fs.mkdirSync(dst, { recursive: true }); await io.write(path.join(dst, name + '.glb'), doc);
-await sharp(path.join(src, 'light.png')).webp({ quality: 88, effort: 6, smartSubsample: true }).toFile(path.join(dst, name + '.webp')); fs.copyFileSync(path.join(src, 'room.json'), path.join(dst, name + '.json'));
+await sharp(path.join(src, 'light.png')).webp({ quality: 93, effort: 6, smartSubsample: true }).toFile(path.join(dst, name + '.webp')); fs.copyFileSync(path.join(src, 'room.json'), path.join(dst, name + '.json'));
 const tex = doc.getRoot().listTextures().reduce((n, t) => n + t.getImage().byteLength, 0);
 console.log(name, 'textures', (tex / 1e6).toFixed(1) + 'MB', 'whole', (fs.statSync(path.join(dst, name + '.glb')).size / 1e6).toFixed(1) + 'MB', 'light', (fs.statSync(path.join(dst, name + '.webp')).size / 1e3 | 0) + 'KB');
