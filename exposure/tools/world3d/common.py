@@ -220,3 +220,67 @@ def rail(M, pts, h=1.0, m='chrome', every=1.2, glass=True, r=.02):
         for i in range(n + (b == P[-1])): q = a.lerp(b, i / n); cyl('post', .018, h, tuple(q), M[m], 12, bevel=.002)
         if glass: c = (a + b) / 2; plane('bal', (L - .06, h - .14), (c.x, c.y, h / 2 + .01), M['glass'], (pi / 2, 0, math.atan2(b.y - a.y, b.x - a.x)), kind='G')
     tube('handrail', [(p.x, p.y, h) for p in P], r, M[m], 12)
+def slats(M, length, height, loc, rot, m='walnut', pitch=.09, w=.052, t=.035, skip=()):
+    """A wall of upright battens over black, facing local -Y."""
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap'); n = int(length / pitch); K = 12; sc = 1.6
+    for i in range(n):
+        x = -length / 2 + (i + .5) * length / n
+        for z0, z1 in [(0, height)] if not any(a <= x <= b for a, _, b, _ in skip) else [(c1, height) for a, _, b, c1 in skip if a <= x <= b]:
+            P = [(x - w / 2, t), (x - w / 2, 0), (x + w / 2, 0), (x + w / 2, t)]; g = [[bm.verts.new((px, py, z0 + (z1 - z0) * k / K)) for px, py in P] for k in range(K + 1)]; off = (i * .37) % 1
+            for k in range(K):
+                for j in range(3):
+                    f = bm.faces.new((g[k][j], g[k][j + 1], g[k + 1][j + 1], g[k + 1][j]))
+                    for l, (a, b) in zip(f.loops, ((j, k), (j + 1, k), (j + 1, k + 1), (j, k + 1))): l[uv].uv = (off + a * .05 / sc, b * (height / K) / sc + off * 3)
+    ob = obj(f'slats', bm, M[m], 'V', False); ob.location = loc; ob.rotation_euler = (0, 0, rot); bk = [(-length / 2, 0, length / 2, height)]; o = []
+    for a, z0, b, z1 in skip: bk = [(-length / 2, 0, a, height), (b, 0, length / 2, height), (a, z1, b, height)]
+    for a, z0, b, z1 in bk: o.append(box('slatb', (b - a, .08, z1 - z0), ((a + b) / 2, t + .04, z0), mat('slatback', '#120d0a', .8), 0))
+    move(o, loc, rot); return ob
+def shoerow(M, key, x, y, z, rot, color=None, maxf=900, w=.29, gap=.055):
+    """A pair, side by side, toes the same way."""
+    if key in ('aj1', 'fila'): o = bring(key, width=.33, loc=(x, y, z), rot=rot, maxf=maxf * 2, name=key); [recolor(o, color, name=key + str(color)) if color else None]; return [o]
+    r = []
+    for s in (-1, 1): d = Matrix.Rotation(rot, 3, 'Z') @ Vector((s * gap, 0, 0)); o = bring(key, width=w, loc=(x + d.x, y + d.y, z), rot=rot, maxf=maxf, name=key); r.append(o); [recolor(o, color, name=key + str(color)) if color else None]
+    return r
+def net(name='net_mesh', color=(16, 18, 20), cells=8, line=5):
+    """Wire mesh: a picture of the wires, see-through between them. One tile is .4 m."""
+    if name in MATS: return MATS[name]
+    os.makedirs(f'{S}/art', exist_ok=True); im = Image.new('RGBA', (256, 256), (*color, 0)); d = ImageDraw.Draw(im); st = 256 // cells
+    for i in range(cells): d.rectangle([i * st, 0, i * st + line, 255], fill=(*color, 255)); d.rectangle([0, i * st, 255, i * st + line], fill=(*color, 255))
+    p = f'{S}/art/{name}.png'; im.save(p); m = mat(name, image=p, rough=.5, two=True, scale=.4); nt = m.node_tree; t = next(x for x in nt.nodes if x.type == 'TEX_IMAGE'); nt.links.new(t.outputs[1], nt.nodes['Principled BSDF'].inputs['Alpha']); return m
+def fence(M, a, b, h0, h1, kind, post=True, n=None, pm='blackp'):
+    """One stretch of court wall from a to b: glass or mesh between posts."""
+    A, B = Vector((*a, 0)), Vector((*b, 0)); L = (B - A).length; n = n or max(1, round(L / 2)); r = math.atan2((B - A).y, (B - A).x)
+    if post:
+        for i in range(n + 1): q = A.lerp(B, i / n); box('cpost', (.06, .06, h1), (q.x, q.y, 0), M[pm], .004, rot=(0, 0, r), kind='V')
+    for i in range(n):
+        c = A.lerp(B, (i + .5) / n)
+        if kind == 'glass': plane('cglass', (L / n - .06, h1 - h0), (c.x, c.y, (h0 + h1) / 2), M['glass'], (pi / 2, 0, r), kind='G')
+        else: plane('cnet', (L / n - .04, h1 - h0), (c.x, c.y, (h0 + h1) / 2), net(), (pi / 2, 0, r), kind='V', cuts=1)
+    for z in (h0, h1): box('crail', (L, .045, .045), ((A.x + B.x) / 2, (A.y + B.y) / 2, z - .02), M[pm], .003, rot=(0, 0, r), kind='V')
+def lanyard(M, loc, rot, tone, badge, flat=True, s=1):
+    """A race pass: a loop of ribbon with a card on the end, lying flat or hanging."""
+    m = mat('lan' + tone, tone, .7, two=True); P = [(.02, 0), (.05, .09), (.075, .19), (.05, .27), (0, .295), (-.05, .27), (-.075, .19), (-.05, .09), (-.02, 0)]; P = spline(P, 5); bm = bmesh.new(); g = []
+    for i, p in enumerate(P):
+        a, b = P[max(i - 1, 0)], P[min(i + 1, len(P) - 1)]; d = Vector((b[0] - a[0], b[1] - a[1])).normalized(); n = Vector((-d.y, d.x)) * .008; z = .003 + .004 * abs(sin(i * .5)); g.append((bm.verts.new((p[0] - n.x, p[1] - n.y, z)), bm.verts.new((p[0] + n.x, p[1] + n.y, z))))
+    for a, b in zip(g, g[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
+    o = [obj('lan', bm, m), box('clip', (.014, .03, .006), (0, -.012, 0), M['chrome'], .002, kind='V'), box('pass', (.085, .125, .003), (0, -.09, .002), M['blackp'], .001, 1, kind='V'), plane('passf', (.083, .123), (0, -.09, .0056), picmat('pass' + badge, art('pass' + badge, 500, 740, lambda im, d: (d.rectangle([0, 0, 500, 190], fill=tone), say(d, (250, 95), 'RACE', 100, '#ffffff', FX), say(d, (250, 330), badge, 74 if len(badge) < 8 else 58, '#14151a', FX), say(d, (250, 440), 'WEEKEND', 54, '#14151a'), d.rectangle([60, 540, 440, 640], fill='#14151a')), '#f3f1ec'), .3), kind='V', fit=True)]
+    T_ = Matrix.Translation(loc) @ (Matrix.Rotation(rot, 4, 'Z') if flat else Matrix.Rotation(rot, 4, 'Z') @ Matrix.Rotation(pi / 2, 4, 'X')) @ Matrix.Scale(s, 4)
+    bpy.context.view_layer.update()
+    for q in o: q.matrix_world = T_ @ q.matrix_world
+    bpy.context.view_layer.update(); return o
+def rackets(M, loc, rot, tone='#d8dbe0', face='#15171b', name='p'):
+    """A padel bat: a thick round face with holes, a frame and a gripped handle, lying flat."""
+    im = art('bat' + name, 512, 512, lambda i, d: [d.ellipse([256 + x * 44 - 11, 256 + y * 44 - 11, 256 + x * 44 + 11, 256 + y * 44 + 11], fill='#050506') for x in range(-3, 4) for y in range(-3, 4) if x * x + y * y < 12] + [d.arc([30, 30, 482, 482], 200, 340, fill=tone, width=26)], face)
+    o = [lathe('bat', [(0, 0), (.112, 0), (.125, .006), (.128, .019), (.125, .032), (.112, .038), (0, .038)], (0, 0, 0), mat('batf' + name, tone, .3), 48), plane('batp', (.226, .226), (0, 0, .0385), picmat('bat' + name, im, .35), kind='V', fit=True)]
+    bm = o[1].data; o.append(tube('neck', [(-.07, -.1, .019), (-.018, -.19, .019)], .012, MATS['batf' + name])); o.append(tube('neck', [(.07, -.1, .019), (.018, -.19, .019)], .012, MATS['batf' + name])); o.append(tube('grip', [(0, -.17, .019), (0, -.31, .019)], .0175, M['rubber'], 14)); o.append(cyl('butt', .02, .012, (0, -.318, .019), M['rubber'], 20, (pi / 2, 0, 0)))
+    # the picture is square: trim it to the round of the bat
+    b = bmesh.new(); b.from_mesh(bm); bmesh.ops.subdivide_edges(b, edges=b.edges[:], cuts=22, use_grid_fill=True)
+    for v in b.verts:
+        r = max(abs(v.co.x), abs(v.co.y)); d = v.co.length
+        if d > 1e-6: v.co *= r / d
+    uv = b.loops.layers.uv.active
+    for f in b.faces:
+        for l in f.loops: l[uv].uv = (l.vert.co.x / .226 + .5, l.vert.co.y / .226 + .5)
+    b.to_mesh(bm); b.free(); move(o, loc, rot); return o
+def ball(M, loc, r=.033, tone='#d3e03a'): return lathe('tball', [(r * sin(i * pi / 14), r - r * cos(i * pi / 14)) for i in range(15)], loc, mat('tball', tone, .95), 24)
+def bottle(M, loc, tone='#d9e6ea', h=.24, r=.033, cap='#c7d93a'): return [lathe('bottle', [(0, 0), (r, 0), (r, h * .72), (r * .55, h * .86), (r * .5, h * .9), (0, h * .9)], loc, mat('bot' + tone, tone, .2), 28), cyl('cap', r * .58, h * .12, (loc[0], loc[1], loc[2] + h * .88), mat('cap' + cap, cap, .4), 24)]
