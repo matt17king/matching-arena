@@ -231,6 +231,18 @@ def recolor(ob, color=None, rough=None, metal=None, match=None, plain=False, nam
                     b.inputs[nm].default_value = v
         ob.data.materials[i] = c
     return ob
+def fullnormal(ob):
+    """Some models leave out the third part of the bump picture, which turns every surface inside out. Work it out from the other two."""
+    import numpy as np
+    for m in ob.data.materials:
+        for n in m.node_tree.nodes:
+            if n.type == 'NORMAL_MAP' and n.inputs['Color'].is_linked:
+                t = n.inputs['Color'].links[0].from_node; im = getattr(t, 'image', None)
+                if not im or im.get('full'): continue
+                a = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a); a = a.reshape(-1, 4)
+                if a[:, 2].mean() < .2: q = a[:, :2] * 2 - 1; a[:, 2] = np.sqrt(np.clip(1 - (q ** 2).sum(1), 0, 1)) * .5 + .5; im.pixels.foreach_set(a.ravel()); im.update(); im.pack()
+                im['full'] = 1
+    return ob
 def join(obs, name=None):
     obs = [o for o in obs if o]; 
     if len(obs) > 1:

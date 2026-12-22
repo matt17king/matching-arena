@@ -43,7 +43,7 @@ def build(M):
     bx0, by0 = tx - .38, ty + .3; box('bplinth', (.4, .4, .05), (bx0, by0, tz), M['blackp'], .004, kind='V')
     for a in range(4): q = plane('case', (.38, .4), (bx0 + .19 * cos(a * pi / 2), by0 + .19 * sin(a * pi / 2), tz + .25), M['glass'], (pi / 2, 0, a * pi / 2 + pi / 2), kind='G')
     plane('case', (.38, .38), (bx0, by0, tz + .45), M['glass'], kind='G'); cyl('bring', .06, .03, (bx0, by0, tz + .05), M['gold'], 32)
-    b = bring(os.environ['MODELS'] + '/trionda.glb', height=.22, loc=(bx0, by0, tz + .072)); recolor(b, rough=.38, metal=0); group([b], 'ball', (bx0, by0, tz + .182), kind='spin', speed=.35); spot('ballspot', (tx - .3, ty + .1, H - .2), (bx0, by0, tz + .1), 60, angle=16, blend=.5)
+    b = bring(os.environ['MODELS'] + '/trionda.glb', height=.22, loc=(bx0, by0, tz + .072)); recolor(b, rough=.38, metal=0); fullnormal(b); group([b], 'ball', (bx0, by0, tz + .182), kind='spin', speed=.35); spot('ballspot', (tx - .3, ty + .1, H - .2), (bx0, by0, tz + .1), 60, angle=16, blend=.5)
     z = books(M, (tx + .1, ty - .3, tz), 2, .35, 12, .27, .34); books(M, (tx + .38, ty + .3, tz), 3, -.4, 14, .26, .32); sculpture(M, (tx + .02, ty + .42, tz), .26, 'char'); bring('wooden_bowl_01', width=.3, loc=(tx + .5, ty - .25, tz), rot=1)
     lathe('tumbler', [(0, 0), (.036, 0), (.04, .004), (.042, .085), (.039, .085), (.036, .012), (0, .01)], (tx - .35, ty - .5, tz), M['glass'], 32, kind='G'); cyl('whisky', .036, .03, (tx - .35, ty - .5, tz + .011), mat('whisky', '#8a3d08', .05, alpha=.8), 28, kind='G')
     # the light: brass branches with a lit tip at each end
@@ -64,4 +64,4 @@ def build(M):
     downlights(M, [(-3, -2.8), (0, -3.2), (3, -2.8), (3.4, 3.2), (3.4, -1.0)])
     sky(elev=15, turn=-34, strength=6.5, sun=17, suncolor='#ffdcb4', hor='#ffdcc0', zen='#9dbbe2')
     anchor('The match ball', (bx0, by0, tz + .2), (cx + 1.25, cy - .95, 1.25)); anchor('Play music', (sx - .15, yL - .4, 1.62), (X - 1.9, yL - 1.5, 1.6)); anchor('On the coffee table', (tx + .1, ty - .3, tz + z + .03), (cx - 1.0, cy - 1.9, 1.4))
-    META['hero'] = dict(eye=[-3.9, -3.7, 1.85], look=[1.6, 1.3, .95]); META['exposure'] = 1.0; META['probe'] = [cx + 1.1, cy - .6, 1.5]; META['mirror'] = .55
+    META['hero'] = dict(eye=[-3.9, -3.7, 1.85], look=[1.6, 1.3, .95]); META['exposure'] = 1.22; META['probe'] = [cx + 1.1, cy - .6, 1.5]; META['mirror'] = .55

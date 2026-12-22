@@ -39,10 +39,10 @@ def run(room, sc, T, args):
     from PIL import Image
     Image.fromarray((np.clip(c[::-1], 0, 1) * 255 + .5).astype('uint8')).save(out + '/light.png'); print('LIGHT mean %.3f p99 %.2f max %.1f' % (px[..., :3].mean(), np.percentile(px[..., :3], 99), px[..., :3].max()))
     # ---- detailed things. A leaf is a see-through sheet and its corners are the see-through part, so for this it is made evenly thin instead
-    thin = {}
+    thin, thinc = {}, {}
     for m in bpy.data.materials:
         b = m.node_tree and m.node_tree.nodes.get('Principled BSDF')
-        if b and b.inputs['Alpha'].is_linked: thin[m.name] = b.inputs['Alpha'].links[0].from_socket; m.node_tree.links.remove(b.inputs['Alpha'].links[0]); b.inputs['Alpha'].default_value = .5
+        if b and b.inputs['Alpha'].is_linked: thin[m.name] = b.inputs['Alpha'].links[0].from_socket; m.node_tree.links.remove(b.inputs['Alpha'].links[0]); b.inputs['Alpha'].default_value = .5; pic = b.inputs['Base Color'].links; thinc[m.name] = pic[0].from_socket if pic else None; [m.node_tree.links.remove(q) for q in list(pic)]; b.inputs['Base Color'].default_value = (.22, .28, .13, 1)   # and one plain colour: the picture is black at its empty corners, and no light can be read off black
     for o in [props] + movers:
         thinv = set(); me = o.data; leafp = [q for q in me.polygons if 'leaf' in o.data.materials[q.material_index].name]; own = None
         if leafp:   # leaves are drawn as one soft crown, but the light must land on each as it really lies
@@ -74,7 +74,7 @@ def run(room, sc, T, args):
             lg = np.log(v.mean(1) + .02); ww = wt * np.exp(-((lg[e[:, 0]] - lg[e[:, 1]]) / (1.1 if k < 3 else .5)) ** 2)[:, None]; s = v * .5; w = np.full((n, 1), .5, 'f4'); np.add.at(s, e[:, 0], v[e[:, 1]] * ww); np.add.at(s, e[:, 1], v[e[:, 0]] * ww); np.add.at(w, e[:, 0], ww); np.add.at(w, e[:, 1], ww); v = s / w
         o.data.color_attributes.remove(o.data.color_attributes['bk']); q = o.data.attributes.new('_LIGHT', 'FLOAT_VECTOR', 'POINT'); q.data.foreach_set('vector', (np.clip(v / VL_MAX, 0, 1) ** (1 / 3)).astype('f4').ravel())
     T('points baked')
-    for n, k in thin.items(): t = bpy.data.materials[n].node_tree; t.links.new(k, t.nodes['Principled BSDF'].inputs['Alpha'])
+    for n, k in thin.items(): t = bpy.data.materials[n].node_tree; t.links.new(k, t.nodes['Principled BSDF'].inputs['Alpha']); thinc.get(n) and t.links.new(thinc[n], t.nodes['Principled BSDF'].inputs['Base Color'])
     for n, v in keep.items(): bpy.data.materials[n].node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = v
     for m in bpy.data.materials:
         if m.node_tree and 'BAKE' in m.node_tree.nodes: m.node_tree.nodes.remove(m.node_tree.nodes['BAKE'])

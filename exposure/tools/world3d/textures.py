@@ -24,13 +24,13 @@ def veins(seed, freq, width, strength=140):
 
 def save(a, name): Image.fromarray(np.clip(a * 255, 0, 255).astype('uint8')).resize((N, N)).save(f'{OUT}/{name}.jpg', quality=93)
 
-def marble(name, base, vein, gold, seed, k, hs=.2):
+def marble(name, base, vein, gold, seed, k, hs=.2, thin=1.):
     c = np.ones((N, N, 3)) * base; cloud = noise(N, 2, seed + 9, 6)[..., None]; c = c * (1 - .13 * k + .2 * k * cloud)
-    big = veins(seed, 2, .010)[..., None]; mid = veins(seed + 20, 3, .006)[..., None]; fine = veins(seed + 40, 6, .0045)[..., None]; halo = veins(seed, 2, .045)[..., None]
-    for m, s, col in ((halo, hs, vein), (big, .85, vein), (mid, .7, vein), (fine, .45, vein), (veins(seed + 60, 2, .007)[..., None], .5, gold)): c = c * (1 - m * s) + np.array(col) * m * s
+    big = veins(seed, 2, .010 * thin)[..., None]; mid = veins(seed + 20, 3, .006 * thin)[..., None]; fine = veins(seed + 40, 6, .0045 * thin)[..., None]; halo = veins(seed, 2, .045)[..., None]
+    for m, s, col in ((halo, hs, vein), (big, .85, vein), (mid, .7, vein), (fine, .45, vein), (veins(seed + 60, 2, .007 * thin)[..., None], .5, gold)): c = c * (1 - m * s) + np.array(col) * m * s
     save(c, name + '_d')
 marble('marble_white', [.93, .925, .915], [.37, .37, .39], [.66, .55, .40], 11, 1)
-marble('marble_black', [.022, .022, .024], [.42, .41, .40], [.34, .26, .17], 77, .8, .015)
+marble('marble_black', [.024, .024, .026], [.30, .295, .29], [.24, .185, .12], 77, .8, .008, .42)
 
 def tint(src, name, mul, gamma=1.0, sat=1.0, size=1024):
     im = np.asarray(Image.open(f'{SRC}/{src}_d.jpg').convert('RGB').resize((size, size)), float) / 255; im = im ** gamma
@@ -45,7 +45,7 @@ tint('laminate_floor_02', 'floor_oak', [.88, .80, .72], 1.15, .9)
 tint('laminate_floor_02', 'floor_dark', [.30, .25, .22], 1.2, .8)
 tint('wood_floor_deck', 'deck_dark', [.24, .26, .28], .8, .12)
 tint('wooden_planks', 'deck_teak', [1.05, .93, .76], .85, .85)
-tint('brown_leather', 'leather_dark', [.30, .29, .30], 1.0, .3)
+tint('brown_leather', 'leather_dark', [.50, .45, .43], 1.0, .34)
 tint('brown_leather', 'leather_tan', [1.75, 1.42, 1.18], 1.0, .72)
 tint('leather_white', 'leather_cream', [1.12, 1.04, .93], .85, .5)
 tint('rough_linen', 'linen_grey', [.78, .72, .66], .95, 0)

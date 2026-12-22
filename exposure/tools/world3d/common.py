@@ -158,6 +158,16 @@ def shirtmesh(M, name, picture, w, loc, rot=(0, 0, 0), flat=.14, sleeves=None):
     ob = bring('tee', width=w, maxf=7000, name=name); co = [v.co for v in ob.data.vertices]; h = max(c.z for c in co); W2 = w / 2; m = picmat(name, picture, .75); m.use_backface_culling = False; ob.data.materials.clear(); ob.data.materials.append(m); uv = ob.data.uv_layers[0] if ob.data.uv_layers else ob.data.uv_layers.new(name='UVMap')
     for p in ob.data.polygons: p.material_index = 0
     for l in ob.data.loops: c = ob.data.vertices[l.vertex_index].co; uv.data[l.index].uv = (c.x / w + .5, c.z / h)
+    # only the front is kept: pressed this flat, the back would come through it
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new(); bm.from_mesh(ob.data); bm.faces.ensure_lookup_table(); tree = BVHTree.FromBMesh(bm); d = Vector((0, 1, 0)); hide = []
+    for f in bm.faces:
+        c = f.calc_center_median(); hit = tree.ray_cast(Vector((c.x, -5, c.z)), d); 
+        if hit[2] != f.index and (hit[0] is None or c.y - hit[0].y > .012): hide.append(f)
+        elif f.normal.y > .25: hide.append(f)
+    bmesh.ops.delete(bm, geom=hide, context='FACES'); lone = [v for v in bm.verts if not v.link_faces]; bmesh.ops.delete(bm, geom=lone, context='VERTS')
+    for _ in range(2): bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=.5, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+    bm.to_mesh(ob.data); bm.free(); ob.data.normals_split_custom_set([(0, 0, 0)] * len(ob.data.loops)); [setattr(p, 'use_smooth', True) for p in ob.data.polygons]
     ob.data.transform(Matrix.Scale(flat, 4, (0, 1, 0))); ob.location = loc; ob.rotation_euler = rot; bpy.context.view_layer.update(); return ob
 def hanger(M, x, y, z, along='y', w=.42):
     o = [tube('hook', [(0, 0, .0), (0, 0, .05), (.012, 0, .075), (0, 0, .095), (-.014, 0, .085)], .002, M['chrome'], 6, 2), tube('hang', [(-w / 2, 0, -.09), (0, 0, 0), (w / 2, 0, -.09)], .008, M['walnut_h'], 8)]; move(o, (x, y, z), pi / 2 if along == 'x' else 0); return o

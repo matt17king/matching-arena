@@ -15,14 +15,14 @@ function villa(R, { small }) {
   const r = seeded(31), l = [], z = -0.95, n = small ? 120 : 230;
   for (let i = 0; i < n; i++) { const x = (r() - .46) * 2600, d = 820 + r() * 520, mid = Math.exp(-(((x - 160) / 330) ** 2)) + .55 * Math.exp(-(((x + 760) / 240) ** 2)), h = 22 + r() * 46 + mid * (50 + r() * 190), w = 20 + r() * 26; l.push([x, z, -d, w, h, 18 + r() * 22, (r() - .5) * .5]); if (h > 110 && r() > .45) l.push([x, z + h, -d, w * .6, 8 + r() * 22, 14, 0]); }
   for (let i = 0; i < n * .7; i++) l.push([(r() - .5) * 3400, z, -790 - r() * 60, 30 + r() * 50, 5 + r() * 9, 20, 0]);
-  R.out.add(buildings(R.sky, l, { down: -z, tones: ['#dfe3e6', '#f3efe6', '#7f98a8', '#b9d3dc'], haze: .55, lamps: 0 }));
+  R.out.add(buildings(R.sky, l, { down: -z, tones: ['#dfe3e6', '#f3efe6', '#7f98a8', '#b9d3dc'], haze: .4, lamps: 0 }));
 }
 // Monaco: the harbour's hillside, the town climbing it, and the people who came to watch
 function yacht(R, { THREE, small, reduced, time }) {
   const { qx, z } = R.meta.harbour, sea = z, H = hillside(R.sky, { x0: 70, sea }); R.out.add(H.mesh); const r = seeded(12), l = [], n = small ? 420 : 900;
   for (let i = 0; i < n * 4 && l.length < n; i++) { const a = r() * 1.95 - .32, d = 70 + r() ** 1.35 * 900, x = 40 + Math.cos(a) * d, y = 60 + Math.sin(a) * d, h0 = H.at(x, y); if (h0 < sea + 1.5 || h0 > 175 || x < qx + 48) continue; const t = r(), low = h0 < 60; l.push([x, h0 - 6, -y, 12 + r() * 13, 12 + r() * (low ? 15 : 9) + (t > .97 && low ? 34 : 0), 11 + r() * 10, a + (r() - .5) * .5]); }
   for (let i = 0; i < 26; i++) l.push([qx + 46 + r() * 8, sea + 1.8, -(-30 + i * 14), 13, 13 + r() * 9, 13, 0]);
-  R.out.add(buildings(R.sky, l, { down: -sea, tones: ['#f0dfc2', '#e9b98f', '#f4ead9', '#d99f7c'], haze: .7, lamps: 0, roofs: '#b5583a' }));
+  R.out.add(buildings(R.sky, l, { down: -sea, tones: ['#f0dfc2', '#e9b98f', '#f4ead9', '#d99f7c'], haze: .42, lamps: 0, roofs: '#b5583a' }));
   // stands along the far side of the track, full
   const rows = 9, len = 26, stands = [-14, 18, 50, 82, 114], g = new THREE.BoxGeometry(1, 1, 1), steel = new THREE.MeshBasicMaterial({ color: 0x8d96a3 }), steps = new THREE.InstancedMesh(g, steel, stands.length * rows), M = new THREE.Matrix4(), q = new THREE.Quaternion(), v = (x, y, k) => new THREE.Vector3(x, y, k); let k = 0;
   for (const s of stands) for (let i = 0; i < rows; i++) { M.compose(v(qx + 22.6 + i * .85, sea + 2 + (i * .5 + .7) / 2, -(s + len / 2)), q, v(.85, i * .5 + .7, len)); steps.setMatrixAt(k, M); steps.setColorAt(k++, new THREE.Color(i % 2 ? 0x9aa5b4 : 0x7b8798)); } steps.frustumCulled = false; R.out.add(steps);

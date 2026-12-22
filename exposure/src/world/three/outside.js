@@ -59,7 +59,7 @@ function blocks(uni, { tones, haze = 1, roofs } = {}) {
           fr *= .45; pane *= .8; col += base * mix(uHor, vec3(1.), .5) * .5;
         #endif
         col = mix(col, mix(base * .1, rf, fr), pane * .85); float on = step(.8, h21(id + vS * 91.)) * (.35 + .65 * h21(id * 1.7 + vS)); on = mix(.1, on, aa); col += vec3(1., .66, .34) * on * pane * uDark();
-        float hz = 1. - exp(-dist * .00062 * HAZE - max(0., 60. - (vP.y - uDown)) * .004 * HAZE * smoothstep(100., 900., dist)); col = mix(col, skyAt(normalize(vec3(v.x, .02, v.z))) / uSkyK, clamp(hz, 0., .97)); gl_FragColor = vec4(col * uSkyK, 1.); }`.replace('void main()', 'uniform float uLamp; float uDark() { return uLamp; } void main()') });
+        float hz = 1. - exp(-dist * .00046 * HAZE - max(0., 60. - (vP.y - uDown)) * .004 * HAZE * smoothstep(100., 900., dist)); col = mix(col, skyAt(normalize(vec3(v.x, .02, v.z))) / uSkyK, clamp(hz, 0., .97)); gl_FragColor = vec4(col * uSkyK, 1.); }`.replace('void main()', 'uniform float uLamp; float uDark() { return uLamp; } void main()') });
 }
 // any list of buildings, as [x, y, z, width, height, depth, turn]
 export function buildings(u, list, { down = 0, lamps = 1.15, ...o } = {}) {

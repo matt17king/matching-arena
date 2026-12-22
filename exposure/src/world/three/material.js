@@ -21,7 +21,7 @@ const boxed = s => s.replace('vec4 envMapColor = textureCubeUV( envMap, envMapRo
 const maps = (flat, shine) => `
   vec3 bk = ${flat ? 'texture2D(uLM, vLuv).rgb' : 'vLit'}; bk = bk * bk * bk * uRange.${flat ? 'x' : 'y'} * uOn;
   { vec3 fd = vWP - uFire.xyz; float fk = uFire.w / (1. + dot(fd, fd) * 1.1); bk *= 1. + (uFlick - 1.) * fk; }
-  irradiance += bk * PI; float bl = dot(bk, vec3(.3, .59, .11)), so = clamp(sqrt(bl * 1.8) + .28, 0., 1.);
+  irradiance += bk * PI; float bl = dot(bk, vec3(.3, .59, .11)), so = clamp(sqrt(bl * 1.8) + .42, 0., 1.);
   #ifdef USE_ENVMAP
     vec3 rad = getIBLRadiance(geometryViewDir, geometryNormal, material.roughness) * so;
     ${shine ? `if (uMirOn * uGloss > .001 && abs(vWP.y - uMirH) < .014) {
@@ -30,6 +30,7 @@ const maps = (flat, shine) => `
       rad = mix(rad, min(r, vec3(9.)), uMirOn * clamp(uGloss, 0., 1.)); }` : ''}
     { vec3 rw = inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix);   // polished metal picks up the lamp that is aimed at it, which a view from the middle of the room cannot show
       rad += bk * metalnessFactor * (1. - .5 * material.roughness) * (.35 + 2.2 * smoothstep(.25, .95, rw.y) + 1.1 * smoothstep(.72, .96, abs(rw.x)) * smoothstep(-.6, .2, rw.y)); }
+    ${shine ? '' : 'rad *= smoothstep(0., .14, abs(dot(geometryNormal, geometryViewDir)));   // the hair-thin sides of things would sparkle'}
     radiance += rad;
     #ifdef USE_CLEARCOAT
       clearcoatRadiance += getIBLRadiance(geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness) * so;
@@ -43,7 +44,8 @@ export function lit(m, u, flat, extra = {}) {
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; uniform float uTime; ${flat ? 'attribute vec2 uv1; varying vec2 vLuv;' : 'attribute vec3 _light; varying vec3 vLit;'}\n${extra.vhead || ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${extra.vmove || ''}`).replace('#include <project_vertex>', `#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz; ${flat ? 'vLuv = uv1;' : 'vLit = _light;'}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD}${flat ? 'varying vec2 vLuv;' : 'varying vec3 vLit;'}\n${extra.fhead || ''}`)
-      .replace('#include <envmap_physical_pars_fragment>', boxed(THREE.ShaderChunk.envmap_physical_pars_fragment)).replace('#include <lights_fragment_maps>', maps(flat, shine));
+      .replace('#include <envmap_physical_pars_fragment>', boxed(THREE.ShaderChunk.envmap_physical_pars_fragment)).replace('#include <lights_fragment_maps>', maps(flat, shine))
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb = clamp(gl_FragColor.rgb, 0., 7.);');   // one freak bright pixel would bloom into a square
     if (extra.color) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${extra.color}`);
   };
   m.customProgramCacheKey = () => `lit${+flat}${+!!shine}${extra.key || ''}`; return m;
@@ -55,7 +57,7 @@ export function glass(m, u) {
     Object.assign(s.uniforms, u, { uTime: time, uFlick: flick, uTint: { value: tint } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD.replace(/uniform sampler2D uMirT.*\n/, '')}uniform float uTint;`).replace('#include <envmap_physical_pars_fragment>', boxed(THREE.ShaderChunk.envmap_physical_pars_fragment))
-      .replace('#include <opaque_fragment>', 'vec3 sp = reflectedLight.indirectSpecular * .7; gl_FragColor = vec4(sp * .75 + diffuseColor.rgb * uTint * .04, clamp(uTint * .35 + max(sp.r, max(sp.g, sp.b)) * .12, 0., .9));').replace('#include <premultiplied_alpha_fragment>', '');
+      .replace('#include <opaque_fragment>', 'vec3 sp = min(reflectedLight.indirectSpecular * .7, vec3(.9)); gl_FragColor = vec4(sp * .75 + diffuseColor.rgb * uTint * .04, clamp(uTint * .35 + max(sp.r, max(sp.g, sp.b)) * .12, 0., .9));').replace('#include <premultiplied_alpha_fragment>', '');
   };
   m.customProgramCacheKey = () => 'glass'; return m;
 }

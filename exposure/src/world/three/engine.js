@@ -25,12 +25,12 @@ export function createEngine({ host, reduced, coarse, base, onFrame, onPick, sma
   /* ---- the picture's finish: glow round bright things, film-like tones, a little grain and a darker edge */
   const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: coarse ? 2 : 4 }), composer = new EffectComposer(renderer, rt); composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.13, 0.5, 1.6); composer.addPass(bloom);
-  const last = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uE: { value: 1 }, uT: time, uFade: { value: 1 }, uFadeC: { value: new THREE.Color(0) }, toneMappingExposure: { value: 1 }, uSat: { value: 1.14 }, uCon: { value: 1.24 } },
+  const last = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uE: { value: 1 }, uT: time, uFade: { value: 1 }, uFadeC: { value: new THREE.Color(0) }, toneMappingExposure: { value: 1 }, uSat: { value: 1.0 }, uCon: { value: .5 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float uE, uT, uFade, uSat, uCon; uniform vec3 uFadeC; varying vec2 vUv;
       ${THREE.ShaderChunk.tonemapping_pars_fragment.replace('uniform float toneMappingExposure;', 'const float toneMappingExposure = 1.;')}
       void main() { vec2 c = vUv - .5; vec3 x = max(texture2D(tDiffuse, vUv).rgb, 0.) * uE; x *= 1. - .36 * smoothstep(.12, .62, dot(c, c) * 1.25); x = AgXToneMapping(x);
-        x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); x = mix(vec3(dot(x, vec3(.2126, .7152, .0722))), x, uSat); x = clamp((x - .43) * uCon + .43, 0., 1.); x = mix(uFadeC, x, uFade);
+        x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); x = mix(vec3(dot(x, vec3(.2126, .7152, .0722))), x, uSat); x = clamp(x, 0., 1.); x = mix(x, x * x * (3. - 2. * x), uCon); x = mix(x, x * vec3(.985, 1., 1.03), .6); x = mix(uFadeC, x, uFade);
         float g = fract(sin(dot(gl_FragCoord.xy + fract(uT) * 61., vec2(12.9898, 78.233))) * 43758.5453); gl_FragColor = vec4(x + (g - .5) * .016, 1.); }` }); last.material.toneMapped = false; composer.addPass(last); const fin = last.uniforms;
 
   /* ---- loading a room */
@@ -39,10 +39,13 @@ export function createEngine({ host, reduced, coarse, base, onFrame, onPick, sma
     for (;;) { const { done, value } = await rd.read(); if (done) break; out.push(value); n += value.length; bytes.set(id, Math.min(0.97, n / all)); progress(id, bytes.get(id)); } return new Blob(out).arrayBuffer(); };
   const shared = new Map();   // the walnut is the same walnut in every room: one copy of each texture is kept
   const share = t => { if (!t) return t; const n = t.name; if (!n || !/^(walnut|floor|marble|leather|linen|wool|rug|rubber|concrete|deck|travertine|carpet|paving|asphalt|stone)/.test(n)) return t; const k = n + t.colorSpace; if (shared.has(k)) return shared.get(k); t.keep = true; shared.set(k, t); return t; };
+  // on a phone the surfaces are kept at half size: two rooms at once must fit in its memory
+  const lighten = async root => { const all = new Set(); root.traverse(o => { if (o.material) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (o.material[k]) all.add(o.material[k]); }); const done = new Map();
+    for (const t of all) { const i = t.image; if (!i || i.width <= 600) continue; if (!done.has(i)) done.set(i, createImageBitmap(i, { resizeWidth: i.width >> 1, resizeHeight: i.height >> 1, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => i)); const s = await done.get(i); t.source = new THREE.Source(s); t.needsUpdate = true; } };
   function load(id) { if (rooms.has(id)) return rooms.get(id).ready; const R = { id, group: new THREE.Group(), u: roomUniforms(), doors: {}, tick: [], pick: [], alive: true }; rooms.set(id, R); R.group.visible = false; scene.add(R.group);
     R.ready = (async () => {
       const [meta, buf, lm] = await Promise.all([get(`${base}${id}.json`, 'json'), get(`${base}${id}.glb`, 'bin', id), tl.loadAsync(`${base}${id}.webp`)]); R.meta = meta;
-      const g = await loader.parseAsync(buf, ''); if (!R.alive) return null; lm.flipY = false; lm.colorSpace = THREE.NoColorSpace; lm.generateMipmaps = false; lm.minFilter = THREE.LinearFilter; R.u.uLM.value = lm; R.lm = lm; dress(R, g.scene); await capture(R); bytes.set(id, 1); progress(id, 1); return R;
+      const g = await loader.parseAsync(buf, ''); if (small) await lighten(g.scene); if (!R.alive) return null; lm.flipY = false; lm.colorSpace = THREE.NoColorSpace; lm.generateMipmaps = false; lm.minFilter = THREE.LinearFilter; R.u.uLM.value = lm; R.lm = lm; dress(R, g.scene); await capture(R); bytes.set(id, 1); progress(id, 1); return R;
     })(); R.ready.catch(() => rooms.delete(id)); return R.ready; }
   function dress(R, root) {
     const { meta, u } = R, sk = (meta.out || 'london') === 'london' && !meta.open ? { ...meta.sky, hor: '#ffc896', zen: '#5f8fd6', sun: '#ffcf9a' } : meta.sky; R.sky = skyUniforms(sk, meta.skyK); if (meta.lamps != null) R.sky.uLamp = { value: meta.lamps }; u.uRange.value.fromArray(meta.range); u.uGloss.value = meta.mirror ?? 0;

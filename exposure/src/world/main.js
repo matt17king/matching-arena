@@ -279,7 +279,7 @@ function label() {
   root.classList.toggle('wd-solo', r.loc.rooms.length < 2); root.classList.toggle('wd-aboard', !!r.loc.hub); buildMenu(); buildFly(); setLight();
   $('b', prevBtn).textContent = a.name; prevBtn.setAttribute('aria-label', `Go to the ${a.name.toLowerCase()}`);
   $('b', nextBtn).textContent = b.name; nextBtn.setAttribute('aria-label', `Go to the ${b.name.toLowerCase()}`);
-  where.textContent = `${r.loc.name}, ${r.loc.place}: ${r.name}`; root.style.setProperty('--arrow-y', `${r.arrows || 50}%`);
+  where.textContent = `${r.loc.name}, ${r.loc.place}: ${r.name}`; root.style.setProperty('--arrow-y', `${deep ? (innerWidth < 821 ? 76 : 50) : r.arrows || 50}%`);
 }
 function show(i, dir) {
   i = wrap(i); if (i === cur && rooms[cur].el.classList.contains('on')) return trip;
