@@ -15,6 +15,9 @@ A portfolio for Matt King where thousands of tiny 3D people act out every idea. 
 - `src/crowd.js`: how people move, and the camera. `src/people.js`: how they look.
 - `src/shapes.js`: words and pictures turned into places to stand.
 - `tools/`: turns a portrait into `src/face.json`. Run `darkness.py`, then `portrait.mjs`.
+- `src/stadium.js`: the tunnel, the pitch, the stands and the floodlights.
+- `src/sound.js`: the crowd noise, made from scratch in the browser. It's off until someone presses Sound.
+- `src/poster.js`: the pictures people can keep.
 
 ## Good to know
 

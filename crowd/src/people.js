@@ -1,112 +1,175 @@
 // The people: one small figure, drawn thousands of times, walked and coloured on the graphics card.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const rgb = h => new THREE.Vector3((h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255);
 export const hex = rgb;
 
 // Which bit of the body a vertex belongs to
-const SKIN = 0, HAIR = 1, TOP = 2, LEGS = 3, LEG_L = 4, LEG_R = 5, ARM_L = 6, ARM_R = 7, CARD = 8;
+const P = { SKIN: 0, HAIR: 1, TOP: 2, HIP: 3, LEG_L: 4, LEG_R: 5, ARM_L: 6, ARM_R: 7, CARD: 8, SHOE_L: 9, SHOE_R: 10, HAND_L: 11, HAND_R: 12, COAT: 13, SCARF: 14, PHONE: 15, HAT: 16 };
+// Things only some people have. 0 to 5 are what's on their head.
+const S = { ALL: -1, SHORT: 0, LONG: 1, BUN: 2, AFRO: 3, CAP: 4, BEANIE: 5, COAT: 10, SCARF: 11, PHONE: 12 };
 
-function figure(fine) {
-  const parts = [];
-  const add = (g, part, x = 0, y = 0, z = 0) => { g = g.index ? g.toNonIndexed() : g; g.translate(x, y, z); parts.push([g, part]); };
-  const n = fine ? 9 : 5;
-  const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), n);
-  const torso = lathe(fine ? [[.15, .8], [.19, .92], [.185, 1.1], [.225, 1.34], [.15, 1.45], [.05, 1.49]] : [[.17, .8], [.22, 1.34], [.05, 1.49]]);
-  torso.scale(1.1, 1, .76); add(torso, TOP);
-  add(new THREE.SphereGeometry(.125, n, fine ? 7 : 4), SKIN, 0, 1.63, 0);
-  const hair = new THREE.SphereGeometry(.142, n, fine ? 5 : 3, 0, Math.PI * 2, 0, Math.PI * .52); hair.rotateX(-.32); if (fine) add(hair, HAIR, 0, 1.645, -.008);
-  const k = fine ? 6 : 4;
-  for (const s of [-1, 1]) {
-    const leg = new THREE.CylinderGeometry(.095, .07, .86, k, 1, true); add(leg, s < 0 ? LEG_L : LEG_R, s * .095, .43, 0);
-    const arm = new THREE.CylinderGeometry(.062, .05, .6, k, 1, true); add(arm, s < 0 ? ARM_L : ARM_R, s * .275, 1.1, 0);
+// detail 2: close enough to see their shoes. 1: across the ground. 0: the far side of a stadium.
+function figure(detail) {
+  const parts = [], V2 = (x, y) => new THREE.Vector2(x, y);
+  const add = (g, part, x = 0, y = 0, z = 0, sty = S.ALL) => {
+    g.translate(x, y, z); g.deleteAttribute('uv'); const n = g.attributes.position.count;
+    g.setAttribute('part', new THREE.BufferAttribute(new Float32Array(n).fill(part), 1)); g.setAttribute('sty', new THREE.BufferAttribute(new Float32Array(n).fill(sty), 1)); parts.push(g);
+  };
+  const lathe = (p, n) => new THREE.LatheGeometry(p.map(q => V2(...q)), n), ball = (r, a, b, ...o) => new THREE.SphereGeometry(r, a, b, ...o), tube = (a, b, h, k, s) => new THREE.CylinderGeometry(a, b, h, k, s, true);
+  if (detail === 2) {
+    const t = lathe([[.12, .84], [.165, .9], [.16, 1.05], [.19, 1.26], [.205, 1.38], [.15, 1.47], [.06, 1.51], [.05, 1.52]], 14); t.scale(1.12, 1, .74); add(t, P.TOP);
+    const hip = lathe([[.02, .76], [.15, .8], [.172, .9], [.16, .97]], 14); hip.scale(1.1, 1, .78); add(hip, P.HIP);
+    add(tube(.052, .058, .14, 10, 1), P.SKIN, 0, 1.54, 0);
+    const head = ball(.125, 14, 11); head.scale(.94, 1.12, 1); add(head, P.SKIN, 0, 1.69, .008); add(ball(.022, 6, 4), P.SKIN, 0, 1.68, .13);
+    const cap = ball(.138, 14, 7, 0, 6.2832, 0, 1.62); cap.rotateX(-.42); cap.scale(.96, 1.1, 1); add(cap, P.HAIR, 0, 1.705, -.004);
+    const long = lathe([[.13, 0], [.142, .14], [.137, .28], [.09, .37]], 12); long.scale(1, 1, .72); add(long, P.HAIR, 0, 1.42, -.052, S.LONG);
+    add(ball(.066, 9, 7), P.HAIR, 0, 1.86, -.07, S.BUN);
+    const afro = ball(.2, 14, 10); afro.scale(1, .94, .94); add(afro, P.HAIR, 0, 1.765, -.05, S.AFRO);
+    const crown = ball(.146, 14, 6, 0, 6.2832, 0, 1.5); crown.scale(.97, 1.02, 1.02); add(crown, P.HAT, 0, 1.725, 0, S.CAP);
+    const brim = new THREE.CylinderGeometry(.115, .115, .014, 12); brim.scale(1, 1, 1.05); add(brim, P.HAT, 0, 1.735, .12, S.CAP);
+    const bean = ball(.15, 14, 7, 0, 6.2832, 0, 1.55); bean.scale(.98, 1.2, 1); add(bean, P.HAT, 0, 1.72, -.004, S.BEANIE); add(ball(.05, 8, 6), P.HAT, 0, 1.925, -.004, S.BEANIE);
+    const sc = new THREE.TorusGeometry(.105, .042, 7, 14); sc.rotateX(1.5708); sc.scale(1.12, 1, .95); add(sc, P.SCARF, 0, 1.49, .005, S.SCARF);
+    const tail = new THREE.BoxGeometry(.085, .4, .025); tail.rotateX(-.06); add(tail, P.SCARF, .06, 1.28, .172, S.SCARF);
+    const coat = lathe([[.225, .5], [.2, .74], [.18, .95]], 14); coat.scale(1.1, 1, .82); add(coat, P.COAT, 0, 0, 0, S.COAT);
+  } else {
+    const n = detail ? 7 : 5;
+    const t = lathe(detail ? [[.17, .82], [.19, 1.1], [.215, 1.36], [.05, 1.51]] : [[.17, .8], [.22, 1.36], [.05, 1.5]], n); t.scale(1.1, 1, .76); add(t, P.TOP);
+    add(ball(.13, n, detail ? 5 : 4), P.SKIN, 0, 1.66, 0);
+    const cap = ball(.146, n, detail ? 4 : 2, 0, 6.2832, 0, 1.62); cap.rotateX(-.36); add(cap, P.HAIR, 0, 1.68, -.008);
+    if (detail) { const c = lathe([[.23, .5], [.18, .95]], 7); c.scale(1.1, 1, .82); add(c, P.COAT, 0, 0, 0, S.COAT); }
   }
-  const card = new THREE.PlaneGeometry(1, 1); card.rotateX(-Math.PI / 2); add(card, CARD, 0, 2.28, 0);
-
-  const count = parts.reduce((a, [g]) => a + g.attributes.position.count, 0);
-  const pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), part = new Float32Array(count);
-  let o = 0;
-  for (const [g, p] of parts) { pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); part.fill(p, o, o + g.attributes.position.count); o += g.attributes.position.count; }
-  const geo = new THREE.InstancedBufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  geo.setAttribute('part', new THREE.BufferAttribute(part, 1));
-  return geo;
+  const k = [3, 4, 9][detail], seg = [1, 2, 6][detail];
+  for (const s of [-1, 1]) {
+    add(tube(.088, .055, .84, k, seg), s < 0 ? P.LEG_L : P.LEG_R, s * .092, .46, 0);
+    add(tube(.058, .04, .56, k, seg), s < 0 ? P.ARM_L : P.ARM_R, s * .262, 1.12, 0);
+    if (detail === 2) {
+      add(ball(.064, 9, 6), s < 0 ? P.ARM_L : P.ARM_R, s * .252, 1.39, 0); add(ball(.045, 7, 6), s < 0 ? P.HAND_L : P.HAND_R, s * .262, .82, .006);
+      const shoe = ball(.075, 10, 7); shoe.scale(.86, .8, 1.75); add(shoe, s < 0 ? P.SHOE_L : P.SHOE_R, s * .092, .055, .045);
+    }
+  }
+  if (detail === 2) add(new THREE.BoxGeometry(.075, .15, .012), P.PHONE, .262, .77, .03, S.PHONE);
+  if (detail === 1) { const c = new THREE.PlaneGeometry(1, 1); c.rotateX(-Math.PI / 2); add(c, P.CARD); }
+  const g = mergeGeometries(parts), geo = new THREE.InstancedBufferGeometry(); geo.index = g.index; for (const k in g.attributes) geo.setAttribute(k, g.attributes[k]); return geo;
 }
 
 const POSE = /* glsl */`
-  attribute float part;
+  attribute float part; attribute float sty;
   attribute vec4 iA;   // x, z, heading, height off the ground
   attribute vec4 iB;   // awake, step phase, stride, size
   attribute vec4 iC;   // kit, card up, card colour, arms up
-  mat2 rot(float a) { float s = sin(a), c = cos(a); return mat2(c, -s, s, c); }
-  void pose(out vec3 p, out vec3 n) {
-    p = position; n = normal;
-    float swing = sin(iB.y) * iB.z;
-    if (part > 7.5) { p.xz *= iC.y * 1.06; p.y -= (1. - iC.y) * 2.; }
-    else if (part > 5.5) {
-      float side = part < 6.5 ? 1. : -1.;
-      float a = swing * .7 * side - max(iC.w, iC.y) * 2.75;
-      p.y -= 1.36; p.yz = rot(a) * p.yz; p.y += 1.36; n.yz = rot(a) * n.yz;
-    } else if (part > 3.5) {
-      float a = swing * .75 * (part < 4.5 ? -1. : 1.);
-      p.y -= .84; p.yz = rot(a) * p.yz; p.y += .84; n.yz = rot(a) * n.yz;
+  attribute vec4 iD;   // what they're doing (1 clap, 2 cheer, 3 phone), drawn close up, height of their seat, how much
+  attribute vec4 iS;   // four dice, rolled once
+  uniform float uTime, uGain; uniform vec3 uCard;
+  bool is(float p) { return abs(part - p) < .5; }
+  void turn(inout vec3 p, inout vec3 n, float a, float y) { float s = sin(a), c = cos(a); p.y -= y; p.yz = vec2(c * p.y + s * p.z, c * p.z - s * p.y); p.y += y; n.yz = vec2(c * n.y + s * n.z, c * n.z - s * n.y); }
+  // Returns false for a part this person doesn't have
+  bool pose(out vec3 p, out vec3 n) {
+    p = position; n = normal; float go = iB.z, ph = iB.y, e = iD.w * uGain, r = iS.x * 6.283;
+    float head = floor(fract(iS.w * 37.7 + iS.z * 11.3) * 6.);
+    if (sty > -.5) {
+      if (sty < 5.5) { if (abs(sty - head) > .5) return false; }
+      else if (sty < 10.5) { if (fract(iS.y * 91.7) < .74 || go > .9) return false; }
+      else if (sty < 11.5) { if (fract(iS.x * 53.3) < .72) return false; }
+      else if (abs(iD.x - 3.) > .4) return false;
     }
+    float clap = abs(iD.x - 1.) < .4 ? e : 0., cheer = abs(iD.x - 2.) < .4 ? e : 0., film = abs(iD.x - 3.) < .4 ? e : 0.;
+    if (is(8.)) { p.xz *= uCard.yz * iC.y; vec3 q = n; turn(p, q, -uCard.x + .1 * sin(uTime * 2.2 + r * 2. + iA.x * .16), 0.); p.y += .05 * sin(uTime * 3.1 + r * 3.); p.y += 2.2 - (1. - iC.y) * 1.6; p.z += .1; }
+    else if (is(6.) || is(7.) || is(11.) || is(12.) || is(15.)) {
+      float left = is(6.) || is(11.) ? 1. : -1., th = ph + (left > 0. ? 3.1416 : 0.);
+      float up = max(max(iC.w, iC.y), cheer * (.86 + .14 * sin(uTime * 7. + r + left)));
+      float sh = -sin(th) * go * .62 + clap * .75 + up * 2.72, el = .16 + go * .75 + clap * 1.05;
+      if (left < 0.) { sh = mix(sh, 1.15, film); el = mix(el, 1.15, film); }
+      if (part < 14.5 && part > 12.5) el = 0.;
+      float low = clamp((1.16 - p.y) * 14., 0., 1.); vec3 q = p, m = n; turn(q, m, el * (1. - up), 1.12); p = mix(p, q, low); n = mix(n, m, low);
+      float hand = clamp((1.4 - position.y) * 1.8, 0., 1.);
+      turn(p, n, sh, 1.38); p.x += left * hand * (clap * (.17 + .07 * sin(uTime * 11. + r)) - up * .1 + .02);
+    } else if (is(4.) || is(5.) || is(9.) || is(10.)) {
+      float left = is(4.) || is(9.) ? 1. : -1., th = ph + (left > 0. ? 0. : 3.1416);
+      float hipA = -sin(th) * go * .62, knee = go * (.12 + 1.05 * max(0., -cos(th))) + cheer * .1;
+      float low = clamp((.5 - p.y) * 12., 0., 1.); vec3 q = p, m = n; turn(q, m, -knee, .46); p = mix(p, q, low); n = mix(n, m, low); turn(p, n, hipA, .86);
+    } else if (is(13.)) { float f = (.95 - p.y) * go; p.z += -f * .28 + sin(ph) * f * .1; p.xz *= 1. + f * .25; }
+    // standing still is never quite still
+    float idle = (1. - go) * .012 * sin(uTime * 1.3 + r); if (!is(8.)) { float hi = max(0., p.y - .5); p.x += idle * hi; p.z += go * hi * .09; if (part < .5 || is(1.) || is(16.)) p.z += .01 * sin(uTime * .9 + r * 3.); }
     float s = sin(iA.z), c = cos(iA.z);
-    if (part < 7.5) { p.xz = vec2(c * p.x + s * p.z, -s * p.x + c * p.z); n.xz = vec2(c * n.x + s * n.z, -s * n.x + c * n.z); }
-    p *= iB.w; p.y += iA.w + abs(swing) * .05 * iB.w; p.x += iA.x; p.z += iA.y;
-  }`;
+    p.xz = vec2(c * p.x + s * p.z, c * p.z - s * p.x); n.xz = vec2(c * n.x + s * n.z, c * n.z - s * n.x);
+    p *= iB.w; p.y += iA.w + (abs(sin(ph)) * go * .05 + cheer * .26 * abs(sin(uTime * 5.2 + r))) * iB.w; p.x += iA.x; p.z += iA.y; return true;
+  }
+  const vec4 GONE = vec4(2., 2., 2., 1.);`;
 
+// The ground changes colour from wherever you're standing
 const FOG = /* glsl */`
-  uniform vec2 uFog;
-  float fog(vec4 view) { return smoothstep(uFog.x, uFog.y, length(view.xyz)); }`;
+  uniform vec2 uFog; uniform vec3 uGround, uWas, uSky; uniform vec4 uWipe;
+  float fog(vec4 view) { return smoothstep(uFog.x, uFog.y, length(view.xyz)); }
+  vec3 floorAt(vec2 p) { return mix(uGround, uWas, smoothstep(uWipe.z - uWipe.w, uWipe.z, distance(p, uWipe.xy))); }`;
 
 export const shared = {
-  uGround: { value: rgb(0xEDEFEC) }, uFog: { value: new THREE.Vector2(100, 400) }, uSun: { value: new THREE.Vector2(.9, .5) },
+  uGround: { value: rgb(0xEDEFEC) }, uWas: { value: rgb(0xEDEFEC) }, uSky: { value: rgb(0xEDEFEC) }, uWipe: { value: new THREE.Vector4(0, 0, 9999, 1) },
+  uFog: { value: new THREE.Vector2(100, 400) }, uSun: { value: new THREE.Vector2(.9, .5) }, uTime: { value: 0 }, uGain: { value: 1 }, uLit: { value: 1 }, uCard: { value: new THREE.Vector3(0, 1.06, 1.06) },
   uTint: { value: new THREE.Vector3(.7, .78, .77) }, uDark: { value: 0 }, uYou: { value: rgb(0xFF5426) }, uKit: { value: rgb(0x08786F) },
 };
 
-const bodyMat = () => new THREE.ShaderMaterial({
-  uniforms: shared,
+const bodyMat = (close, own = {}) => new THREE.ShaderMaterial({
+  uniforms: { ...shared, ...own },
   vertexShader: POSE + FOG + /* glsl */`
-    attribute vec4 iS; uniform vec3 uGround, uYou, uKit; uniform float uDark; varying vec3 vC; varying float vFog;
+    uniform vec3 uYou, uKit; uniform float uDark, uLit; varying vec3 vC, vN, vV; varying float vFog, vAwake; varying vec3 vSleep;
     // what people wear on a light ground, and on a dark one
     vec3 cloth(float r, float dark) {
-      vec3 ink = vec3(.05,.12,.12), teal = vec3(.03,.52,.48), deep = vec3(.02,.33,.33), denim = vec3(.2,.32,.45), white = vec3(.97,.98,.96), aqua = vec3(.62,.87,.82), sand = vec3(.87,.78,.62);
-      vec3 a = r < .32 ? ink : r < .6 ? teal : r < .78 ? deep : r < .88 ? denim : r < .93 ? aqua : white;
+      vec3 ink = vec3(.06,.13,.13), teal = vec3(.03,.54,.5), deep = vec3(.02,.35,.35), denim = vec3(.22,.35,.5), white = vec3(.98,.98,.96), aqua = vec3(.62,.88,.83), sand = vec3(.88,.79,.63);
+      vec3 a = r < .3 ? ink : r < .56 ? teal : r < .72 ? deep : r < .81 ? denim : r < .87 ? aqua : r < .92 ? sand : white;
       vec3 b = r < .5 ? white : r < .72 ? aqua : r < .82 ? sand : r < .9 ? vec3(.8,.9,.88) : ink;
       return mix(a, b, dark);
     }
-    vec3 skin(float r) { return r < .3 ? vec3(.95,.78,.66) : r < .55 ? vec3(.82,.6,.45) : r < .78 ? vec3(.58,.39,.28) : vec3(.36,.23,.17); }
+    vec3 skin(float r) { return r < .3 ? vec3(.96,.79,.67) : r < .55 ? vec3(.84,.62,.47) : r < .78 ? vec3(.6,.41,.3) : vec3(.38,.25,.18); }
     vec3 hairc(float r) { return r < .55 ? vec3(.1,.08,.08) : r < .75 ? vec3(.26,.17,.12) : r < .9 ? vec3(.55,.39,.24) : r < .96 ? vec3(.62,.3,.17) : vec3(.72,.72,.72); }
     void main() {
-      vec3 p, n; pose(p, n);
+      vec3 p, n; ${close ? '' : 'if (iD.y > .5) { gl_Position = GONE; return; }'} if (!pose(p, n)) { gl_Position = GONE; return; }
+      bool top = is(2.) || is(6.) || is(7.) || is(13.), leg = is(3.) || is(4.) || is(5.), sleeve = (is(6.) || is(7.)) && fract(iS.y * 17.3) > .62 && position.y < 1.17;
       float kit = iC.x; vec3 c;
-      if (part > 7.5) c = mix(vec3(.02,.47,.43), iC.z > 1.5 ? uYou : vec3(.95,.97,.94), step(.5, iC.z));
-      else if (part < .5) c = skin(iS.z);
-      else if (part < 1.5) c = hairc(iS.w);
-      else if (part < 2.5 || part > 5.5) c = cloth(iS.x, uDark);
-      else c = mix(iS.y < .6 ? vec3(.07,.12,.14) : iS.y < .85 ? vec3(.2,.3,.42) : vec3(.72,.68,.58), cloth(iS.y, 1.), uDark * .7);
-      if (kit > 2.5) c = part < 7.5 ? (part > .5 && part < 1.5 ? uYou * .55 : part < .5 ? c : uYou) : c;
-      else if (kit > 1.5) c = part < 7.5 ? vec3(.04,.1,.1) : c;
-      else if (kit > .5) c = (part > 1.5 && part < 2.5) || (part > 5.5 && part < 7.5) ? uKit : c;
-      float l = dot(normalize(n), normalize(vec3(-.55,.75,.45))) * .5 + .5;
-      if (part > 7.5) l = 1.;
-      vec3 sleep = uGround * (.86 + .19 * l);
-      c *= .55 + .55 * l;
-      vec4 v = viewMatrix * vec4(p, 1.);
-      vC = mix(mix(sleep, c, iB.x), uGround, fog(v));
+      if (is(8.)) c = mix(vec3(.02,.47,.43), iC.z > 1.5 ? uYou : vec3(.95,.97,.94), step(.5, iC.z)) * (.84 + .2 * fract(iS.x * 91.3 + iS.y * 7.));
+      else if (is(0.) || is(11.) || is(12.) || sleeve) c = skin(iS.z);
+      else if (is(1.)) c = hairc(iS.w);
+      else if (top) c = cloth(iS.x, uDark);
+      else if (is(14.) || is(16.)) c = mix(cloth(fract(iS.x * 7.7), uDark), vec3(.03,.54,.5), step(.5, fract(iS.w * 9.1)) * (1. - uDark));
+      else if (is(9.) || is(10.)) c = fract(iS.z * 23.1) < .6 ? vec3(.96,.96,.94) : vec3(.08,.1,.1);
+      else if (is(15.)) c = vec3(1.);
+      else c = mix(iS.y < .55 ? vec3(.08,.13,.15) : iS.y < .82 ? vec3(.22,.33,.47) : vec3(.74,.7,.6), cloth(iS.y, 1.), uDark * .7);
+      if (is(14.) && fract(position.x * 11. + position.y * 5.5) > .5) c = mix(c, vec3(.98), .8);
+      bool wears = top || leg || is(14.) || is(16.);
+      if (kit > 2.5) c = wears ? uYou * (leg ? .86 : 1.) : is(1.) ? uYou * .42 : c;
+      else if (kit > 1.5) c = is(8.) ? c : vec3(.04,.1,.1);
+      else if (kit > .5) c = top && !sleeve ? uKit : c;
+      float lit = mix(uLit, 1., step(2.5, kit) * .6); if (is(15.)) lit = 1.;
+      if (!is(8.)) c *= mix(.8, 1., smoothstep(0., 1.1, position.y));
+      vec4 v = viewMatrix * vec4(p, 1.); vN = n; vV = cameraPosition - p; vC = c * lit; vSleep = floorAt(iA.xy); vAwake = iB.x; vFog = fog(v);
+      if (is(8.) || is(15.)) vN = vec3(0.);
       gl_Position = projectionMatrix * v;
     }`,
-  fragmentShader: `varying vec3 vC; void main() { gl_FragColor = vec4(vC, 1.); }`, side: THREE.DoubleSide,
+  fragmentShader: /* glsl */`uniform vec3 uSky; uniform float uDark; varying vec3 vC, vN, vV, vSleep; varying float vFog, vAwake;
+    void main() {
+      float flatOne = step(length(vN), .1); vec3 n = normalize(vN + vec3(0., .0001, 0.)); if (!gl_FrontFacing) n = -n;
+      float l = dot(n, normalize(vec3(-.55,.75,.45))) * .5 + .5, rim = pow(1. - abs(dot(n, normalize(vV))), 3.) * max(0., n.y * .5 + .5);
+      vec3 c = vC * mix(mix(vec3(.5,.56,.62), vec3(1.08,1.05,1.), l), vec3(1.), flatOne) + rim * mix(.1, .22, uDark) * (1. - flatOne) * (vC + .15);
+      vec3 z = vSleep * (.8 + .27 * l) + rim * .1;
+      gl_FragColor = vec4(mix(mix(z, c, vAwake), uSky, vFog), 1.);
+    }`, side: THREE.DoubleSide,
 });
 
 // Flat shadows, laid on the ground along the light. The stencil stops overlapping shadows from getting darker.
 const shadowOpts = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 0, stencilZPass: THREE.IncrementStencilOp, side: THREE.DoubleSide };
 const shadowFrag = `uniform vec3 uTint; varying float vFog; void main() { gl_FragColor = vec4(mix(uTint, vec3(1.), vFog), 1.); }`;
-const shadowMat = () => new THREE.ShaderMaterial({ ...shadowOpts, uniforms: shared, fragmentShader: shadowFrag,
+const shadowMat = close => new THREE.ShaderMaterial({ ...shadowOpts, uniforms: shared, fragmentShader: shadowFrag,
   vertexShader: POSE + FOG + /* glsl */`uniform vec2 uSun; varying float vFog;
-    void main() { vec3 p, n; pose(p, n); p.xz += uSun * p.y; p.y = .03; vec4 v = viewMatrix * vec4(p, 1.); vFog = fog(v); gl_Position = projectionMatrix * v; }` });
+    void main() { vec3 p, n; if (${close ? '' : 'iD.y > .5 || '}iD.z > .3 || !pose(p, n)) { gl_Position = GONE; return; } p.xz += uSun * p.y; p.y = .02; vec4 v = viewMatrix * vec4(p, 1.); vFog = fog(v); gl_Position = projectionMatrix * v; }` });
+
+export function ground() {
+  const g = new THREE.PlaneGeometry(6000, 6000); g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: shared, depthWrite: false,
+    vertexShader: `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
+    fragmentShader: FOG + `varying vec3 vP; void main() { gl_FragColor = vec4(mix(floorAt(vP.xz), uSky, smoothstep(uFog.x, uFog.y, distance(vP, cameraPosition))), 1.); }` }));
+  m.frustumCulled = false; m.renderOrder = -5; return m;
+}
 
 // Buildings, pitches and doors share the same light, fog and shadow
 export function solid(geo, color, { shadow = true, flat = false } = {}) {
@@ -114,7 +177,7 @@ export function solid(geo, color, { shadow = true, flat = false } = {}) {
   const g = new THREE.Group();
   const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide,
     vertexShader: FOG + `uniform float uRise; varying vec3 vN; varying float vFog; void main() { vN = normal; vec4 w = modelMatrix * vec4(position, 1.); w.y *= uRise; vec4 v = viewMatrix * w; vFog = fog(v); gl_Position = projectionMatrix * v; }`,
-    fragmentShader: `uniform vec3 uColor, uGround; uniform float uFade; varying vec3 vN; varying float vFog; void main() { float l = dot(vN, normalize(vec3(-.55,.75,.45))) * .5 + .5; vec3 c = uColor * ${flat ? '1.' : '(.62 + .44 * l)'}; gl_FragColor = vec4(mix(c, uGround, max(vFog, 1. - uFade)), 1.); }` }));
+    fragmentShader: `uniform vec3 uColor, uSky; uniform float uFade, uLit; varying vec3 vN; varying float vFog; void main() { float l = dot(vN, normalize(vec3(-.55,.75,.45))) * .5 + .5; vec3 c = uColor * ${flat ? '1.' : '(.62 + .44 * l)'}; gl_FragColor = vec4(mix(c * uLit, uSky, max(vFog, 1. - uFade)), 1.); }` }));
   if (flat) m.renderOrder = -1;
   g.add(m);
   if (shadow) { const s = new THREE.Mesh(geo, new THREE.ShaderMaterial({ ...shadowOpts, uniforms: u, fragmentShader: shadowFrag,
@@ -123,14 +186,23 @@ export function solid(geo, color, { shadow = true, flat = false } = {}) {
   g.u = u; return g;
 }
 
+const KEYS = ['iA', 'iB', 'iC', 'iD', 'iS'];
+const buffers = n => Object.fromEntries(KEYS.map(k => [k, new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)]));
+export const NEAR = 520;
 export function people(n) {
-  const fine = figure(true), rough = figure(false);
-  const attr = {};
-  for (const k of ['iA', 'iB', 'iC', 'iS']) { attr[k] = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); if (k !== 'iS') attr[k].setUsage(THREE.DynamicDrawUsage); }
-  const s = attr.iS.array; for (let i = 0; i < s.length; i++) s[i] = Math.random();
-  for (const g of [fine, rough]) { for (const k in attr) g.setAttribute(k, attr[k]); g.instanceCount = n; }
-  const body = new THREE.Mesh(fine, bodyMat()), shade = new THREE.Mesh(rough, shadowMat());
-  body.frustumCulled = shade.frustumCulled = false; shade.renderOrder = 2;
-  const group = new THREE.Group(); group.add(body, shade);
-  return { group, attr, count: v => { fine.instanceCount = rough.instanceCount = v; } };
+  const all = buffers(n), near = buffers(NEAR), far = figure(1), close = figure(2);
+  for (const k of KEYS) { if (k !== 'iS') all[k].setUsage(THREE.DynamicDrawUsage); near[k].setUsage(THREE.DynamicDrawUsage); far.setAttribute(k, all[k]); close.setAttribute(k, near[k]); }
+  const s = all.iS.array; for (let i = 0; i < s.length; i++) s[i] = Math.random();
+  // you always wear the same thing: a bobble hat and a scarf
+  const f = v => v - Math.floor(v); do { for (let i = 0; i < 4; i++) s[i] = Math.random(); } while (f(s[3] * 37.7 + s[2] * 11.3) < .84 || f(s[1] * 91.7) > .7 || f(s[0] * 53.3) < .75 || f(s[1] * 17.3) > .6);
+  far.instanceCount = n; close.instanceCount = 0;
+  const group = new THREE.Group(), add = (g, m, o = 0) => { const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.renderOrder = o; group.add(x); return x; };
+  add(far, bodyMat(false)); const cb = add(close, bodyMat(true)); add(far, shadowMat(false), 2); const cs = add(close, shadowMat(true), 2);
+  return { group, attr: all, near, close: v => { close.instanceCount = v; cb.visible = cs.visible = v > 0; } };
+}
+// People who never leave their seat: the rest of a full stadium. gain is how excited they are.
+export function seated(list) {
+  const n = list.length, b = buffers(n), g = figure(0), gain = { value: 0 }; for (const k of KEYS) g.setAttribute(k, b[k]); g.instanceCount = n;
+  list.forEach(([x, y, z, h], i) => { b.iA.array.set([x, z, h, y], i * 4); b.iB.array.set([1, 0, 0, .95 + Math.random() * .15], i * 4); b.iD.array.set([Math.random() < .3 ? 1 : 2, 0, y, .35 + Math.random() * .65], i * 4); b.iS.array.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4); });
+  const m = new THREE.Mesh(g, bodyMat(false, { uGain: gain })); m.frustumCulled = false; m.gain = gain; return m;
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matt King</title>
-<meta name="claude:search" content="The personal website of a sport and fashion marketing leader. Thousands of tiny 3D people fill the page and act out every idea: they spell words, queue to scale, pour through stadium doors, form a portrait and hold up a card display. Visitors steer one figure in orange, build a marketing brief from four questions, and get in touch. Also called an interactive portfolio.">
+<meta name="claude:search" content="The personal website of a sport and fashion marketing leader. Thousands of tiny 3D people fill the page and act out every idea. Visitors walk one figure in orange through them, wake people who then follow, open stadium doors, build a marketing brief and poster from four questions, and walk out of a tunnel to a full stadium holding up their words. Also called an interactive portfolio.">
 <meta name="description" content="Matt King helps sport and fashion brands win new fans. Global marketing leader in sport and fashion. Football at DAZN.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EDEFEC">
@@ -18,8 +18,10 @@
 <header>
   <a class="name" href="#hello">Matt King</a>
   <nav aria-label="Page"><a href="#dormant">Ideas</a><a href="#record">Work</a><a href="#me">About</a><a href="#brief">Try it</a><a href="#writing">Writing</a></nav>
+  <button class="snd" id="sound" type="button" aria-pressed="false">Sound off</button>
   <a class="btn go" href="#book">Work with me</a>
 </header>
+<p id="along" hidden><b>0</b> with you</p>
 <div id="pins" aria-hidden="true"></div>
 <div id="you" aria-hidden="true">You</div>
 
@@ -31,7 +33,7 @@
 </div></section>
 
 <section id="dormant" data-scene="dormant" class="full"><div class="stage">
-  <div class="top"><h2>This ground looks empty.</h2><p class="lead">Walk around it. Those shadows belong to people who already care, and nobody has noticed.</p></div>
+  <div class="top"><h2>This ground looks empty.</h2><p class="lead"><span class="mouse">Move your mouse to walk.</span><span class="touch">Tap where you want to walk.</span> Everyone here already cares. Nobody has noticed them yet.</p></div>
   <div class="foot"><p class="count"><output id="found">0</output> <span id="foundOf">found so far</span></p>
   <p class="say">I call it <b>dormant demand</b>: passion that's fully formed but has never been given a product. Sport is good at counting people who turn up. It's much worse at spotting the ones who care and have never been given a way in. <a href="https://www.bymattking.com/thinking/dormant-demand/">Read the idea</a></p>
   <button class="btn" id="wakeAll" type="button">Wake everyone</button></div>
@@ -109,8 +111,8 @@
   <p><a class="btn" href="https://www.bymattking.com/writing/">All the writing</a></p>
 </div></section>
 
-<section id="tifo" data-scene="tifo" class="low"><div class="stage"><div class="words">
-  <div><h2>The stand is yours.</h2><p class="lead">Type something. They'll hold it up.</p></div>
+<section id="tifo" data-scene="tifo" class="low"><div class="stage"><p class="tunnel">Everyone you found went on ahead.</p><div class="words">
+  <div><h2>The stand is yours.</h2><p class="lead"><span id="alongSay">They've been waiting for you.</span> Type something and they'll hold it up.</p></div>
   <form id="tifoForm"><label class="vh" for="tText">What should the crowd hold up?</label><input id="tText" type="text" maxlength="28" value="THEY WERE HERE ALL ALONG" autocomplete="off" spellcheck="false"><button class="btn act" type="submit">Hold it up</button><button class="btn" type="button" id="tShot">Keep the picture</button></form>
 </div></div></section>
 
