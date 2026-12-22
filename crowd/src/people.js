@@ -131,6 +131,7 @@ const bodyMat = (close, own = {}) => new THREE.ShaderMaterial({
       if (is(14.) && fract(position.x * 11. + position.y * 5.5) > .5) c = mix(c, vec3(.98), .8);
       bool wears = top || leg || is(14.) || is(16.);
       if (kit > 2.5) c = wears ? uYou * (leg ? .86 : 1.) : is(1.) ? uYou * .42 : c;
+      else if (kit < -.5) { float v = fract(iS.x * 13.7); if (wears) c = mix(v < .5 ? vec3(.02,.2,.2) : v < .8 ? vec3(.02,.3,.29) : vec3(.05,.12,.13), vec3(.98,.97,.93) * (.86 + .14 * v), uDark) * (leg ? .9 : 1.); }
       else if (kit > 1.5) c = is(8.) ? c : vec3(.04,.1,.1);
       else if (kit > .5) c = top && !sleeve ? uKit : c;
       float lit = mix(uLit, 1., step(2.5, kit) * .6); if (is(15.)) lit = 1.;

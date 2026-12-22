@@ -4,6 +4,7 @@ import { solid, hex } from './people.js';
 import { calm, phone } from './crowd.js';
 import { R as GLOBE } from './sky.js';
 import { text, icon, bar, scatter, around, cards } from './shapes.js';
+import { bowl, seats, W, H } from './bowl.js';
 import { stadium, seatAt, RISE, DEEP } from './stadium.js';
 import { sound } from './sound.js';
 import { shared } from './people.js';
@@ -30,8 +31,8 @@ export function scenes(C, ui) {
   const N = C.n - 1, S = {};
   const say = (str, o = {}) => { const box = tall() ? { w: 84, h: 62 } : o.box || { w: 150, h: 60 }; return text(str, { ...box, n: Math.floor(N * (o.fill || 1)), gap: o.gap || .8, stretch: o.stretch || 1.28 }); };
   const bounds = p => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); c = Math.min(c, p[i + 1]); d = Math.max(d, p[i + 1]); } return { w: b - a + 3, d: d - c + 3 }; };
-  const spell = (str, { region = beside(), pitch = 58, secs = 1.8, ...o } = {}) => { const p = say(str, o), b = bounds(p); C.form(p, { out: [Math.max(b.w * .62, 70), 210], ...o }); C.look({ ...b, d: b.d + (tall() ? 18 : 0), pitch, region, fov: tall() ? 26 : 32 }, secs); if (tall()) C.youAt = [b.w * .3, b.d / 2 + 5]; return b; };
-  const sign = (name, { region = beside(), size = 78, pitch = 62 } = {}) => { const p = icon(name, { size, n: N, gap: .84 }); C.form(p, { out: [85, 200] }); C.look({ w: size, d: size, pitch, region }); };
+  const spell = (str, { region = beside(), pitch = 58, secs = 1.8, ...o } = {}) => { const p = say(str, o), b = bounds(p); C.form(p, { kit: -1, out: [Math.max(b.w * .62, 70), 210], ...o }); C.look({ ...b, d: b.d + (tall() ? 18 : 0), pitch, region, fov: tall() ? 26 : 32 }, secs); if (tall()) C.youAt = [b.w * .3, b.d / 2 + 5]; return b; };
+  const sign = (name, { region = beside(), size = 78, pitch = 62 } = {}) => { const p = icon(name, { size, n: N, gap: .84 }); C.form(p, { kit: -1, out: [85, 200] }); C.look({ w: size, d: size, pitch, region }); };
   // the play, acted out: the people who love that thing, asleep, then on their way to you
   const launch = (love, name) => { clearTimeout(launch.t); const p = icon(love, { size: 78, n: N, gap: .84 }); C.form(p, { out: [85, 200], awake: 0 }); C.look({ w: 78, d: 78, pitch: 62, region: beside() }, 1.4); if (tall()) C.youAt = [20, 44];
     launch.t = setTimeout(() => { if (!S.brief.on) return; sound.roar(.8, 3); C.wave(C.x[0], C.z[0], 60, i => { C.ta[i] = 1; C.hop[i] = calm ? 0 : 1; }); launch.t = setTimeout(() => S.brief.on && spell(name, { box: { w: 112, h: 70 }, secs: 2.4, time: 2 }), calm ? 0 : 2300); }, calm ? 0 : 2300); };
@@ -48,7 +49,7 @@ export function scenes(C, ui) {
   S.hello = { mood: 'sunrise',
     land(secs) {
       const p = say('MATT KING', { box: { w: 162, h: up() ? 90 : 62 }, stretch: up() ? 1.3 : 2.5 }), b = bounds(p); C.curlTo = 0; C.youAt = up() ? [0, b.d * .5 + 13] : [b.w * .36, b.d * .5 + 10]; C.path = null; C.push = 1; C.youSize = 0;
-      C.form(p, { time: 1.9, spread: 1, out: [100, 210] }); C.look({ ...b, d: b.d + (up() ? 30 : 0), pitch: up() ? 58 : 40, fov: up() ? 26 : 32, swing: 0, region: up() ? [.04, .2, .96, .7] : [.06, .2, .94, .8] }, secs);
+      C.form(p, { kit: -1, time: 1.9, spread: 1, out: [100, 210] }); C.look({ ...b, d: b.d + (up() ? 30 : 0), pitch: up() ? 58 : 40, fov: up() ? 26 : 32, swing: 0, region: up() ? [.04, .2, .96, .7] : [.06, .2, .94, .8] }, secs);
     },
     // the line-up: rows of people going back to the horizon, all of them facing you
     line(secs) {
@@ -113,61 +114,65 @@ export function scenes(C, ui) {
     }, tick(dt) { this.q += (ease(.05, .85, ui.prog()) - this.q) * (1 - Math.exp(-dt * 4)); }, leave() { ui.pins(null); C.youSize = 0; C.pace = 0; C.fog = null; C.push = 1; } };
 
   /* 4. The side door: a stadium with one obvious way in */
-  const G = new THREE.Group(); G.visible = false; C.world.add(G);
-  const W = 104, H = 72, DW = 9, T = 2.4, TALL = 6.5, stone = hex(0xE2E7E3), parts = [];
-  const box = (w, h, d, x, z, col = stone, y = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); const m = solid(g, col); m.position.set(x, y, z); G.add(m); parts.push(m); return m; };
-  const DOORS = [['music', -W / 2, -15, 1], ['fashion', -W / 2, 15, 1], ['film', -25, -H / 2, 0], ['food', 25, -H / 2, 0], ['creators', W / 2, -15, 1], ['gaming', W / 2, 15, 1], ['front', 0, H / 2, 0]];
-  const run = (len, at, side, holes) => { let a = -len / 2; for (const h of [...holes.sort((p, q) => p - q), null]) { const b = h == null ? len / 2 : h - DW / 2, l = b - a; if (l > 0) side ? box(T, TALL, l, at, (a + b) / 2) : box(l, TALL, T, (a + b) / 2, at); a = h + DW / 2; } };
-  run(H, -W / 2, 1, [-15, 15]); run(H, W / 2, 1, [-15, 15]); run(W + T, -H / 2, 0, [-25, 25]); run(W + T, H / 2, 0, [0]);
-  const leaf = {}; for (const [k, x, z, side] of DOORS) { if (k === 'front') continue; leaf[k] = box(side ? 1 : DW, 5.6, side ? DW : 1, x, z, hex(0xFF5426)); }
-  const flat = (w, d, x, z, col, y) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); const m = solid(g, hex(col), { shadow: false, flat: true }); m.position.set(x, y, z); G.add(m); parts.push(m); };
-  flat(W, H, 0, 0, 0x0A8B80, 0); const L = 0xBFE6E0; for (const [w, d, x, z] of [[.5, 50, 0, 0], [78, .5, 0, -25], [78, .5, 0, 25], [.5, 50, -39, 0], [.5, 50, 39, 0], [.5, 26, -28, 0], [11, .5, -33.5, -13], [11, .5, -33.5, 13], [.5, 26, 28, 0], [11, .5, 33.5, -13], [11, .5, 33.5, 13]]) flat(w, d, x, z, L, .02);
-  { const g = new THREE.RingGeometry(8, 8.5, 48); g.rotateX(-Math.PI / 2); const m = solid(g, hex(L), { shadow: false, flat: true }); m.position.y = .02; G.add(m); parts.push(m); }
+  const BW = bowl(), G = BW.group; C.world.add(G);
+  const DW = 9, parts = [{ u: BW.u }];
+  const box = (w, h, d, x, z, col) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); const m = solid(g, hex(col)); m.position.set(x, 0, z); G.add(m); parts.push(m); return m; };
+  const DOORS = [['music', -W / 2, -13, 1], ['fashion', -W / 2, 14, 1], ['film', -28, H / 2, 0], ['food', 28, H / 2, 0], ['creators', W / 2, -13, 1], ['gaming', W / 2, 14, 1], ['front', 0, H / 2, 0]];
+  const leaf = {}; for (const [k, x, z, side] of DOORS) { const slab = (w, h, d, col) => side ? box(d, h, w, x, z, col) : box(w, h, d, x, z, col); slab(DW + 2.4, 8.4, 2.6, 0xF4F5F1); slab(DW, 6.9, 3, 0x05201E); if (k !== 'front') leaf[k] = slab(DW, 6.9, 3.4, 0xFF5426); }
   S.door = { mood: 'chalk', ask: [], open: new Set(), all() { return new Set([...this.open, ...this.ask, 'front']).size > 6; }, enter() {
-      G.visible = true; this.rise = 0; this.up = true; this.in = 0; this.total = 0; this.open = new Set(); C.push = .8; C.youAt = [12, 47];
+      G.visible = true; this.rise = 0; this.up = true; this.in = 0; this.total = 0; this.open = new Set(); C.push = .8; C.youAt = [9, H / 2 + 10]; this.free = seats(Math.min(N, 5400) * .148 * 6.5); this.place = {};
       const each = Math.floor(Math.min(N, 5400) * .148), front = Math.floor(each * .42); this.crowd = {}; let i = 1;
       for (const [k, x, z, side] of DOORS) {
         const c = k === 'front' ? front : each, list = this.crowd[k] = [];
-        for (let q = 0; q < c && i < C.n; q++, i++) { const far = 5 + Math.pow(Math.random(), .8) * (side ? 19 : 17), wide = rnd(-1, 1) * (14 + far * .22); const s = Math.sign(side ? x : z); C.send(i, side ? x + s * far : x + wide * (k === 'front' ? 1.4 : 1), side ? z + wide * .95 : z + s * far, 1.4 + Math.random(), { awake: k === 'front' ? 1 : 0, kit: 0 }); list.push(i); }
+        for (let q = 0; q < c && i < C.n; q++, i++) { const far = 5 + Math.pow(Math.random(), .8) * (side ? 19 : 17), wide = rnd(-1, 1) * (14 + far * .22); const s = Math.sign(side ? x : z); C.send(i, side ? x + s * far : x + wide * .8, side ? z + wide * .95 : z + s * far, 1.4 + Math.random(), { awake: k === 'front' ? 1 : 0, kit: 0 }); list.push(i); }
         this.total += list.length;
       }
       for (; i < C.n; i++) { const a = rnd(0, 6.283), r = rnd(150, 260); C.send(i, Math.cos(a) * r, Math.sin(a) * r, 2, { awake: 0, roam: 1, gone: true }); }
-      C.look({ w: W + 20, d: H + 26, pitch: tall() ? 46 : 33, yaw: tall() ? 0 : 14, swing: .4, high: 4, region: tall() ? [-.06, .09, 1.06, .53] : [.44, .12, 1.0, .98] }); ui.doors(DOORS.filter(d => d[0] !== 'front').map(([k, x, z, side]) => [k, x + (side ? Math.sign(x) * 5 : 0), 7.5, z - (side ? 0 : 3)]));
+      C.look({ w: W + 12, d: H + 30, pitch: tall() ? 44 : 34, yaw: tall() ? 12 : 26, swing: .55, high: 14, region: tall() ? [-.02, .09, 1.02, .53] : [.4, .09, 1.0, .98] }); ui.doors(DOORS.filter(d => d[0] !== 'front').map(([k, x, z, side]) => [k, x + (side ? Math.sign(x) * 4 : 0), 10, z + (side ? 0 : 3)]));
       for (const k in leaf) leaf[k].position.y = 0; this.timer = setTimeout(() => this.go('front'), 1900); ui.inside(0, this.total, 0); for (const k of this.ask.splice(0)) this.go(k);
     },
-    seat() { let x, z; do { x = rnd(-W / 2 + 3, W / 2 - 3); z = rnd(-H / 2 + 3, H / 2 - 3); } while (Math.abs(x) < 40 && Math.abs(z) < 26 && Math.random() < .93); return [x, z]; },
+    // a free seat, on the side you came in by
+    take(x, z) { const F = this.free; if (!F.length) return [rnd(-30, 30), rnd(-18, 18), 0, 0]; let b = 0, bd = 1e9; for (let q = 0; q < 26; q++) { const j = Math.random() * F.length | 0, d = (F[j][0] - x) ** 2 + (F[j][1] - z) ** 2; if (d < bd) { bd = d; b = j; } } const P = F[b]; F[b] = F[F.length - 1]; F.pop(); return P; },
     go(k) {
       if (this.open.has(k)) return; this.open.add(k); if (k !== 'front') { sound.thunk(); sound.roar(.35, 1.6); } const [, x, z, side] = DOORS.find(d => d[0] === k), s = Math.sign(side ? x : z), gap = () => rnd(-DW * .36, DW * .36);
       this.crowd[k].map(i => [Math.hypot(C.x[i] - x, C.z[i] - z), i]).sort((a, b) => a[0] - b[0]).forEach(([, i], q) => {
-        const [sx, sz] = this.seat(), a = gap(), wait = calm ? 0 : q * (phone ? 4.5 : 3.2); C.ta[i] = 1;
-        setTimeout(() => { if (!this.on) return; this.in++; if (q % 9 === 0) sound.step(); C.act[i] = 1 + (i % 3 > 0); C.send(i, sx, sz, rnd(2, 3.2), { awake: 1, via: side ? [x + s * 3.4, z + a, x - s * 4, z + a] : [x + a, z + s * 3.4, x + a, z - s * 4] }); }, wait + 200);
+        const P = this.take(x, z), [sx, sz] = P, a = gap(), wait = calm ? 0 : q * (phone ? 4.5 : 3.2); C.ta[i] = 1;
+        setTimeout(() => { if (!this.on) return; this.in++; if (q % 9 === 0) sound.step(); C.act[i] = 1 + (i % 3 > 0); C.send(i, sx, sz, rnd(2, 3.2), { awake: 1, via: side ? [x + s * 3.4, z + a, x - s * 4, z + a] : [x + a, z + s * 3.4, x + a, z - s * 4] }); C.th[i] = P[3]; this.place[i] = P[2]; }, wait + 200);
       });
       ui.inside(this.in, this.total, this.open.size - 1);
     },
-    tick(dt) { if (!calm) for (const k of this.open) for (const i of this.crowd[k]) if (!C.via[i] && Math.abs(C.x[i]) < W / 2 && Math.abs(C.z[i]) < H / 2) C.te[i] = .7; this.rise += ((this.up ? 1 : 0) - this.rise) * (1 - Math.exp(-dt * 3.4)); for (const m of parts) { m.u.uRise.value = this.rise; m.u.uFade.value = this.rise; } for (const k in leaf) if (this.open.has(k)) leaf[k].position.y += (-6.4 - leaf[k].position.y) * (1 - Math.exp(-dt * 5)); ui.inside(this.in, this.total, this.open.size - 1); },
-    leave() { clearTimeout(this.timer); this.up = false; ui.doors(null); for (let i = 1; i < C.n; i++) C.act[i] = 0; } };
+    tick(dt) { if (!calm) for (const k of this.open) for (const i of this.crowd[k]) if (!C.via[i] && Math.abs(C.x[i]) < W / 2 && Math.abs(C.z[i]) < H / 2) { C.te[i] = .7; }
+      for (const k of this.open) for (const i of this.crowd[k]) if (!C.via[i] && this.place[i] != null && Math.abs(C.x[i] - C.tx[i]) + Math.abs(C.z[i] - C.tz[i]) < 7) C.ty[i] = this.place[i];
+      this.rise += ((this.up ? 1 : 0) - this.rise) * (1 - Math.exp(-dt * 3.4)); for (const m of parts) { m.u.uRise.value = this.rise; m.u.uFade.value = this.rise; } for (const k in leaf) if (this.open.has(k)) leaf[k].position.y += (-7 - leaf[k].position.y) * (1 - Math.exp(-dt * 5)); ui.inside(this.in, this.total, this.open.size - 1); },
+    leave() { clearTimeout(this.timer); this.up = false; ui.doors(null); for (let i = 1; i < C.n; i++) { C.act[i] = 0; C.ty[i] = 0; } } };
   S.sweep = dt => { if (!S.door.on && G.visible) { S.door.rise *= Math.exp(-dt * 6); for (const m of parts) { m.u.uRise.value = S.door.rise; m.u.uFade.value = S.door.rise; } if (S.door.rise < .01) G.visible = false; } };
 
   /* 5. Idols sell, influencers inform */
   S.cast = { mood: 'aqua', enter() {
-      const X = this.X = tall() ? 13.5 : 17, m = this.m = Math.min(N - 2, phone ? 1500 : 2800); this.saw = this.joined = 0; this.busy = 0; this.sent = {};
-      const p = []; while (p.length < m * 2) { const x = rnd(-X * 1.55, X * 1.55), z = rnd(-34, 17); if (Math.hypot(Math.abs(x) - X, z) > 9) p.push(x, z); }
+      const X = this.X = tall() ? 7.4 : 10, m = this.m = Math.min(N - 2, phone ? 800 : 1500); this.saw = this.joined = 0; this.busy = 0; this.sent = {};
+      const p = []; while (p.length < m * 2) { const x = rnd(-X * 1.55, X * 1.55), z = rnd(-26, 10); if (Math.hypot(Math.abs(x) - X, z) > 4.2) p.push(x, z); }
       C.form(p, { first: 3, awake: 0, time: 1.2, out: [105, 220] });
-      C.p.fit[1] = C.p.fit[2] = 4; C.p.head[1] = 4; C.p.head[2] = 3; C.send(1, -X, 0, 1.5, { awake: 1, kit: 1, size: 17, still: true }); C.send(2, X, 0, 1.5, { awake: 1, kit: 1, size: 17, still: true });
-      C.look({ w: X * 3.1, d: 24, pitch: tall() ? 16 : 8, swing: .35, high: 33, region: tall() ? [.0, .1, 1, .54] : [.41, .1, .99, .96] }); C.youAt = [0, 22]; ui.stars([[-X, 33, 0], [X, 33, 0]]); ui.cast(0, 0, m, '');
+      C.p.fit[1] = C.p.fit[2] = 4; { const d = C.p.attr.iS; d.array[8] = d.array[4] = .3; d.array[9] = d.array[5] = .62; d.needsUpdate = true; } C.p.head[1] = 4; C.p.head[2] = 3; C.send(1, -X, 0, 1.5, { awake: 1, kit: 1, size: 9, still: true }); C.send(2, X, 0, 1.5, { awake: 1, kit: 1, size: 9, still: true });
+      C.fog = [75, 190]; C.look({ w: X * 3.05, d: 11, pitch: tall() ? 14 : 7, swing: .35, high: 18.4, region: tall() ? [.0, .1, 1, .54] : [.41, .1, .99, .96] }); C.youAt = [0, 11]; C.youSize = 1.1; ui.stars([[-X, 18, 0], [X, 18, 0]]); ui.cast(0, 0, m, '');
     },
     notice(x, then) { const seen = new Set(); C.hop[x < 0 ? 1 : 2] = 1; C.wave(x, 0, calm ? 9999 : 46, i => { if (i < 3 || i >= 3 + this.m || seen.has(i)) return; seen.add(i); if (C.ta[i] < .9) { this.saw++; C.ta[i] = 1; } C.th[i] = Math.atan2(x - C.x[i], -C.z[i]); C.hop[i] = calm ? 0 : .6; then?.(i); }); },
     send(k) {
       if (this.busy > C.t) return; this.busy = C.t + 1.5; if (k === 'idol') { sound.roar(1, 3); } else sound.clap(8, .5);
-      if (k === 'influencer') { this.sent.i = 1; let q = 0; const spots = around(-this.X, 0, 60, 5.4); this.notice(-this.X, i => { if (Math.random() < .018 && C.kit[i] !== 1 && q < 59) { this.joined++; C.kit[i] = 1; C.send(i, spots[q * 2], spots[q * 2 + 1], 1.6, { awake: 1 }); q++; } }); setTimeout(() => this.on && ui.cast(this.saw, this.joined, this.m, 'influencer'), 1700); }
-      else { this.sent.d = 1; const spots = around(this.X, 0, this.m, 5.4, .9); let q = 0; this.notice(this.X, i => { if (Math.random() < .86 && C.kit[i] !== 1) { const s = q++; setTimeout(() => { if (!this.on) return; this.joined++; C.kit[i] = 1; C.send(i, spots[s * 2], spots[s * 2 + 1], rnd(1.4, 2.4), { awake: 1 }); C.act[i] = s % 4 ? 2 : 3; C.te[i] = calm ? 0 : .5 + Math.random() * .5; C.th[i] = Math.atan2(this.X - spots[s * 2], -spots[s * 2 + 1]); }, calm ? 0 : rnd(200, 900)); } }); setTimeout(() => this.on && ui.cast(this.saw, this.joined, this.m, 'idol'), 2600); }
+      if (k === 'influencer') { this.sent.i = 1; let q = 0; const spots = around(-this.X, 0, 60, 2.9); this.notice(-this.X, i => { if (Math.random() < .018 && C.kit[i] !== 1 && q < 59) { this.joined++; C.kit[i] = 1; C.send(i, spots[q * 2], spots[q * 2 + 1], 1.6, { awake: 1 }); q++; } }); setTimeout(() => this.on && ui.cast(this.saw, this.joined, this.m, 'influencer'), 1700); }
+      else { this.sent.d = 1; const spots = around(this.X, 0, this.m, 2.9, .9); let q = 0; this.notice(this.X, i => { if (Math.random() < .86 && C.kit[i] !== 1) { const s = q++; setTimeout(() => { if (!this.on) return; this.joined++; C.kit[i] = 1; C.send(i, spots[s * 2], spots[s * 2 + 1], rnd(1.4, 2.4), { awake: 1 }); C.act[i] = s % 4 ? 2 : 3; C.te[i] = calm ? 0 : .5 + Math.random() * .5; C.th[i] = Math.atan2(this.X - spots[s * 2], -spots[s * 2 + 1]); }, calm ? 0 : rnd(200, 900)); } }); setTimeout(() => this.on && ui.cast(this.saw, this.joined, this.m, 'idol'), 2600); }
     },
     tick() { ui.cast(this.saw, this.joined, this.m); },
-    leave() { ui.stars(null); C.sz[1] = C.sz[2] = 1; C.fog = null; for (let i = 1; i < C.n; i++) C.act[i] = 0; } };
+    leave() { C.youSize = 0; ui.stars(null); C.sz[1] = C.sz[2] = 1; C.fog = null; for (let i = 1; i < C.n; i++) C.act[i] = 0; } };
 
   /* 6. The work, in people */
-  S.record = { mood: 'golden', enter() { this.i = -1; this.show(ui.stat()); }, show(i) { if (i === this.i) return; this.i = i; spell(ui.STATS[i][0], { box: { w: 112, h: 78 }, stretch: tall() ? 1.28 : 2.1, pitch: tall() ? 58 : 36, region: tall() ? [.08, .13, .92, .5] : [.42, .16, .96, .88] }); if (!tall()) C.youAt = [0, 42]; }, tick() { this.show(ui.stat()); } };
-  S.company = { mood: 'golden', tint: [.86, .91, .91], enter() { C.form(scatter(Math.floor(N * .3), 330, 190, 1), { time: 2, awake: 0, stay: true }); for (let i = 1; i < C.n; i++) C.roam[i] = 1; C.look({ w: 150, d: 90, pitch: 40, region: [0, 0, 1, 1] }); C.youAt = tall() ? [0, 160] : [66, 36]; } };
+  S.record = { mood: 'golden', enter() { this.i = -1; this.show(ui.stat()); }, show(i) { if (i === this.i) return; this.i = i; spell(ui.STATS[i][0], { box: { w: 112, h: 78 }, stretch: tall() ? 1.28 : 2.1, pitch: tall() ? 58 : 36, region: tall() ? [.08, .13, .92, .5] : [.05, .2, .95, .72] }); if (!tall()) C.youAt = [34, 30]; }, tick() { this.show(ui.stat()); } };
+  S.company = { mood: 'golden', sun: [-1.2, 1.6], enter() {
+      const L = this.L = tall() ? 3.6 : 10, m = this.m = Math.min(N, tall() ? 90 : 230), x0 = C.x[0] = 0; this.go = []; C.z[0] = 1.5; C.push = 0; C.auto = true; C.youSize = 1.04; C.pace = 2.2; C.fog = [20, 60]; this.t0 = C.t; C.path = calm ? null : t => [x0 + (t - this.t0) * .78 + 2, 1.5]; C.youAt = [2, 1.5];
+      for (let i = 1; i < C.n; i++) { if (i > m) { C.send(i, rnd(-200, 200), -120 - rnd(0, 90), 2, { awake: 0, kit: 0, gone: true }); continue; } const f = i / m, z = -f * f * 30 - .3, x = rnd(-1, 1) * (L + f * f * 14); C.send(i, x, z, 1.5, { awake: 1, kit: 0 }); C.x[i] = C.tx[i] = x; C.z[i] = z; C.size[i] = 0; C.th[i] = calm ? 0 : 1.57; this.go[i] = [.78 + rnd(-.16, .2), L + f * f * 14]; C.act[i] = 0; }
+      C.look({ swing: 0 }, 1.6, () => ({ x: C.x[0] - (tall() ? 0 : 2.4), y: 1.35, z: 0, pitch: .045, yaw: -.12 + ui.prog() * .24, dist: tall() ? 17 : 13.6, fov: 24, ox: 0, oy: tall() ? -.66 : -.68 }));
+    },
+    tick() { if (calm) return; const cx = C.x[0]; for (let i = 1; i <= this.m; i++) { const g = this.go[i]; if (!g) continue; if (C.x[i] - cx < -g[1]) { C.x[i] += g[1] * 2; } else if (C.x[i] - cx > g[1]) C.x[i] -= g[1] * 2; C.tx[i] = C.x[i] + 4; C.max[i] = g[0]; } },
+    leave() { C.push = 1; C.auto = false; C.youSize = 0; C.pace = 0; C.fog = null; C.path = null; } };
 
   /* 7. Matt, made of other people */
   S.me = { mood: 'chalk', sun: [.12, .08], enter() {

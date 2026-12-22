@@ -53,7 +53,7 @@ const lookMat = head => new THREE.ShaderMaterial({ uniforms: shared, side: THREE
     void main() {
       vec3 n = normalize(vN + 1e-5), e = normalize(cameraPosition - vW); if (!gl_FrontFacing) n = -n; float k = vK, awake = vI.x, fine = 1. - smoothstep(.0012, .005, fwidth(vR.y));
       float top = cloth(vS.x, 0.).x * 0. + vS.x, gloss = 0., soft = 0., flesh = 0.; vec3 c, T = cloth(vS.x, uDark), L = mix(vS.y < .5 ? vec3(.06,.1,.11) : vS.y < .7 ? vec3(.2,.29,.38) : vS.y < .86 ? vec3(.74,.68,.57) : vec3(.9,.9,.87), cloth(vS.y, 1.), uDark * .6); if (k > .5 && k < 1.5) T = uKit;
-      bool you = k > 2.5; if (you) { T = uYou; L = uYou * .8; }
+      if (k < -.5) { float v = fract(vS.x * 13.7); T = mix(v < .5 ? vec3(.02,.2,.2) : v < .8 ? vec3(.02,.3,.29) : vec3(.05,.12,.13), vec3(.98,.97,.93) * (.86 + .14 * v), uDark); L = T * mix(.8, .94, uDark); } bool you = k > 2.5; if (you) { T = uYou; L = uYou * .8; }
       if (is(0.)) { c = skin(vS.z); flesh = 1.; gloss = .16;
         ${head ? `vec2 f = vec2(abs(vR.x), vR.y); float front = smoothstep(.06, .085, vR.z);
         c = mix(c, c * vec3(1.06, .74, .68), front * .5 * exp(-dot((f - vec2(.05, 1.635)) / vec2(.022, .02), (f - vec2(.05, 1.635)) / vec2(.022, .02)))); c = mix(c, c * vec3(.86, .55, .52), front * .45 * smoothstep(1.15, .85, length(vec2(vR.x / .02, (vR.y - 1.6085 - f.x * .12) / .0085)))); float grin = line(vR.y - 1.6075 - vR.x * vR.x * (9. + 9. * fract(vS.x * 17.3)) * awake, .0013 + .0007 * fract(vS.y * 11.)) * smoothstep(.029, .023, f.x); c = mix(c, c * vec3(.38, .22, .22), front * grin);

@@ -17,6 +17,7 @@ A portfolio for Matt King where thousands of tiny 3D people act out every idea. 
 - `tools/`: turns a portrait into `src/face.json`. Run `darkness.py`, then `portrait.mjs`.
 - `tools/sculpt.py` models the people: six outfits, nine heads. Run it from this folder (`pip install numpy scipy scikit-image fast-simplification`) and it rewrites `src/sculpt-near.js` and `src/sculpt-mid.js`.
 - `src/post.js` is the lens (shallow focus, glow, grain) and `src/sky.js` is the sky, stars, dust, confetti and the air round the planet. The ground curls into a planet through `C.curlTo`; each scene's light is a row in `MOODS` in `src/scenes.js`.
+- `src/bowl.js`: the stadium with the side doors: seats, roof, floodlights, pitch.
 - `src/stadium.js`: the tunnel, the pitch, the stands and the floodlights.
 - `src/sound.js`: the crowd noise, made from scratch in the browser. It's off until someone presses Sound.
 - `src/poster.js`: the pictures people can keep.

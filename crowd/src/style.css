@@ -17,7 +17,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
 
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);padding:14px var(--gut);transition:color .5s}
 header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;background:linear-gradient(var(--bg) 62%,transparent);opacity:0;transition:opacity .4s}
-[data-now=company] header::before,[data-now=writing] header::before,[data-now=brief] header::before,[data-now=book] header::before,[data-now=me] header::before{opacity:1}
+[data-now=writing] header::before,[data-now=brief] header::before,[data-now=book] header::before,[data-now=me] header::before{opacity:1}
 header .name{font-weight:800;font-stretch:120%;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding:10px 0}
 header nav{display:flex;gap:clamp(14px,2vw,30px)}header nav a{text-decoration:none;font-size:15px;font-weight:550;padding:10px 0}header nav a:hover,header nav a[aria-current]{text-decoration:underline}
 header .snd{background:none;border:0;color:inherit;font:550 15px var(--font);padding:10px 0;cursor:pointer}header .snd:hover{text-decoration:underline}
@@ -55,7 +55,7 @@ section{position:relative}
 .stats button:hover,.stats [aria-current=true]{opacity:1}.stats b{font-size:24px;font-weight:800;font-stretch:110%;letter-spacing:-.03em;line-height:1}.stats [aria-current=true] span{font-weight:650}
 .flow{padding:max(120px,18vh) var(--gut)}.flow .inner{display:grid;gap:clamp(20px,3.4vh,36px)}
 #writing{background:var(--bg);transition:background .6s}
-.names{font-size:clamp(25px,3.5vw,58px);line-height:1.12;font-weight:700;font-stretch:108%;letter-spacing:-.03em;text-wrap:pretty}.soft{color:#A6DDD3}
+.names{font-size:clamp(25px,3.5vw,58px);line-height:1.12;font-weight:700;font-stretch:108%;letter-spacing:-.03em;text-wrap:pretty}.soft{color:#C4EFE6}
 .route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}.route b{display:inline-block;min-width:3.1em;font-weight:750}
 
 .js .tool .stage{position:static;height:auto;min-height:130svh;align-items:flex-start;padding-top:max(110px,15vh)}
@@ -112,3 +112,14 @@ dialog{border:0;border-radius:22px;padding:18px;max-width:min(92vw,900px);backgr
 .js header::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(var(--bg),transparent);opacity:.55;pointer-events:none;transition:opacity .6s}.js.intro header::before{opacity:0}
 @media(max-width:760px){.js[data-dark="1"] #eala .stage::before,.js[data-dark="1"] #record .stage::before{content:"";position:absolute;inset:38% 0 0;z-index:-1;background:linear-gradient(transparent,var(--bg) 26%);pointer-events:none}}
 @media(min-width:761px){.js[data-dark="1"] #eala .stage::before{content:"";position:absolute;inset:0 38% 0 0;z-index:-1;background:linear-gradient(90deg,var(--bg),transparent);opacity:.8;pointer-events:none}}
+
+/* the results: one number across the whole screen, and the list along the bottom */
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+  #record .stage{align-items:stretch}#record .words{width:100%;display:flex;flex-direction:column;justify-content:space-between}#record h2{font-size:clamp(30px,3.4vw,60px)}
+  #record .stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
+  #record .stats button{grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0 0;font-size:15px;line-height:1.35;align-content:start;height:100%;border-top:2px solid color-mix(in srgb,var(--fg) 34%,transparent)}#record .stats [aria-current=true]{border-color:var(--fg)}
+}
+/* who it was with: names above, everyone walking below */
+.js #company{height:190svh;padding:0}.js #company .inner{position:sticky;top:0;height:100svh;align-content:start;gap:clamp(12px,2vh,22px);padding:clamp(84px,12vh,120px) var(--gut) 0}
+#company h2{font-size:clamp(22px,2vw,34px);letter-spacing:-.03em}.js #company .names{font-size:clamp(17px,min(2.85vw,4.6vh),58px);line-height:1.1}
+@media(max-width:819px),(max-aspect-ratio:1/1){.js #company .names{font-size:clamp(16px,min(4.9vw,2.55vh),34px);line-height:1.2}}
