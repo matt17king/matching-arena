@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-22 (morning run)
+- Suggested 1: Liverpool x Kodansha project AKIRA onto Anfield (Sat 19 Dec, before the 2-1 win over Tottenham): scenes from the 1988 film across the club crest and stadium roof, from 4pm until an hour after the match, free to see at the Main Stand corner and Paisley Square; Kodansha published the original manga and is the club's official publication partner (liverpoolfc.com 18 Dec, VERSUS 21 Dec)
+- Suggested 2: Jay-Z's Super Bowl half-time trailer "The Distance" (Mon 21 Dec), narrated by daughter Rumi Carter, nine; black and white, filmed at Marcy Projects, directed by Melina Matsoukas, released by Apple Music; show is 14 Feb 2027 (Billboard, Variety 22 Dec). Outlets differ on whether it is the first or second trailer
+- Suggested 3: Kaka joins BTS for "Run BTS 2.0" in Sao Paulo: 55-second teaser out 21 Dec, two episodes on Christmas Day and New Year's Day at 8pm KST (Hypebeast 21 Dec, Kpop Herald). Flagged: only the teaser is out
+- Runner-up: NCAA women's volleyball final, record 30,694 at the Alamodome, beating a 2002 record (NCAA, 20 Dec); Snapdragon "Jamme, Jamme" with Kimi Antonelli, by emotion studios (Roastbrief, Ads of the World 21 Dec); Juventus da Mooca launch in-house kit brand 1924 for their return to the Paulista top tier after 19 years (Footy Headlines)
+- X pack: quote post on Liverpool's AKIRA post ("Most sponsors bring a logo. This one brought its best story."); replies to @usatodaysports (volleyball record), @AppleMusic (The Distance) and @Kpop_Herald (BTS and Kaka)
+- Avoided: Nike ends Kevin Durant's lifetime deal (dispute); YouTubers' AirTag on a warship (investigation); Betway Christmas ads (betting); Man United anniversary, Germany and PSG x Jordan "Wings" kit leaks
+
 ## 2026-12-21 (morning run)
 - Suggested 1: Carlos Tevez "Adios Apache" farewell at La Bombonera (Sun 20 Dec): Apache XI beat Boca Legends 7-5, Tevez four goals, Messi a hat-trick; Tevez wore his own 2004 Nike Air Zoom Total 90 II (Libertadores semi v River, chicken celebration) in the first half and 2016 Magista Obra II in the second; Zeus made two shirts with Tevez choosing the designs, a black "Fuerte Apache" shirt and a patchwork of every club he played for, crest with eleven stars for his Boca titles (Footy Headlines x2, 21 Dec; Open, Firstpost, Rediff for the match)
 - Suggested 2: Kith for The Lord of the Rings, out Mon 21 Dec as Kith's Monday Program for the 25th anniversary of The Fellowship of the Ring: Elijah Wood fronts it; made-to-order 18K gold One Ring by jeweller Greg Yuna; props as products (sword letter openers, Helm of Sauron incense holder, Minas Tirith bookends); with Warner Bros. (Kith blog 18 Dec, Hollywood Reporter 19 Dec, DesignScene 21 Dec)
