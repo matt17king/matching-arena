@@ -53,6 +53,7 @@ function drawPins() { for (const p of pins) { const [x, y] = C.screen(...p.at), 
 function mood(k, now) { const m = MOODS[k]; root.style.setProperty('--fg', m.fg); root.style.setProperty('--bg', m.bg); root.dataset.dark = m.dark ? 1 : 0; $('meta[name=theme-color]').content = m.bg; C?.mood({ ...m, ...(cur?.sun ? { sun: cur.sun } : {}), ...(cur?.tint ? { tint: cur.tint } : {}) }, now); }
 function enter(id, first) {
   if (id === curId) return; if (cur) { cur.on = false; cur.leave?.(); } curId = id; cur = S[id]; if (!cur) return; cur.on = true; root.dataset.now = id; C.path = null; C.lean = 0; sound.level(.12);
+  if (id === 'door') $$('.doors [data-door]').forEach(b => b.setAttribute('aria-pressed', S.door.ask.includes(b.dataset.door)));
   mood(cur.mood, first); cur.enter(first); $$('header nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + ({ eala: 'dormant', door: 'dormant', cast: 'dormant', company: 'record' }[id] || id)));
 }
 const secs = $$('section[data-scene]');
@@ -67,7 +68,7 @@ $$('.stats button').forEach((b, i) => b.onclick = () => { const s = $('#record')
 /* ---------- things you can do ---------- */
 $('#wakeAll').onclick = () => S.dormant?.all?.();
 document.addEventListener('click', e => {
-  const d = e.target.closest('[data-door]'); if (d && S.door) { const k = d.dataset.door; S.door.go(k); $$(`[data-door=${k}]`).forEach(b => b.setAttribute('aria-pressed', 'true')); $('#doorSay').textContent = S.door.open.size - S.door.open.has('front') > 5 ? 'Same sport, same match. All you changed was the way in.' : DOOR_SAY[k]; }
+  const d = e.target.closest('[data-door]'); if (d && S.door) { const k = d.dataset.door; if (S.door.on) S.door.go(k); else S.door.ask.push(k); $$(`[data-door=${k}]`).forEach(b => b.setAttribute('aria-pressed', 'true')); $('#doorSay').textContent = S.door.all() ? 'Same sport, same match. All you changed was the way in.' : DOOR_SAY[k]; }
   const c = e.target.closest('[data-cast]'); if (c && S.cast) S.cast.send(c.dataset.cast);
   if (C && !e.target.closest('a,button,input,textarea,label,dialog,#play')) { const g = C.toGround(e.clientX, e.clientY); if (g) C.wave(g[0], g[1], C.D * .75); }
 });
@@ -106,6 +107,7 @@ $('#shotClose').onclick = () => $('#shot').close();
 
 /* sound, only if you ask for it */
 $('#sound').onclick = e => { const on = sound.toggle(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; if (on) sound.roar(.6, 2); };
+addEventListener('pointerdown', () => curId === 'hello' && S?.hello.skip?.()); addEventListener('keydown', () => curId === 'hello' && S?.hello.skip?.());
 /* turn the planet */
 let grab = null; addEventListener('pointerdown', e => { if (curId === 'book' && C && !e.target.closest('.words,header')) { grab = [e.clientX, e.clientY]; C.held = true; } }); addEventListener('pointermove', e => { if (!grab) return; const dx = e.clientX - grab[0], dy = e.clientY - grab[1]; grab = [e.clientX, e.clientY]; C.spin[1] += dx * .006; C.spin[0] = Math.max(-1.2, Math.min(1.2, C.spin[0] + dy * .004)); C.spinV = [Math.max(-2, Math.min(2, dy * .1)), Math.max(-3, Math.min(3, dx * .22))]; }, { passive: true }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { grab = null; if (C) C.held = false; });
 /* walk with the keyboard */
@@ -122,18 +124,18 @@ $('#kCopy').onclick = e => { const l = letter(); copy(`To: ${EMAIL}\nSubject: ${
 /* ---------- go ---------- */
 async function start() {
   try { await Promise.race([document.fonts.load('900 100px "Mona Sans Variable"', 'MATT KING'), new Promise(r => setTimeout(r, 2500))]); } catch {}
-  try { C = new Crowd($('#crowd'), N); } catch (e) { console.warn('No WebGL, showing the words on their own', e); root.classList.remove('js', 'intro'); $('#crowd').remove(); $$('.stage button[data-cast],.doors,#wakeAll,#tifo,.count').forEach(x => x.remove()); return; }
+  try { const mid = await import('./sculpt-mid.js'); C = new Crowd($('#crowd'), N); C.fig.add(1, mid); } catch (e) { console.warn('No WebGL, showing the words on their own', e); root.classList.remove('js', 'intro'); $('#crowd').remove(); $$('.stage button[data-cast],.doors,#wakeAll,#tifo,.count').forEach(x => x.remove()); return; }
   S = scenes(C, ui); if (location.hash) document.querySelector(CSS.supports('selector(' + location.hash + ')') ? location.hash : 'x-none')?.scrollIntoView({ behavior: 'instant' });
   clearTimeout(window.introEnds); if (spot() !== 'hello') ui.risen(); enter(spot(), true);
   let then = performance.now(), slow = 0, frames = 0, w = innerWidth, h = innerHeight, youSeen = 0;
   const you = $('#you');
   const frame = now => {
     const raw = (now - then) / 1000, dt = Math.min(.05, raw); then = now; enter(spot()); C.scroll = ui.prog(); walk(); cur.tick?.(dt); S.sweep(dt); C.step(dt); C.draw(); drawPins();
-    const [x, y] = C.screen(C.x[0], C.size[0] * 2.3, C.z[0]); youSeen += dt; you.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; you.style.opacity = (curId === 'hello' || curId === 'dormant' && S.dormant.found < 60) ? 1 : 0;
+    const [x, y] = C.screen(C.x[0], C.size[0] * (curId === 'hello' ? 2.04 : 2.12), C.z[0]); youSeen += dt; you.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; you.style.opacity = (curId === 'hello' && !root.classList.contains('intro') || curId === 'dormant' && S.dormant.found < 60) ? 1 : 0;
     if (raw < .25 && ++frames > 40) { slow = slow * .95 + raw * .05; if (slow > .03 && frames > 160) { C.slower(); frames = 40; } }
     requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame); root.classList.add('ready');
+  requestAnimationFrame(frame); root.classList.add('ready'); import('./sculpt-near.js').then(m => C.fig.add(0, m)).catch(() => {});
   addEventListener('resize', () => { C.resize(); if (innerWidth !== w || Math.abs(innerHeight - h) > 140) { w = innerWidth; h = innerHeight; const id = curId; curId = ''; if (cur) { cur.on = false; cur.leave?.(); cur = null; } enter(id); } });
   window.__crowd = { C, S, ui, get id() { return curId; } };
 }

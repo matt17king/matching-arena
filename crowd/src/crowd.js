@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { Lens } from './post.js';
 import { sky, R as GLOBE } from './sky.js';
-import { people, ground, shared, hex, NEAR } from './people.js';
+import { people, ground, veil, shared, hex } from './people.js';
+import { Figures } from './figures.js';
 
 THREE.ColorManagement.enabled = false;
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +16,7 @@ export class Crowd {
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, depth: false, powerPreference: 'high-performance' });
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.info.autoReset = true;
     this.gl.autoClear = false; this.lens = new Lens(this.gl); this.world = new THREE.Scene(); this.sky = sky(this.world); this.curl = this.curlTo = 0; this.curlRate = 1.5; this.spin = [0, 0]; this.spinV = [0, .06]; this.focus = null; this.blurry = .8; this.airRate = 2.6; this.moodTo = {}; this.cam = new THREE.PerspectiveCamera(FOV, 1, 1, 3000);
-    this.p = people(n); this.world.add(ground(), this.p.group);
+    this.cast = new THREE.Scene(); this.p = people(n, this.cast); this.world.add(ground(), veil(), this.p.body); this.fig = new Figures(this.world, this.cast, phone ? [26, 300] : [110, 900]); this.px = [150, 40]; this.sizes = new Uint16Array(128); this.dir = new THREE.Vector3();
     const f = () => new Float32Array(n);
     Object.assign(this, { x: f(), z: f(), vx: f(), vz: f(), tx: f(), tz: f(), h: f(), th: f(), aw: f(), ta: f(), rate: f().fill(4), kit: f(), card: f(), tc: f(), cc: f(), cd: f(), size: f(), full: f(), sz: f(), hop: f(), y: f(), ty: f(), act: f(), en: f(), te: f(), ph: f(), st: f(), max: f().fill(3), wait: f(), roam: new Uint8Array(n), via: new Array(n).fill(null) });
     for (let i = 0; i < n; i++) { this.size[i] = this.full[i] = this.sz[i] = .93 + Math.random() * .16; this.ph[i] = Math.random() * 6; this.h[i] = this.th[i] = Math.random() * 6; }
@@ -88,6 +89,7 @@ export class Crowd {
     k.up.set(-Math.sin(c.yaw) * Math.sin(c.pitch), Math.cos(c.pitch), -Math.cos(c.yaw) * Math.sin(c.pitch)); k.lookAt(c.x, c.y, c.z);
     k.fov = c.fov; k.near = Math.max(.4, c.dist * .04); k.far = c.dist * 8 + 400; k.updateProjectionMatrix(); k.projectionMatrix.elements[8] = -c.ox; k.projectionMatrix.elements[9] = -c.oy; k.projectionMatrixInverse.copy(k.projectionMatrix).invert(); k.updateMatrixWorld();
   }
+  gaze(x, z, h = .5, on = 1) { this.look2 = [x, z, on, h]; }
   screen(x, y, z) { this.v3.set(x, y, z).project(this.cam); return [(this.v3.x + 1) / 2 * this.w, (1 - this.v3.y) / 2 * this.hh]; }
   toGround(px, py) { this.ray.setFromCamera({ x: px / this.w * 2 - 1, y: 1 - py / this.hh * 2 }, this.cam); const p = this.ray.ray.intersectPlane(this.plane, this.v3); return p && [p.x, p.z]; }
 
@@ -96,6 +98,7 @@ export class Crowd {
     this.t += dt; const { x, z, vx, vz, tx, tz, h, th, aw, ta, hop, ph, st, max, roam, via, wait, card, tc, cc, cd, size, n } = this, k = 1 - Math.exp(-dt * 7);
     // light and colour
     const e = 1 - Math.exp(-dt * 3.2), wp = shared.uWipe.value; shared.uTime.value = calm ? 0 : this.t; const ea = 1 - Math.exp(-dt * this.airRate); for (const k in this.moodTo) shared[k].value.lerp(this.moodTo[k], ea); for (const k in this.numTo) shared[k].value = lerp(shared[k].value, this.numTo[k], ea); shared.uSun.value.lerp(this.sunTo, e); shared.uSunDir.value.set(-shared.uSun.value.x, 1, -shared.uSun.value.y).normalize(); const LU = this.lens.out.uniforms; for (const k in this.lensTo) LU[k].value = lerp(LU[k].value, this.lensTo[k], ea); this.lens.bright.uniforms.cut.value = this.cutTo; LU.time.value = this.t % 10; this.lens.dip = Math.max(0, this.lens.dip - dt * 1.5); this.sky.step(dt);
+    if (this.look2) { const g = shared.uGaze.value, e2 = 1 - Math.exp(-dt * 5), L = this.look2; g.x = lerp(g.x, L[0], e2); g.y = lerp(g.y, L[1], e2); g.z = lerp(g.z, L[2], e2); g.w = lerp(g.w, L[3], e2); }
     // the ground, curling up and turning
     this.curl = calm ? this.curlTo : this.curlTo > this.curl ? Math.min(this.curlTo, this.curl + dt * this.curlRate / GLOBE) : Math.max(this.curlTo, this.curl - dt * this.curlRate / GLOBE * Math.max(.06, this.curl * GLOBE)); if (this.curl < .00008 && !this.curlTo) this.curl = 0; shared.uBend.value = this.curl;
     if (!this.held && !calm) { this.spinV[0] *= Math.exp(-dt * 1.6); this.spinV[1] += (.07 - this.spinV[1]) * (1 - Math.exp(-dt * 1.2)); this.spin[0] += this.spinV[0] * dt; this.spin[1] += this.spinV[1] * dt; if (this.curlTo) this.spin[0] *= Math.exp(-dt * .5); } if (!this.curlTo) { this.spin[0] *= Math.exp(-dt * 3); this.spin[1] -= Math.round(this.spin[1] / 6.28319) * 6.28319; this.spin[1] *= Math.exp(-dt * 3); }
@@ -116,8 +119,8 @@ export class Crowd {
     vx[0] = lerp(vx[0], d0 > .05 ? dx0 / d0 * sp0 : 0, k * 1.4); vz[0] = lerp(vz[0], d0 > .05 ? dz0 / d0 * sp0 : 0, k * 1.4);
     const Y = [x[0], z[0]], R = clamp(D * .024, 1.6, 6) * this.push, R2 = R * R;
     for (const w of this.waves) { w.p = w.r; w.r += w.speed * dt; } this.waves = this.waves.filter(w => w.r < 420);
-    const A = this.p.attr.iA.array, B = this.p.attr.iB.array, C = this.p.attr.iC.array, E = this.p.attr.iD.array, S = this.p.attr.iS.array, M = this.p.near, { y, ty, act, en, te } = this, cam = this.cam.position, cut = Math.pow(this.hh / (2 * Math.tan(c.fov * Math.PI / 360)) * 1.8 / (this.lite ? 130 : 44), 2);
-    let q0 = 0; const damp = 1 - Math.exp(-dt * 6), up = Math.max(1, D * .009);
+    const A = this.p.attr.iA.array, B = this.p.attr.iB.array, C = this.p.attr.iC.array, E = this.p.attr.iD.array, S = this.p.attr.iS.array, FG = this.fig, { fit, head } = this.p, { y, ty, act, en, te } = this, cam = this.cam.position, foc = this.hh / (2 * Math.tan(c.fov * Math.PI / 360)) * 1.8, wide = Math.max(1.4, this.w / this.hh * 1.25 + .3) * Math.tan(c.fov * Math.PI / 360), fw = this.cam.getWorldDirection(this.dir), need = [this.lite ? 400 : this.px[0], this.lite ? 90 : this.px[1]], sizes = this.sizes.fill(0); FG.begin();
+    const damp = 1 - Math.exp(-dt * 6), up = Math.max(1, D * .009);
     for (let i = 0; i < n; i++) {
       if (i) {
         let dx = tx[i] - x[i], dz = tz[i] - z[i]; const d = Math.sqrt(dx * dx + dz * dz);
@@ -139,13 +142,15 @@ export class Crowd {
       const j = i * 4; A[j] = x[i]; A[j + 1] = z[i]; A[j + 2] = h[i]; A[j + 3] = Math.sin(hop[i] * Math.PI) * .8 * up + y[i];
       B[j] = aw[i]; B[j + 1] = ph[i]; B[j + 2] = st[i]; B[j + 3] = size[i]; C[j] = this.kit[i]; C[j + 1] = card[i]; C[j + 2] = cc[i]; C[j + 3] = Math.min(1, hop[i] * 2.5);
       y[i] += (ty[i] - y[i]) * (1 - Math.exp(-dt * 3)); en[i] += (te[i] - en[i]) * k; E[j] = act[i]; E[j + 2] = y[i]; E[j + 3] = en[i];
-      const cx = x[i] - cam.x, cy = y[i] + 1 - cam.y, cz = z[i] - cam.z, close = q0 < NEAR && !this.curl && size[i] > .05 && cx * cx + cy * cy + cz * cz < cut * size[i] * size[i]; E[j + 1] = close ? 1 : 0;
-      if (close) { const o = q0++ * 4; for (let q = 0; q < 4; q++) { M.iA.array[o + q] = A[j + q]; M.iB.array[o + q] = B[j + q]; M.iC.array[o + q] = C[j + q]; M.iD.array[o + q] = E[j + q]; M.iS.array[o + q] = S[j + q]; } }
+      const cx = x[i] - cam.x, cy = y[i] + 1 - cam.y, cz = z[i] - cam.z;
+      let close = 0; if (!this.curl && size[i] > .05) { const z0 = cx * fw.x + cy * fw.y + cz * fw.z; if (z0 > .3) { const px = foc * size[i] / z0, off = cx * cx + cy * cy + cz * cz - z0 * z0, lim = z0 * wide + 3 * size[i]; if (px > 20 && off < lim * lim) sizes[Math.min(127, Math.log2(px) * 10 | 0)]++; if (px > need[1] && off < lim * lim) { let t = px > need[0] ? 0 : 1; if (t === 0 && !FG.room(0)) t = 1; if (FG.room(t)) { close = 1; E[j + 1] = 1; FG.put(t, fit[i], head[i], j, A, B, C, E, S); } } } } E[j + 1] = close;
     }
     for (const q of ['iA', 'iB', 'iC', 'iD']) this.p.attr[q].needsUpdate = true;
-    if (q0) for (const q in M) M[q].needsUpdate = true; this.p.close(q0);
+    FG.end();
+    // the biggest people on screen always get the best models: find the size at which we'd run out
+    for (let t = 0, sum = 0, b = 127, room = 0; t < 2; t++) { room += FG.caps[t] * .94; while (b >= 0 && sum + sizes[b] <= room) sum += sizes[b--]; const at = Math.max([phone ? 210 : 135, phone ? 34 : 25][t], b < 0 ? 0 : 2 ** ((b + 1) / 10)); this.px[t] = at > this.px[t] ? at : Math.max(at, this.px[t] * .98); }
   }
-  draw() { this.lens.draw(this.world, this.cam); }
+  draw() { this.lens.draw(this.world, this.cam, this.cast); }
   // If a device can't keep up, soften the picture before dropping people
   slower() { if (this.dpr > 1) { this.dpr = Math.max(1, this.dpr - .5); this.resize(); return true; } this.lite = 1; return false; }
 }
