@@ -152,10 +152,10 @@ def olive_tree(loc, h=2.6, r=1.0, seed=1, n=3600, pot=None, mats=('olive', 'oliv
     with light_by('vert'):
         fork = Vector((x + q.uniform(-.1, .1), y + q.uniform(-.1, .1), z + h * .36)); tube(spline([(x, y, z - .05), (x + .06, y - .04, z + h * .14), (x - .03, y + .03, z + h * .25), fork], 5), lambda u: .115 - .035 * u + .02 * sin(u * 14 + seed), 'bark', 12); C = []
         for i in range(7):
-            a = 2 * pi * i / 7 + q.random(); e = Vector((x + cos(a) * r * q.uniform(.45, .72), y + sin(a) * r * q.uniform(.45, .72), z + h * q.uniform(.6, .86))); m = fork.lerp(e, .5) + Vector((0, 0, .1)); tube(spline([fork, m, e], 5), lambda u: .055 * (1 - .75 * u), 'bark', 7); C.append((*e, r * q.uniform(.42, .56)))
+            a = 2 * pi * i / 7 + q.random(); e = Vector((x + cos(a) * r * q.uniform(.3, .62), y + sin(a) * r * q.uniform(.3, .62), z + h * q.uniform(.56, .9))); m = fork.lerp(e, .5) + Vector((0, 0, .1)); tube(spline([fork, m, e], 5), lambda u: .055 * (1 - .75 * u), 'bark', 7); C.append((*e, r * q.uniform(.44, .58)))
             for k in range(2): f = e + Vector((q.gauss(0, .3), q.gauss(0, .3), q.uniform(.0, .3))) * r; tube([m, f], lambda u: .022 * (1 - .7 * u), 'bark', 5); C.append((*f, r * q.uniform(.3, .46)))
-        C.append((x, y, z + h * .82, r * .55))
-    leaves(C, n, .034, mats, 0, .82, 2.8, seed)
+        C += [(x, y, z + h * .84, r * .6), (x, y, z + h * 1.0, r * .42), (x, y, z + h * .62, r * .6)]
+    leaves(C, n, .04, mats, 0, .95, 3.0, seed)
 def planter(x, y, w, d, h, m='concrete_dk', z=0, shrubs=True, seed=2, n=1500):
     for a in ((x - w / 2, x + w / 2, y - d / 2, y - d / 2 + .05), (x - w / 2, x + w / 2, y + d / 2 - .05, y + d / 2), (x - w / 2, x - w / 2 + .05, y - d / 2, y + d / 2), (x + w / 2 - .05, x + w / 2, y - d / 2, y + d / 2)): slab(*a, z, z + h, m, .004)
     slab(x - w / 2 + .04, x + w / 2 - .04, y - d / 2 + .04, y + d / 2 - .04, z, z + h - .06, 'soil', 0)
@@ -207,3 +207,30 @@ def pierced(U, V, holes, fn, m, nu=120, nv=40, **k):  # a sheet with rounded hol
         return ix[(j, i)]
     for j, i in zip(*np.nonzero(on)): fs.append([q(j, i), q(j, i + 1), q(j + 1, i + 1), q(j + 1, i)])
     me = bpy.data.meshes.new('p'); me.from_pydata(vs, [], fs); me.update(); return put(me, m, smooth=60, **k)
+
+def palm(loc, h=8, lean=(.8, 0), seed=1, n=24, L=2.9, rows=26):  # a coconut palm: a leaning trunk and a crown of long feathered leaves
+    q = random.Random(seed); x, y, z = loc; T_ = lambda u: Vector((x + lean[0] * u ** 1.7, y + lean[1] * u ** 1.7, z + h * u)); tp = T_(1)
+    with light_by('vert'):
+        tube([T_(i / 22) for i in range(23)], lambda u: (.2 - .085 * u + .09 * max(0, 1 - u * 9)) * (1 + .05 * sin(u * 150)), 'bark', 14); tube([tp + Vector((0, 0, -.25)), tp + Vector((0, 0, .35))], lambda u: .16 - .05 * u, 'palm_dry', 10); V, F, V2, F2 = [], [], [], []
+        for i in range(n):
+            a = i * 2.39996 + q.uniform(-.2, .2); k = (i + .5) / n; up = 1.12 - 1.75 * k ** .85; l = L * q.uniform(.85, 1.08) * (.8 + .25 * sin(k * pi)); d = Vector((cos(a), sin(a), 0)); sd = Vector((-sin(a), cos(a), 0)); P = []; p = tp + Vector((0, 0, .15)); el = up; dry = k > .9
+            for j in range(rows + 1): P.append(p.copy()); dr = d * cos(el) + Vector((0, 0, sin(el))); p += dr * l / rows; el -= (1.35 + .5 * k) / rows * (.6 + j / rows)
+            tube(P[::3], lambda u: .026 * (1 - .8 * u), 'palm_dry' if dry else 'palm', 5); VV, FF = (V2, F2) if dry else (V, F)
+            for j in range(3, rows + 1):
+                t = j / rows; w = .62 * math.sin(min(1, t * 1.05 + .08) * pi) ** .6 + .1; dr = (P[j] - P[j - 1]).normalized(); un = sd.cross(dr).normalized()
+                for s in (-1, 1):
+                    for o in (0, .5): b = P[j - 1].lerp(P[j], o); e = b + (sd * s * .82 + dr * .62 + Vector((0, 0, -.42 - .25 * q.random()))) * w * q.uniform(.85, 1.1); m = b.lerp(e, .45) + Vector((0, 0, .03)); c = dr * .026; k0 = len(VV); VV += [b, m - c, e, m + c]; FF.append([k0, k0 + 1, k0 + 2, k0 + 3])
+        for VV, FF, m in ((V, F, 'palm'), (V2, F2, 'palm_dry')):
+            if VV: me = bpy.data.meshes.new('palm'); me.from_pydata(VV, [], FF); me.update(); put(me, m, uv=None, smooth=None)
+        [ball(.1, tp + Vector((cos(a) * .2, sin(a) * .2, -.08)), 'palm_nut', 10) for a in (.4, 1.7, 3.2, 4.6)]
+def lounger(x, y, rot, z=0, cush='linen_white', wood='teak', towel=None):  # feet toward -y before turning
+    f = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rot, 4, 'Z'); at = lambda a, b, c: tuple(f @ Vector((a, b, c))); q = lambda rx=0: (rx, 0, rot)
+    for s in (-1, 1): box((.05, 1.95, .07), at(s * .33, 0, .27), wood, .006, rot=q(), grain='y'); [box((.06, .06, .27), at(s * .33, b, .135), wood, .006, rot=q()) for b in (-.8, .72)]
+    [box((.62, .055, .02), at(0, -.92 + i * .082, .3), wood, .003, rot=q(), grain='x') for i in range(15)]; soft((.62, 1.26, .1), at(0, -.32, .36), cush, q(), .045, .012, .005); A_ = .62
+    for s in (-1, 1): box((.045, .78, .05), at(s * .29, .3 + .39 * cos(A_), .33 + .39 * sin(A_)), wood, .005, rot=q(A_)); rod(at(s * .3, .72, .27), at(s * .29, .3 + .5 * cos(A_), .33 + .5 * sin(A_)), .013, 'black_metal', 6)
+    soft((.62, .78, .1), at(0, .3 + .36 * cos(A_) - .05, .33 + .36 * sin(A_) + .07), cush, q(A_), .045, .012, .005); soft((.5, .2, .09), at(0, .3 + .62 * cos(A_) - .09, .33 + .62 * sin(A_) + .14), cush, q(A_), .044, .01, .004)
+def cap(loc, rot=0, m='cloth_blk', peak='cloth_blk', front=None, s=1.0):  # a baseball cap, peak toward -y before turning
+    c, k = cos(rot), sin(rot); at = lambda x, y, z: (loc[0] + s * (c * x - k * y), loc[1] + s * (k * x + c * y), loc[2] + s * z)
+    dome = lambda u, v: at(cos(2 * pi * u) * .092 * cos(v * pi / 2) ** .62, sin(2 * pi * u) * .102 * cos(v * pi / 2) ** .62, .004 + .115 * sin(v * pi / 2)); grid(36, 12, dome, m, closeu=True, smooth=180)
+    if front: grid(14, 9, lambda u, v: (lambda a, w: at(cos(a) * .0935 * cos(w * pi / 2) ** .62, sin(a) * .1035 * cos(w * pi / 2) ** .62, .004 + .1165 * sin(w * pi / 2)))(-pi / 2 + (u - .5) * 1.7, v * .82), front, smooth=180)
+    thicken(grid(18, 6, lambda u, v: at((u - .5) * .176 * (1 - .12 * v ** 3), -.075 - .09 * v * (1 - (2 * u - 1) ** 2 * .5) + .03 * (2 * u - 1) ** 2 * (1 - v), .014 - .016 * (2 * u - 1) ** 2 - .004 * v), peak, smooth=80), .004 * s); ball(.007 * s, at(0, 0, .12), m, 10)

@@ -4,7 +4,9 @@ W, D = 6.4, 12.4
 from scipy.interpolate import PchipInterpolator as PC
 _t = np.array([0, .16, .34, .5, .66, .82, 1]); _x = np.array([.16, .0, -.04, .06, .55, 1.65, 3.2]); _z = np.array([0, .5, 1.15, 1.75, 2.5, 3.02, 3.18]); FX, FZ = PC(_t, _x), PC(_t, _z)   # half the cabin's curve, floor to crown
 def wall(s): return lambda y, t: ((float(FX(t)) if s < 0 else W - float(FX(t))), y, float(FZ(t)))
-def seat(x, y, rot):  # faces -y before turning
+def seat(*a):
+    with light_by('vert'): seat_(*a)
+def seat_(x, y, rot):  # faces -y before turning
     f = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rot, 4, 'Z'); at = lambda a, b, c: tuple(f @ Vector((a, b, c))); q = lambda rx=0: (rx, 0, rot); L, S = 'leather_cream', 'walnut'
     slab_ = box((.44, .5, .12), at(0, .02, .06), 'black_metal', .01, rot=q()); soft((.6, .62, .2), at(0, -.04, .34), L, q(), .055, .035, .007); soft((.58, .1, .24), at(0, -.35, .24), L, q(.08), .04, 0, .005)
     for z, h, y0 in ((.7, .5, .3), (1.05, .3, .37), (1.28, .2, .42)): soft((.54, .15, h), at(0, y0, z), L, q(-.2), .055, .0, .007, piping=None)
@@ -29,9 +31,9 @@ def build():
     with light_by('none'): [slab(2.98 + k * .4, 2.995 + k * .4, .2, D - .2, 3.15, 3.158, 'led_soft', 0) for k in (0, 1)]
     # the two ends
     def bulkhead(y, sgn, m='walnut'):
-        P = [(float(FX(t)), float(FZ(t))) for t in np.linspace(0, 1, 40)]; poly = P + [(W - x, z) for x, z in reversed(P)][1:]; me = bpy.data.meshes.new('b'); me.from_pydata([(x, y, z) for x, z in poly], [], [list(range(len(poly)))[::sgn]]); me.update(); put(me, m, smooth=None)
+        P = [(float(FX(t)), float(FZ(t))) for t in np.linspace(0, 1, 40)]; poly = P + [(W - x, z) for x, z in reversed(P)][1:]; me = bpy.data.meshes.new('b'); me.from_pydata([(x, y, z) for x, z in poly], [], [list(range(len(poly)))[::-sgn]]); me.update(); put(me, m, smooth=None)
     bulkhead(D, 1); bulkhead(.02, -1); yb = D - 1.75; seg = lambda a, b, c, d, z0, z1, m, **k: slab(a, b, c, d, z0, z1, m, .004, **k)
-    P = [(float(FX(t)), float(FZ(t))) for t in np.linspace(0, .985, 40)]; poly = P + [(2.95, 0)]; me = bpy.data.meshes.new('b2'); me.from_pydata([(x, yb, z) for x, z in poly] + [(x, yb + .06, z) for x, z in poly], [], [list(range(len(poly)))[::-1] if 0 else list(range(len(poly)))]); me.update(); put(me, 'walnut', smooth=None); seg(2.9, 2.96, yb, yb + .1, 0, 3.12, 'walnut'); slab(2.945, 2.965, yb - .012, yb, 0, 3.12, 'copper', .002); [slab(.5, 2.9, yb - .004, yb + .002, z, z + .004, 'black', 0) for z in (.9, 2.1)]
+    P = [(float(FX(t)), float(FZ(t))) for t in np.linspace(0, .985, 40)]; poly = P + [(2.95, 0)]; me = bpy.data.meshes.new('b2'); me.from_pydata([(x, yb, z) for x, z in poly] + [(x, yb + .06, z) for x, z in poly], [], [list(range(len(poly)))[::-1], list(range(len(poly), 2 * len(poly)))]); me.update(); put(me, 'walnut', smooth=None); seg(2.9, 2.96, yb, yb + .1, 0, 3.12, 'walnut'); slab(2.945, 2.965, yb - .012, yb, 0, 3.12, 'copper', .002); [slab(.5, 2.9, yb - .004, yb + .002, z, z + .004, 'black', 0) for z in (.9, 2.1)]
     # the galley: marble, glasses, the machine
     seg(2.9, 2.96, yb + .1, D, 0, 3.1, 'walnut'); gx0, gx1 = 2.98, 4.5; slab(gx0, gx1, D - .7, D, 0, .92, 'walnut', .004); slab(gx0, gx1, D - .74, D, .92, .97, 'calacatta', .004, grain='x'); slab(gx0, gx1, D - .03, D - .01, .97, 2.4, 'calacatta', 0, grain='x'); slab(gx0, gx1, D - .7, D, 2.4, 3.1, 'walnut', .003); slab(gx1, gx1 + .06, D - .75, D, 0, 3.1, 'walnut', .003); [slab(gx0 + .3 + k * .02, gx0 + .75, D - .712, D - .7, .16 + k * .25, .38 + k * .25, 'walnut_dk', .003) for k in range(3)]
     for z in (1.5, 1.95): slab(gx0, gx1, D - .36, D - .02, z - .03, z, 'walnut_lt', .003, grain='x'); [lathe([(0, .004), (.03, .004), (.034, .1), (.036, .13), (.034, .13), (.028, .012), (0, .012)] if i % 2 else [(0, 0), (.03, .002), (.004, .008), (.004, .09), (.03, .12), (.034, .19), (.032, .19), (.026, .12), (0, .1)], (gx0 + .15 + i * .105, D - .2 + .05 * (i % 2), z), 'glass', 18) for i in range(12)]
@@ -53,8 +55,9 @@ def build():
     cx0, cx1, cy0, cy1 = 5.35, 6.05, 7.6, 10.4; slab(cx0 + .04, cx1, cy0 + .04, cy1 - .04, .05, .66, 'walnut_lt', .004, grain='y'); slab(cx0, cx1 + .1, cy0, cy1, .66, .71, 'walnut', .005, grain='y'); [slab(cx0 + .022, cx0 + .04, cy0 + .05 + i * .69, cy0 + .05 + (i + 1) * .69 - .01, .1, .6, 'walnut_lt', .003, grain='y') for i in range(4)]
     z2 = .71; z3 = books((5.66, 9.3, z2), 5, 1.45, .3, .23, ('white', 'dark', 'paper'), 'cover2'); hx, hy = 5.66, 8.6; tube(spline([(hx + .085 * cos(a), hy + .1 * sin(a), z2 + .022 + .012 * sin(a)) for a in np.linspace(-.1, pi + .1, 9)], 5), .012, 'dark', 10); [(ball(.044, (hx + s * .085, hy - .035, z2 + .034), 'dark', 20, (.62, 1, .78)), lathe([(.026, -.01), (.036, 0), (.026, .01)], (hx + s * .06, hy - .035, z2 + .034), 'leather_blk', 24, (0, pi / 2, 0))) for s in (-1, 1)]
     lx, ly = 5.7, 7.95; cyl(.1, .015, (lx, ly, z2 + .008), 'copper'); cyl(.032, .36, (lx, ly, z2 + .19), 'copper'); lathe([(0, .5), (.15, .49), (.17, .46), (.17, .38), (.16, .38), (.15, .46), (0, .47)], (lx, ly, z2), 'copper', 48); point((lx, ly, z2 + .37), 22, '#ffcf98', r=.08); lathe([(0, .384), (.15, .384)], (lx, ly, z2), 'led_soft', 32, smooth=None)
+    lb = light_by('vert'); lb.__enter__()
     for i in range(3): y = 3.0 + i * 1.25; soft((.82, 1.23, .24), (5.4, y, .34), 'leather_cream', r=.05, crown=.04, wr=.01); soft((.24, 1.23, .56), (5.82, y, .7), 'leather_cream', (0, .16, 0), .07, 0, .01); soft((.2, 1.2, .2), (5.9, y, 1.02), 'leather_cream', (0, .16, 0), .07, 0, .006)
-    [soft((.95, .2, .58), (5.5, y, .4), 'leather_cream', r=.06, crown=.01, wr=.005) for y in (2.27, 6.23)]; slab(5.0, 6.0, 2.2, 6.3, .02, .22, 'walnut', .008)
+    [soft((.95, .2, .58), (5.5, y, .4), 'leather_cream', r=.06, crown=.01, wr=.005) for y in (2.27, 6.23)]; lb.__exit__(None, None, None); slab(5.0, 6.0, 2.2, 6.3, .02, .22, 'walnut', .008)
     sun((.86, -.12, -.5), 10, '#ffc78a', 1.4)
     cam((5.35, .55, 2.55), (1.75, 5.6, .75), 50, (-16, 20), (2, 38), (.3, 1.0), phone=dict(at=[1.7, .75, -4.6])); probe((3.3, 5.2, 1.5), (0, 0, 0), (W, D, 3.15))
     anchor((.86, y1, z + .26), (2.3, y1 - 1.2, 1.5), (1.0, y1, z + .06)); anchor((5.66, 9.3, z3 + .16), (4.3, 8.0, 1.5), (5.66, 9.2, z2 + .04)); anchor((hx, hy, z2 + .2), (4.5, 7.6, 1.4), (hx, hy, z2 + .02))

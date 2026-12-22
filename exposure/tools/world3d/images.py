@@ -58,7 +58,18 @@ def prints():
     h = h.filter(ImageFilter.GaussianBlur(1.2)); im.paste(Image.new('RGB', im.size, '#d8d4cc'), (0, 0), h); mid(ImageDraw.Draw(im), (350, 590), 'RACE WEEKEND', font(46, 800), '#d8d4cc'); save(im, 'tee')
     im, d = new(760, 1080, '#d9b98a'); d.rectangle([0, 0, 760, 560], fill='#e2a24a'); d.polygon([(0, 560), (300, 430), (760, 520), (760, 760), (0, 760)], fill='#c1502b'); d.polygon([(0, 1080), (0, 760), (760, 640), (760, 1080)], fill='#3a2c26'); d.polygon([(120, 850), (250, 770), (470, 760), (640, 830), (660, 900), (110, 910)], fill='#b3161d'); d.ellipse([170, 850, 280, 960], fill='#151212'); d.ellipse([500, 850, 610, 960], fill='#151212'); d.ellipse([355, 710, 435, 790], fill='#f1e8d8'); mid(d, (380, 110), 'GRAND PRIX', font(104, 800), '#3a2018'); mid(d, (380, 205), 'DE MONACO', font(80, 800), '#8d1f18'); mid(d, (380, 1020), '1969', font(90, 800), '#f1e8d8'); save(im, 'poster')
     im, d = new(900, 420, '#f5f3ee'); d.polygon([(40, 40), (40, 380), (860, 210)], fill='#1a4a35'); d.polygon([(40, 40), (40, 380), (110, 365), (110, 55)], fill='#f4f1e8'); d.text((150, 210), 'WEBBER', font=font(118, 800), fill='#f4f1e8', anchor='lm'); d.rectangle([22, 30, 40, 390], fill='#c79a58'); save(im, 'pennant')
-ALL += [shirts, screens, prints]
+def papers():
+    im, d = new(620, 860, '#f1ece2'); d.rectangle([0, 0, 620, 560], fill='#c3202a'); d.polygon([(0, 560), (0, 390), (620, 250), (620, 560)], fill='#8f1420')
+    d.polygon([(70, 470), (170, 420), (300, 395), (430, 400), (560, 455), (560, 490), (70, 495)], fill='#f4f1ea'); d.polygon([(260, 395), (300, 350), (350, 350), (385, 398)], fill='#16161a'); [d.ellipse([x - 46, 446, x + 46, 538], fill='#101013') for x in (150, 490)]; [d.ellipse([x - 20, 472, x + 20, 512], fill='#8b8d92') for x in (150, 490)]; d.rectangle([60, 372, 130, 392], fill='#16161a')
+    mid(d, (310, 110), 'MONACO', font(128, 800), '#f4f1ea'); mid(d, (310, 200), 'RACE WEEKEND', font(50, 700), '#f4f1ea'); mid(d, (310, 660), 'Official programme', font(48, 700), '#16161a'); mid(d, (310, 740), 'Practice · Qualifying · Race', font(30, 500), '#5a544a'); save(im, 'programme')
+def street():
+    im, d = new(700, 560, '#f4f3ee'); d.ellipse([90, 20, 610, 540], fill='#d11f2a'); d.ellipse([190, 120, 510, 440], fill='#f4f3ee'); d.rectangle([0, 215, 700, 345], fill='#1b2f7d'); mid(d, (350, 280), 'UNDERGROUND', font(84, 700), '#ffffff'); save(im, 'roundel')
+    im, d = new(850, 150, '#1b2f7d'); mid(d, (425, 76), 'UNDERGROUND', font(104, 700), '#ffffff'); save(im, 'ugtext')
+    im, d = new(700, 160, '#0b0b0d'); mid(d, (400, 82), 'Piccadilly Circus', font(74, 700), '#ffd98a'); mid(d, (72, 82), '80', font(100, 800), '#ffd98a'); save(im, 'blind')
+    im, d = new(300, 90, '#ff9d1e'); mid(d, (150, 46), 'TAXI', font(74, 800), '#1a1005'); save(im, 'taxi')
+    im, d = new(420, 600, '#f3f0e8'); mid(d, (210, 70), 'THE DAILY', font(58, 800), '#16161a'); d.rectangle([20, 110, 400, 114], fill='#16161a'); [mid(d, (210, 190 + i * 88), w, font(80, 800), '#16161a') for i, w in enumerate(('SPORT', 'MEETS', 'CULTURE'))]; d.rectangle([30, 430, 390, 570], fill='#23409c'); save(im, 'news')
+    im, d = new(900, 130, '#121214'); mid(d, (450, 66), 'THE COUTURE CLUB', font(64, 600), '#f4efe6'); save(im, 'shopsign')
+ALL += [shirts, screens, prints, papers, street]
 if __name__ == '__main__':
     for f in ALL:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]: f(); print(f.__name__)

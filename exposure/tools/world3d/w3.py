@@ -66,7 +66,8 @@ def put(bm_or_me, material, loc=(0, 0, 0), rot=(0, 0, 0), grain='z', name='o', u
     if isinstance(bm_or_me, bmesh.types.BMesh):
         me = bpy.data.meshes.new(name); bm_or_me.normal_update(); bm_or_me.to_mesh(me); bm_or_me.free()
     else: me = bm_or_me
-    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); m = mat(material); me.materials.clear(); me.materials.append(m)
+    if flip: me.flip_normals()
+    o = bpy.data.objects.new(name, me); o['flip'] = int(flip); bpy.context.scene.collection.objects.link(o); m = mat(material); me.materials.clear(); me.materials.append(m)
     if scale: me.transform(Matrix.Diagonal((*scale, 1)) if hasattr(scale, '__len__') else Matrix.Scale(scale, 4))
     if uv == 'box': boxuv(me, spec(material).get('s', 1), grain, (R.random() * 7, R.random() * 7))
     elif uv is None and 'UV0' not in me.uv_layers and me.uv_layers: me.uv_layers[0].name = 'UV0'
@@ -262,13 +263,27 @@ def _sel(objs):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
     if objs: bpy.context.view_layer.objects.active = objs[0]
+def merge(objs):  # one mesh from many. (Blender's own join takes minutes for a street.)
+    M = [o.data for o in objs]; mats = {}; nv = ne = nl = np_ = 0; V, E, LV, LE, PS, MI = [], [], [], [], [], []; F = {}
+    def rd(col, key, w, dt): a = np.empty(len(col) * w, dt); col.foreach_get(key, a); return a
+    for m in M:
+        V.append(rd(m.vertices, 'co', 3, np.float32)); E.append(rd(m.edges, 'vertices', 2, np.int32) + nv); LV.append(rd(m.loops, 'vertex_index', 1, np.int32) + nv); LE.append(rd(m.loops, 'edge_index', 1, np.int32) + ne); PS.append(rd(m.polygons, 'loop_start', 1, np.int32) + nl)
+        ix = np.array([mats.setdefault(k.name, len(mats)) for k in m.materials] or [0], np.int32); MI.append(ix[np.minimum(rd(m.polygons, 'material_index', 1, np.int32), len(ix) - 1)]); nv += len(m.vertices); ne += len(m.edges); nl += len(m.loops); np_ += len(m.polygons)
+    K = {'sharp_edge': ('BOOLEAN', 'EDGE', 'value', 1, bool), 'sharp_face': ('BOOLEAN', 'FACE', 'value', 1, bool), 'lmw': ('FLOAT', 'FACE', 'value', 1, np.float32), 'UV0': ('FLOAT2', 'CORNER', 'vector', 2, np.float32)}; size = {'EDGE': 'edges', 'FACE': 'polygons', 'CORNER': 'loops'}
+    for m in M:
+        for k, (t, d, f, w, dt) in K.items(): a = m.attributes.get(k); F.setdefault(k, []).append(rd(a.data, f, w, dt) if a else np.zeros(len(getattr(m, size[d])) * w, dt))
+    r = bpy.data.meshes.new('all'); r.vertices.add(nv); r.edges.add(ne); r.loops.add(nl); r.polygons.add(np_); cat = np.concatenate
+    r.vertices.foreach_set('co', cat(V)); r.edges.foreach_set('vertices', cat(E)); r.loops.foreach_set('vertex_index', cat(LV)); r.loops.foreach_set('edge_index', cat(LE)); r.polygons.foreach_set('loop_start', cat(PS)); [r.materials.append(bpy.data.materials[k]) for k in mats]; r.uv_layers.new(name='UV0')
+    r.polygons.foreach_set('material_index', cat(MI))
+    for k, (t, d, f, w, dt) in K.items(): (r.attributes.get(k) or r.attributes.new(k, t, d)).data.foreach_set(f, cat(F[k]))
+    r.update(); r.validate(); o = bpy.data.objects.new('all', r); bpy.context.scene.collection.objects.link(o); bpy.data.batch_remove(objs); bpy.context.view_layer.update(); bpy.context.view_layer.objects.active = o; return o
 def finish():  # shapes to their final form: joined by how they are lit, moving things about their pivots
     bpy.context.view_layer.update(); groups = {}
     for o in [o for o in bpy.data.objects if o.type == 'MESH' and o['mode'] != 'extern']:
         o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4); a = o.data.attributes.new('lmw', 'FLOAT', 'FACE'); a.data.foreach_set('value', [o['lmw']] * len(o.data.polygons)); groups.setdefault((o.get('dyn', ''), o['mode']), []).append(o)
     st.join = {}
     for (d, mode), objs in groups.items():
-        _sel(objs); bpy.ops.object.join(); o = bpy.context.view_layer.objects.active; o.name = f'{d or "static"}|{mode}'; o['mode'] = mode; o['dyn'] = d
+        o = merge(objs); o.name = f'{d or "static"}|{mode}'; o['mode'] = mode; o['dyn'] = d
         md = o.modifiers.new('w', 'WEIGHTED_NORMAL'); md.keep_sharp = True; md.weight = 50; applied(o)
         if d: p = Vector(st.meta['dyn'][d]); o.data.transform(Matrix.Translation(-p)); o.location = p
         st.join[(d, mode)] = o
@@ -280,7 +295,7 @@ def unwrap(size):
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', scale=True, margin_method='FRACTION', margin=margin / size, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
         me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = np.empty(nt * 3, int); me.loop_triangles.foreach_get('loops', tl); uv = np.empty(n * 2); me.uv_layers['UV1'].data.foreach_get('uv', uv); q = uv.reshape(-1, 2)[tl].reshape(-1, 3, 2); e, g = q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]; used = np.abs(e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]).sum() / 2
         print(f'  light map {used:.0%} used, gap {margin}', flush=True)
-        if used > .42: break
+        if used > .3: break
 def bake(size=2048, samples=192, layers=None, vsamples=None):
     s = bpy.context.scene; c = s.cycles; c.max_bounces = 8; c.diffuse_bounces = 8; c.transparent_max_bounces = 24; c.use_denoising = False; c.sample_clamp_indirect = 8; c.use_adaptive_sampling = False; s.render.bake.margin = 0; s.render.bake.use_clear = True; c.use_auto_tile = False
     layers = layers or [('day', [(('day', 'sun'), True)]), ('lamp', [(('lamp',), True)])]   # (name, [(light groups, count their direct light too)])

@@ -57,7 +57,7 @@ export async function createWorld({ canvas, coarse, reduced, hourOf, pixel }) {
     for (const m of mats.values()) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (m[k]?.ready) wait.push(m[k].ready);   // a room is only shown once its surfaces are all here
     await Promise.all(wait);
     const ctx = { THREE, scene, meta, parts: r.parts, A: RA, U, O, coarse, reduced, renderer, r, def, camera, mats, tv: (q, o) => makeScreen(r, q, o) };
-    if (meta.outside !== 'none') { if (meta.outside !== 'jet') scene.add(O.sky(RA)); if (!meta.outside) scene.add(O.london(RA)); }
+    if (meta.outside !== 'none') { if (meta.outside !== 'jet') scene.add(O.sky(RA)); if (!meta.outside) scene.add(O.london(RA, meta.high)); }
     r.tick = LIFE[id]?.(ctx) || (() => {}); light(r);
     scene.updateMatrixWorld(true); camera.updateProjectionMatrix(); try { await renderer.compileAsync(scene, camera); } catch { /* compiled on first sight instead */ }
     return r;
@@ -98,7 +98,7 @@ export async function createWorld({ canvas, coarse, reduced, hourOf, pixel }) {
     },
     play(on) { (cur?.videos || []).forEach(v => { if (on && !reduced) { if (!v.v.getAttribute('src')) v.v.src = v.v.dataset.src; v.v.play().catch(() => {}); } else v.v.pause(); }); },
     project(a) { P3.fromArray(a); const d = P3.distanceTo(camera.position); P3.project(camera); return { x: (P3.x + 1) / 2 * W, y: (1 - P3.y) / 2 * H, ok: P3.z < 1 && P3.z > -1, d }; },
-    pick(x, y) { if (!cur) return null; ray.setFromCamera(new THREE.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const h = ray.intersectObjects(cur.picks.map(p => p.o), false)[0]; if (h) return { ...cur.picks.find(p => p.o === h.object), uv: h.uv }; return null; },
+    pick(x, y) { if (!cur) return null; ray.setFromCamera(new THREE.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const h = ray.intersectObjects(cur.picks.map(p => p.o), false)[0]; if (h) { const p = cur.picks.find(q => q.o === h.object); return { ...p, name: typeof p.name === 'function' ? p.name(h.uv) : p.name, uv: h.uv }; } return null; },
     floor(x, y) { ray.setFromCamera(new THREE.Vector2(x / W * 2 - 1, 1 - y / H * 2), camera); const o = ray.ray, fy = cur.meta.walk?.y || 0; if (o.direction.y > -.02) return null; const t = (fy - o.origin.y) / o.direction.y; const p = o.origin.clone().addScaledVector(o.direction, t); return t < 30 && rig.free(p.x, p.z) ? p : null; },
     focus(i) { const a = i == null ? null : cur?.meta.anchors[i]; rig.look(a); }, focusOn(a) { rig.look(a); }, dim(v) { dimT = v; }, pause(v) { paused = v; }, step(dt, n = 1) { for (let i = 0; i < n; i++) draw(dt); }, stop() { live = false; }, O,
   };
