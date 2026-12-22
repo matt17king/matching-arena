@@ -13,7 +13,7 @@ export const HOURS = {
   night: { top: '#050a18', hor: '#1d2440', sun: '#000000', city: .05, night: 1, day: ['#7d95ff', .055], lamp: ['#ffffff', 1.3], bright: .3, haze: .55, sy: -.3 },
   noon: { top: '#2f78cf', hor: '#cfe6f4', sun: '#fff6e6', city: 1, night: 0, day: ['#ffffff', 1], lamp: ['#ffffff', 1], bright: 1.35, haze: .55, sy: .75 },
   rise: { top: '#86a9d8', hor: '#ffd3a0', sun: '#ffc478', city: 1, night: 0, day: ['#ffffff', 1], lamp: ['#ffffff', 1], bright: 2.3, haze: .8, sy: .16 },
-  roof: { top: '#6f97d0', hor: '#ffdcb8', sun: '#ffc98c', city: 1, night: .06, day: ['#ffffff', 1], lamp: ['#ffffff', 1.1], bright: 1.85, haze: .3, sy: .17 },
+  roof: { top: '#4f86d6', hor: '#f3cda8', sun: '#ffc98c', city: 1, night: .06, day: ['#ffffff', 1], lamp: ['#ffffff', 1.1], bright: 1.5, haze: .1, sy: .22 },
   blue: { top: '#2a4a8c', hor: '#7f9ccb', sun: '#000000', city: .25, night: 1, day: ['#ffffff', 1], lamp: ['#ffffff', 1], bright: .85, haze: .7, sy: -.1 },
 };
 export function mixHours(a, b, t) {
