@@ -11,7 +11,7 @@ import { LIFE, screen, video } from './life.js';
 
 export const hourFor = O.hourFor;
 const gltf = new GLTFLoader(); gltf.setMeshoptDecoder(MeshoptDecoder);
-export async function createWorld({ canvas, coarse, reduced, hourOf, pixel }) {
+export async function createWorld({ canvas, coarse, reduced, hourOf, pixel, rain }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); const gl = renderer.getContext(); if (!renderer.capabilities.isWebGL2) throw new Error('no webgl2');
   if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('no float targets');
   renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.info.autoReset = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -29,8 +29,11 @@ export async function createWorld({ canvas, coarse, reduced, hourOf, pixel }) {
     const u = mixQ.material.uniforms; u.a.value = r.env.day || r.env.lamp; u.b.value = r.env.lamp || r.env.day; u.ac.value.copy(dc); u.bc.value.copy(lc); if (!r.env.day) u.ac.value.set(0, 0, 0); if (!r.env.lamp) u.bc.value.set(0, 0, 0); renderer.setRenderTarget(rt); renderer.render(mixS, flatCam); renderer.setRenderTarget(null);
     r.pm?.dispose(); r.pm = pmrem.fromEquirectangular(rt.texture); rt.dispose(); r.scene.environment = r.pm.texture;
     const lum = c => c.r * .2126 + c.g * .7152 + c.b * .0722, m = r.mean; U.wRef.value = Math.max(.02, (lum(U.wDayC.value) * m.day + lum(U.wLampC.value) * m.lamp) * .8); r.exposure = x * (h.expose || 1);
-    if (r.sun) { r.sun.intensity = me.sun.e * lum(day); } r.onlight?.(h);
+    if (r.sun) { r.sun.intensity = me.sun.e * lum(day); } r.onlight?.(h); wet(r);
   }
+  // rain falls only where there is open sky. Piccadilly always has a little of it
+  const OPEN = { rooftop: [44, 24, 44, -1], yacht: [50, 26, 50, -5], piccadilly: [52, 30, 52, 0] };
+  function wet(r) { const o = OPEN[r.id]; if (!o || reduced) return; const k = Math.max(r.id === 'piccadilly' ? .3 : 0, Math.min(1, rain?.() || 0)); r.U.wRain.value = k; if (!k && !r.rain) return; if (!r.rain) { r.rain = O.rain(coarse ? 400 : 1100, o.slice(0, 3), o[3]); r.rain.frustumCulled = false; r.scene.add(r.rain); } r.rain.visible = k > 0; r.rain.material.uniforms.k.value = k * .9; }
   const meanOf = async t => { const im = (await t.ready)?.image; if (!im) return .2; const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data; let s = 0; for (let i = 0; i < d.length; i += 4) { const v = (d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) / 255; s += v * v; } return s / 256; };
 
   // ---------- a room: its shape, its light, its surfaces, and whatever lives in it
@@ -83,10 +86,10 @@ export async function createWorld({ canvas, coarse, reduced, hourOf, pixel }) {
     W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; if (W < 2 || H < 2) return; dpr = pixel || Math.min(devicePixelRatio || 1, coarse ? 1.75 : 2) * scale; const cap = Math.sqrt((coarse ? 2.6e6 : 6.4e6) / (W * H)); dpr = Math.min(dpr, cap); renderer.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); renderer.setSize(w, h, false); post.size(w, h); mirrorRT.setSize(w >> 1, h >> 1); camera.aspect = W / H; rig.size(W / H); camera.updateProjectionMatrix();
   }
   function draw(dt) {
-    const r = cur; if (!r) return; time += dt; A.aTime.value = time; rig.update(dt); r.tick(time, dt); for (const m of r.meta.models || []) if (m.spin && !reduced) r.parts[m.id || m.file].rotation.y = (m.rot || 0) + time * m.spin; camera.updateMatrixWorld(); renderer.info.reset();
+    const r = cur; if (!r) return; time += dt; A.aTime.value = time; rig.update(dt); r.tick(time, dt); if (r.rain) r.rain.material.uniforms.time.value = time; for (const m of r.meta.models || []) if (m.spin && !reduced) r.parts[m.id || m.file].rotation.y = (m.rot || 0) + time * m.spin; camera.updateMatrixWorld(); renderer.info.reset();
     if (r.sun) { r.frames = (r.frames || 0) + 1; renderer.shadowMap.needsUpdate = r.frames < 4 || (!coarse && r.meta.sun.moving && r.frames % 2 === 0); }
     if (r.mirrored.length) mirror(r); renderer.setClearColor(black, 1); renderer.setRenderTarget(post.main); renderer.clear(); renderer.render(r.scene, camera);
-    if (fade < 1) fade = Math.min(1, fade + dt / (reduced ? .01 : 1.25)); const u = post.u, foc = rig.s.f; focusD += (rig.s.dist - focusD) * Math.min(1, dt * 5); lensT = foc * (rig.s.focus || foc > .01 ? 1 : 0); dim += (dimT - dim) * Math.min(1, dt * 4); u.fade.value = fade; u.time.value = time % 100; u.exposure.value = r.exposure; u.focus.value = focusD; u.lens.value = lensT * .85; u.near.value = camera.near; u.far.value = camera.far; u.dim.value = dim; u.amt.value = r.meta.bloom || .05; u.contrast.value = r.meta.contrast || 1.12; u.sat.value = r.meta.sat || 1.04; u.warm.value = r.meta.warm ?? .5; post.finish(null); onframe();
+    if (fade < 1) fade = Math.min(1, fade + dt / (reduced ? .01 : 1.25)); const u = post.u, foc = rig.s.f; focusD += (rig.s.dist - focusD) * Math.min(1, dt * 5); lensT = foc * (rig.s.focus || foc > .01 ? 1 : 0) * Math.min(1, 9 / Math.max(1, focusD)) ; dim += (dimT - dim) * Math.min(1, dt * 4); u.fade.value = fade; u.time.value = time % 100; u.exposure.value = r.exposure; u.focus.value = focusD; u.lens.value = lensT * .85; u.near.value = camera.near; u.far.value = camera.far; u.dim.value = dim; u.amt.value = r.meta.bloom || .05; u.contrast.value = r.meta.contrast || 1.12; u.sat.value = r.meta.sat || 1.04; u.warm.value = r.meta.warm ?? .5; post.finish(null); onframe();
   }
   // ---------- the clock. If frames come slowly for a while the picture is drawn a little smaller, never the other way about mid-look
   function loop(t) { if (!live) return; requestAnimationFrame(loop); if (paused || document.hidden) { last = t; return; } const dt = Math.min(.05, (t - last) / 1000 || .016); const raw = t - last; last = t; draw(dt); if (raw > 26 && raw < 400) slow++; else slow = Math.max(0, slow - 1); if (slow > 50 && scale > .5 && !pixel) { slow = 0; scale *= .82; size(); } }

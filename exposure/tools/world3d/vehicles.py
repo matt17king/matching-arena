@@ -21,7 +21,7 @@ def skin(P, picks, T_, mirror=True, hole=None, smooth=60, uv=False):  # P[i][j]:
                 l = me.uv_layers.new(name='UV0'); vi = [i for p_ in me.polygons for i in p_.vertices]; kw['uv'] = None
                 for a_, i in zip(l.data, vi): a_.uv = T0[i]
             put(me, m, smooth=smooth, name='skin', **kw)
-PAINT = dict(paint_car=(104, 104, 108), paint_car2=(188, 190, 195), carbon=(26, 26, 29), glass_car=(9, 10, 13), black_matte=(12, 12, 14))
+PAINT = dict(paint_car=(70, 71, 75), paint_car2=(150, 152, 158), carbon=(26, 26, 29), glass_car=(9, 10, 13), black_matte=(12, 12, 14))
 def drawn(name, P, picks, T_, hole=None, w=2048, h=1024):  # one smooth surface with its colours drawn on: no jagged edges between paint, glass and carbon
     from PIL import Image; from scipy.ndimage import zoom; P = np.asarray(P, float); ni, nj = P.shape[:2]; k = 2; F = np.stack([zoom(P[..., c], (w * k / ni, h * k / nj), order=1, grid_mode=False) for c in range(3)], -1).astype(np.float32); left = np.ones(F.shape[:2], bool); C = np.zeros((*F.shape[:2], 3), np.float32)
     for m, f in picks: on = left & (f(F[..., 0], F[..., 1], F[..., 2]) if f else True); C[on] = PAINT[m]; left &= ~on
@@ -66,7 +66,7 @@ def sports_car_(loc, yaw, paint='paint_car', roof='carbon', fine=1):  # nose alo
             wheel(T_, cx, s * ty, r, r, wd, s, fine=fine); n = 28; me = bpy.data.meshes.new('well'); vs = [at(cx + cos(a) * (r + .034), s * yy, r + .0 + sin(a) * (r + .034)) for yy in (.5, .915 if cx < 2 else .955) for a in np.linspace(-.35, pi + .35, n)]; me.from_pydata(vs, [], [[i, i + 1, n + i + 1, n + i][::s] for i in range(n - 1)]); me.update(); o = put(me, 'black_matte', smooth=60); thicken(o, .004)
             if fine: tube([at(cx + cos(a) * (r + .037), s * (float(np.interp(sin(a) * r + r, (.2, .45, .72), (.0, .0, -.012))) + hw(cx + cos(a) * r) * .992 - .012 * (sin(a) > .6)), r + sin(a) * (r + .037)) for a in np.linspace(-.3, pi + .3, 30)], .008, paint, 6)
     if not fine: 
-        for s in (-1, 1): box((.02, .5, .05), at(4.585, s * .38, .72), 'red_lamp', .008, rot=q0)
+        for s in (-1, 1): box((.02, .3, .045), at(4.57, s * .27, .72), 'red_lamp', .008, rot=q0)
         prism([(0, 0), (.3, .02), (.3, .035), (.02, .03)], 1.7, at(4.3, .85, 1.22), 'carbon', (pi / 2, 0, yaw), .004); [box((.05, .02, .4), at(4.35, s * .5, 1.04), 'carbon', .004, rot=q0) for s in (-1, 1)]; return at
     for s in (-1, 1):
         # headlamps: a glass eye with four points of light, leaning back with the wing
@@ -82,7 +82,7 @@ def sports_car_(loc, yaw, paint='paint_car', roof='carbon', fine=1):  # nose alo
         box((1.25, .004, .075), at(2.15, s * (hw(2.15) + .004), .33), 'carbon', .001, 1, rot=q0) if 0 else None
         slab_ = box((1.95, .06, .05), at(2.1, s * .9, .135), 'carbon', .012, rot=q0)
         [box((.012, .17, .02), at(1.02 + i * .05, s * .72, .822), 'black_matte', .002, rot=(q0[0], q0[1], q0[2])) for i in range(4)]
-        box((.02, .42, .04), at(4.592, s * .4, .72), 'red_lamp', .01, rot=(q0[0], q0[1], q0[2] - s * .1)); cyl(.045, .1, at(4.6, s * .075, .3), 'silver_dk', rot=(q0[0], pi / 2, yaw))
+        box((.02, .3, .035), at(4.58, s * .27, .72), 'red_lamp', .01, rot=(q0[0], q0[1], q0[2] - s * .1)); cyl(.045, .1, at(4.6, s * .075, .3), 'silver_dk', rot=(q0[0], pi / 2, yaw))
         # the wing on its stalks
         prism([(0, 0), (.07, 0), (.15, .32), (.12, .36), (.06, .32)], .018, at(4.16, s * .47 + .009, .88), 'carbon', (pi / 2, 0, yaw), .003); prism(rrect(.4, .15, .04), .012, at(4.38, s * .9 + .006, 1.245), 'carbon', (pi / 2, 0, yaw), .003)
         for x in (.52, ): cutout([(-.5, 0), (.5, .1), (.45, 1), (-.4, .85)], .16, .06, 'black_matte', at(.98, s * .33, .775), (-pi / 2 + .12, 0, yaw - pi / 2), .002, 10)

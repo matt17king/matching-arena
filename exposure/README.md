@@ -33,8 +33,9 @@ Two helpers are derived from those and used only for legibility: `ice` (`#f3f8fc
 | --- | --- |
 | `index.html` | The story: header, index, and the static sections |
 | `book/index.html` | The booking page |
-| `world/index.html` | The virtual world: the penthouse, room by room |
-| `src/world/` | The virtual world: `rooms.js` lists the rooms and what is in them, `main.js` is the arrows, markers and cards |
+| `world/index.html` | The virtual world, in 3D: the penthouse, jet, villa, yacht and Piccadilly |
+| `src/world/` | The virtual world: `rooms.js` lists the rooms and what is in them, `main.js` is the arrows, markers and cards, `three/` draws the scenes |
+| `tools/world3d/` | Python scripts that model and light the 3D scenes |
 | `public/rooms/` | The room pictures |
 | `src/kit.js` | Shared by both pages: fonts and styles, helpers, the three colour themes, word splitting, the panned-blur headline, grain |
 | `src/book.js` | The booking page: the four questions, the pass, the written brief, the email hand-off |
@@ -71,11 +72,16 @@ The six routes and six topics come from `SEATS` and `TOPICS` in `content.js` (ea
 
 ## The virtual world
 
-`world/` is a third page: Matt's penthouse, one picture per room (living room, office, trophy room, wardrobe, gym, rooftop, garage). No 3D and no extra libraries; it is pictures, markers and a little script.
+`world/` is a third page: Matt's penthouse, jet, villa, yacht and Piccadilly Circus, eleven scenes modelled and lit in 3D and drawn live in the browser.
 
-- **The rooms** are the list in `src/world/rooms.js`, in walking order. Each names its picture in `public/rooms/` (2000 × 1116; a different shape needs `IW`/`IH` changed at the top of `src/world/main.js`). To add a room, drop the picture in and add an entry.
+- **How the 3D works:** every scene is modelled by a script in `tools/world3d/rooms/`, its light is worked out in Blender's Cycles and saved as pictures ("baked"), and `src/world/three/` draws the result with three.js, adding the parts that change: reflections, water, clouds, fire, the F1 cars, the crowd, the rain, the adverts and the camera. The finished files are in `public/world3d/`.
+  - Drag to look around, scroll or pinch to move closer, and **Step inside** to walk at eye level (click the floor, or W A S D).
+  - `src/world/three/`: `index.js` (loading and drawing), `surface.js` (materials), `outside.js` (sky, sea, cities, clouds, rain), `life.js` (what moves in each scene), `rig.js` (the camera), `post.js` (glow, focus, colour).
+  - To rebuild a scene after changing it: `cd tools/world3d && python build.py yacht --samples 20 --size 2048` (needs Python with `bpy`, `pillow`, `numpy` and `scipy`, and Node with the packages `pack.mjs` imports, found through `W3_NODE`). Use `--samples 12 --size 1024` for a quick look.
+  - Browsers without WebGL 2, and anyone who adds `?flat` to the address, get the original pictures instead.
+- **The rooms** are the list in `src/world/rooms.js`, in walking order: the words, the links and the markers. `img`, `at` and `quad` place things on the flat pictures in `public/rooms/`; in 3D each marker's place is the matching `anchor(...)` in the scene's script, **in the same order as `things`**.
 - **Arrows** at either side (a circle that opens into "Enter Office" on hover) go to the next and previous room (the list wraps), as do the left and right arrow keys. **Explore**, bottom left, opens the list of rooms over the blurred room to jump straight to one. The address keeps the room (`world/#office`).
-- **Markers** are each room's `things`: a position as a percentage across and down the picture, a hover name, and the card it opens (small line, title, words, and optionally a number, a photo from `public/photos/` and a link). To move a marker, change its `at`.
+- **Markers** are each room's `things`: a position as a percentage across and down the picture, a hover name, and the card it opens (small line, title, words, and optionally a number, a photo from `public/photos/` and a link). To move a marker in 3D, move its `anchor` in the scene's script and rebuild it.
 - **London's light (switched off for now; add `?sky` to the address to see it):** the rooms are relit for the real time of day and weather in London (`src/world/sky.js`). Each room with a `sky` entry has a mask in `public/rooms/masks/` that marks, pixel by pixel, what is glass, what makes its own light, and how far daylight reaches. A shader uses it to dim the view outside to dusk and night and fill it with city lights, fade the daylight on the floor, bring up the room's `lights`, and, when it is raining in London, run rain down the glass. The header shows London's time and weather. In clear daylight an indoor room is exactly its picture.
   - The weather comes from Open-Meteo (free, no key); if it cannot be reached the sky is clear. The time needs nothing.
   - On previews and local builds a **test panel** sits at the bottom of the page, with a button for each time of day and each weather (and `Live` for the real thing). It never appears on `bymattking.com` or `world.bymattking.com` unless `?test` is added, and like everything here it needs `?sky`.

@@ -55,7 +55,7 @@ def build():
     # the harbour: the quay, the road, its rails and fences, the stands, and the boats tied up along it
     Q0 = Vector((11, 20, 0)); u = Vector((-.47, .883, 0)); nn = Vector((.883, .47, 0)); W = lambda a, b, z=QUAY: tuple(Q0 + u * a + nn * b + Vector((0, 0, z))); ang = math.atan2(u.y, u.x); vt = light_by('vert'); vt.__enter__()
     sheet = lambda a0, a1, b0, b1, z, m, na=60, nb=4: grid(nb, na, lambda p, q: W(a0 + (a1 - a0) * q, b0 + (b1 - b0) * p, z), m, smooth=None); bx_ = lambda a0, a1, b0, b1, z0, z1, m: box((a1 - a0, b1 - b0, z1 - z0), W((a0 + a1) / 2, (b0 + b1) / 2, (z0 + z1) / 2), m, 0, rot=(0, 0, ang))
-    sheet(-90, 215, 0, 46, QUAY, 'concrete_lt', 120, 12); bx_(-90, 215, -.6, 0, SEA - 1, QUAY + .05, 'concrete'); sheet(-90, 215, 5, 16, QUAY + .02, 'track', 120, 8); [sheet(-90, 215, b, b + .18, QUAY + .035, 'line_white', 60, 2) for b in (5.2, 15.6)]; bx_(-90, 192, -150, -.6, SEA - 1, SEA - .9, 'concrete') if 0 else None
+    sheet(-90, 215, -.6, 5, QUAY + .055, 'concrete_lt', 120, 5); sheet(-90, 215, 16, 46, QUAY + .02, 'concrete_lt', 120, 8); bx_(-90, 215, -.6, 0, SEA - 1, QUAY + .05, 'concrete'); sheet(-90, 215, 5, 16, QUAY + .02, 'track', 120, 8); [sheet(-90, 215, b, b + .18, QUAY + .035, 'line_white', 60, 2) for b in (5.2, 15.6)]; bx_(-90, 192, -150, -.6, SEA - 1, SEA - .9, 'concrete') if 0 else None
     for i in range(60): bx_(-60 + i * 4, -58 + i * 4, 4.4, 5.0, QUAY, QUAY + .06, 'kerb_red'); bx_(-58 + i * 4, -56 + i * 4, 4.4, 5.0, QUAY, QUAY + .06, 'white')
     for b in (3.4, 17.0): [bx_(-90, 200, b, b + .08, QUAY + z, QUAY + z + .24, 'armco') for z in (.2, .52, .84)]; [bx_(i * 4 - 88, i * 4 - 87.9, b, b + .1, QUAY, QUAY + 3.6, 'black_metal') for i in range(72)]
     vt.__exit__(None, None, None)
@@ -81,7 +81,7 @@ def build():
             with light_by('vert'): motor_yacht((c.x, c.y, SEA), math.atan2(-u.y, -u.x), l)
         k += 1
     for i, (m, a) in enumerate((('red_gloss', 40), ('navy_gloss', 52), ('orange', 80))):
-        p = W(a, 10.5, QUAY + .03)
+        p = W(a + 500, 10.5, QUAY + .03)   # out of the way, so that no still car leaves its shadow on the road
         with dyn('f1' + 'abc'[i], p):
             with light_by('vert'): f1_car(p, ang + pi, m)
     st.meta['points'].update(track=[list(W(-88, 10.5, QUAY + .03)), list(W(212, 10.5, QUAY + .03))], stands=S, lens=[list(W(12, 4.3, QUAY + 2.0)), list(W(70, 10.5, QUAY + .5))])

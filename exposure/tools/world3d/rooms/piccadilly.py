@@ -74,7 +74,7 @@ def bus(loc, yaw):  # a red double-decker, nose along +x
     r2 = Euler((pi / 2, 0, yaw + pi / 2)); plane(1.7, .3, at(L / 2 + .035, 0, 2.37), 'img:blind@glow', r2, uv=None, smooth=None); box((.06, 2.3, .2), at(L / 2 - .02, 0, .5), 'black_matte', .02, rot=q)
     with light_by('none'): [lathe([(0, 0), (.11, 0)], at(L / 2 + .02, s * .92, .82), 'head_lamp', 20, (pi / 2, 0, yaw + pi / 2), smooth=None) for s in (-1, 1)]; [box((.02, .12, .34), at(-L / 2 - .005, s * 1.08, 1.1), 'red_lamp', .006, rot=q) for s in (-1, 1)]
     for a in (-3.2, 3.1):
-        for s in (-1, 1): box((1.12, .3, .62), at(a, s * (hw - .13), .66), 'black_matte', .02, rot=q); wheel(f, a, s * (hw - .13), .48, .48, .27, s, 8, 'silver_dk', fine=0)
+        for s in (-1, 1): lathe([(0, 0), (.6, 0)], at(a, s * (hw + .006), .5), 'black_matte', 32, (pi / 2, 0, yaw + (0 if s < 0 else pi)), smooth=None); wheel(f, a, s * (hw - .125), .48, .48, .27, s, 8, 'silver_dk', fine=0)
     [(rod(at(L / 2 - .3, s * hw, 2.3), at(L / 2 + .2, s * (hw + .22), 2.2), .018, 'black_matte', 6), box((.06, .18, .34), at(L / 2 + .2, s * (hw + .24), 2.05), 'black_matte', .02, rot=q)) for s in (-1, 1)]
 def cab(loc, yaw, light=True):  # a black cab, nose along +x
     f = Matrix.Translation(loc) @ Matrix.Rotation(yaw, 4, 'Z'); at = lambda a, b, c: tuple(f @ Vector((a, b, c))); q = f.to_euler(); up = (pi / 2, 0, yaw); w = .86
@@ -144,7 +144,7 @@ def build():
     for s in (0, 1, 2, 3):
         a = s * pi / 2; c_, s_ = cos(a), sin(a); W_ = lambda u, d, zz: at(u * c_ + d * s_, u * s_ - d * c_, zz); r = (pi / 2, 0, .3 + a); plane(.74, 2.0, W_(0, .4, 1.22), 'glass_rail', r, smooth=None); [box((.022, .03, 2.0), W_(u, .41, 1.22), 'bus_red', 0, rot=(0, 0, .3 + a)) for u in (-.24, .24)]; [box((.76, .03, .022), W_(0, .41, .3 + i * .24), 'bus_red', 0, rot=(0, 0, .3 + a)) for i in range(9)]
         with light_by('none'): plane(.7, .16, W_(0, .515, 2.42), 'glow_bus', r, smooth=None)
-    point(at(0, 0, 2.1), 40, '#ffe6c0', r=.1); B_((.3, .12, .8), (0, .3, 1.4), 'black_metal')
+    point(at(0, 0, 2.1), 16, '#ffe6c0', r=.1); B_((.3, .12, .8), (0, .3, 1.4), 'black_metal')
     x0, x1, y0, y1 = SHAFT; dp = 3.4
     for a in ((x0 - .1, x0, y0, y1), (x1, x1 + .1, y0, y1), (x0, x1, y0 - .1, y0), (x0, x1, y1, y1 + .1)): slab(*a, -dp, K - .001, 'tile_cream', 0)
     for i in range(12): slab(x1 - .32 * (i + 1), x1 - .32 * i, y0, y1, -dp, -.26 * i - .05, 'concrete', .004)
@@ -170,9 +170,9 @@ def build():
     lx = gx - 1.05; box((.6, .42, .1), (lx, gy - .25, T_ + .05), 'black', .01, rot=(0, 0, .25)); box((.6, .03, .4), (lx - .05, gy - .02, T_ + .28), 'black', .01, rot=(-.25, 0, .25)); [plane(.13, .13, (lx - .18 + i * .16, gy - .3 + .04 * i, T_ + .104), ('img:art1', 'img:art2', 'img:cover1')[i], (0, 0, .25), uv=None, smooth=None) for i in range(3)]
     spot((3.2, -17.6, 8.5), (3.4, -17.2, 0), 3600, 46, .35, '#ffe9cc', r=.12); 
     # the light: a deep blue sky, and everything that is switched on
-    sky('#7186bd', '#cfc9d2', 1.7); [area(cv(s, 1.0, 4.9), cv(s, 3.0, 0), (2.4, .3), 60, '#ffe0b8') for s in np.linspace(3, LL - 3, 9)]
+    sky('#7186bd', '#d6cdcb', 1.15); [area(cv(s, 1.0, 4.9), cv(s, 3.0, 0), (2.4, .3), 60, '#ffe0b8') for s in np.linspace(3, LL - 3, 9)]
     for x in range(-33, -15, 4): t = (x + 34) / 18.8; spot((x + .6, 1.4 + 7 * t - 1.0, K + 4.8), (x, 1.4 + 7 * t, 15), 520, 70, .9, '#ffc27e')
     for y in range(16, 60, 6): spot((-11.2, y, 4.9), (-12.4, y, 15), 420, 70, .9, '#ffc27e'); spot((12.2, y + 14, 4.9), (13.4, y + 14, 15), 420, 70, .9, '#ffc27e') if y < 44 else None
     cam((.6, -39.5, 26.5), (.9, -2.6, 1.6), 43, (-26, 26), (5, 58), (.25, 1.04), phone=dict(at=[5.5, 2.4, .6])); probe((4, -6, 4.5), (-14, -36, 0), (30, 26, 18)); st.meta['probe']['open'] = 1
     anchor((6.0, 13.2, 2.5), (9.8, 3.4, 3.2), (6.0, 13.2, .9)); anchor((nx, ny, K + 3.25), (-14.8, -23.4, 2.9), (nx, ny, 1.35)); wa = Vector((-34, 1.4, 0)).lerp(Vector((-15.2, 8.4, 0)), .7); anchor((wa.x + .4, wa.y - 1.0, 3.7), (wa.x + 3.0, wa.y - 9.2, 2.7), (wa.x, wa.y, 1.75)); anchor((gx + .1, gy, 1.9), (3.6, -21.6, 1.75), (gx + 1.2, gy, .55)); anchor((14.8, -.9, 5.0), (12.0, -13.4, 3.6), (15.2, -.9, 2.1))
-    meta(hour='blue', hours=False, outside='street', mirror=['asphalt_wet', 'paving_wet'], exposure=1.75, warm=.1, bloom=.075, contrast=1.1, walk=dict(**{'in': [-26, -26, 27, 40]}, size=[40, 40], start=[1.2, -20.5], look=[4, 6], block=[[-5.6, -5.6, 5.6, 5.6], [10.4, -5.4, 19.2, 3.6], [4.2, 10.6, 7.8, 15.8], [-15.6, -18, -9.8, -12.8], [-19.8, -18.4, -16.2, -15.4], [-23.4, -15.4, -21.8, -13.8], [1, -18.4, 6.4, -16], [-60, .8, -21, 60], [-60, 4.8, -14.2, 60], [-60, 9, -11.6, 60], [11.8, 13, 60, 60], [15, 7, 60, 60], [21, 2.2, 60, 60]])); return dict(size=2048)
+    meta(hour='blue', hours=False, outside='street', mirror=['asphalt_wet', 'paving_wet'], exposure=1.75, warm=.45, bloom=.075, contrast=1.22, walk=dict(**{'in': [-26, -26, 27, 40]}, size=[40, 40], start=[1.2, -20.5], look=[4, 6], block=[[-5.6, -5.6, 5.6, 5.6], [10.4, -5.4, 19.2, 3.6], [4.2, 10.6, 7.8, 15.8], [-15.6, -18, -9.8, -12.8], [-19.8, -18.4, -16.2, -15.4], [-23.4, -15.4, -21.8, -13.8], [1, -18.4, 6.4, -16], [-60, .8, -21, 60], [-60, 4.8, -14.2, 60], [-60, 9, -11.6, 60], [11.8, 13, 60, 60], [15, 7, 60, 60], [21, 2.2, 60, 60]])); return dict(size=2048)
