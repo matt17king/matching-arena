@@ -1,0 +1,20 @@
+{
+  "name": "matt-king-crowd",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "portrait": "node tools/portrait.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "d3-delaunay": "^6.0.6",
+    "vite": "^7.3.8"
+  }
+}
