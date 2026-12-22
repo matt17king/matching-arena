@@ -33,7 +33,8 @@ let C = null, S = {}, cur = null, curId = '', pins = [], statI = 0;
 const ui = {
   prog() { const r = $(`#${curId}`).getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); },
   stage(on) { $('#tifo').classList.toggle('out', on); },
-  risen() { root.classList.remove('intro'); },
+  mood(k, now) { mood(k, now); }, line(n) { root.dataset.line = n; },
+  risen() { delete root.dataset.line; root.classList.remove('intro'); },
   STATS, stat: () => statI, route: () => $('[name=route]:checked')?.value, tifo: () => $('#tText').value.toUpperCase(),
   found(n, m) { with_('dormant', n); const all = n > m * .97, h = all ? 'It was never empty.' : 'This ground looks empty.'; if ($('#dormant h2').textContent !== h) $('#dormant h2').textContent = h; put('#found', n); $('#foundOf').textContent = n > m * .97 ? 'people, and they were here all along' : `of ${fmt(m)} found`; },
   inside(n, m) { with_('door', n); put('#inside', n); $('#insideOf').textContent = `in the ground, ${fmt(m - n)} still outside`; },
@@ -49,7 +50,7 @@ const last = {}; function put(s, n) { if (last[s] !== n) { last[s] = n; $(s).tex
 function setPins(list) { const box = $('#pins'); box.innerHTML = ''; pins = (list || []).filter(p => p[1]).map(([at, html, how]) => { box.insertAdjacentHTML('beforeend', html); return { at, how, el: box.lastElementChild }; }); }
 function drawPins() { for (const p of pins) { const [x, y] = C.screen(...p.at), w = p.w ||= p.el.offsetWidth, h = p.h ||= p.el.offsetHeight; const px = p.how === 'bar' ? x : Math.max(8, Math.min(C.w - w - 8, x - w / 2)); p.el.style.transform = `translate(${px.toFixed(1)}px,${(y - h - 2).toFixed(1)}px)`; } }
 
-function mood(k, now) { const m = MOODS[k]; root.style.setProperty('--fg', m.fg); root.style.setProperty('--bg', m.bg); root.style.setProperty('--go', k === 'orange' ? '#0C1C1B' : '#FF5426'); root.style.setProperty('--goText', k === 'orange' ? '#fff' : '#0C1C1B'); $('meta[name=theme-color]').content = m.bg; $('#you').style.setProperty('--go', k === 'orange' ? '#fff' : '#FF5426'); C?.mood({ ...m, ...(cur || {}), tint: cur?.tint || m.tint }, now); }
+function mood(k, now) { const m = MOODS[k]; root.style.setProperty('--fg', m.fg); root.style.setProperty('--bg', m.bg); root.dataset.dark = m.dark ? 1 : 0; $('meta[name=theme-color]').content = m.bg; C?.mood({ ...m, ...(cur?.sun ? { sun: cur.sun } : {}), ...(cur?.tint ? { tint: cur.tint } : {}) }, now); }
 function enter(id, first) {
   if (id === curId) return; if (cur) { cur.on = false; cur.leave?.(); } curId = id; cur = S[id]; if (!cur) return; cur.on = true; root.dataset.now = id; C.path = null; C.lean = 0; sound.level(.12);
   mood(cur.mood, first); cur.enter(first); $$('header nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + ({ eala: 'dormant', door: 'dormant', cast: 'dormant', company: 'record' }[id] || id)));
@@ -105,6 +106,8 @@ $('#shotClose').onclick = () => $('#shot').close();
 
 /* sound, only if you ask for it */
 $('#sound').onclick = e => { const on = sound.toggle(); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; if (on) sound.roar(.6, 2); };
+/* turn the planet */
+let grab = null; addEventListener('pointerdown', e => { if (curId === 'book' && C && !e.target.closest('.words,header')) { grab = [e.clientX, e.clientY]; C.held = true; } }); addEventListener('pointermove', e => { if (!grab) return; const dx = e.clientX - grab[0], dy = e.clientY - grab[1]; grab = [e.clientX, e.clientY]; C.spin[1] += dx * .006; C.spin[0] = Math.max(-1.2, Math.min(1.2, C.spin[0] + dy * .004)); C.spinV = [Math.max(-2, Math.min(2, dy * .1)), Math.max(-3, Math.min(3, dx * .22))]; }, { passive: true }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { grab = null; if (C) C.held = false; });
 /* walk with the keyboard */
 const keys = new Set(); addEventListener('keydown', e => { if (!/^(input|textarea)$/i.test(e.target.tagName) && /^[wasd]$/i.test(e.key)) keys.add(e.key.toLowerCase()); }); addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
 const walk = () => { if (!keys.size || curId !== 'dormant') return; const x = keys.has('d') - keys.has('a'), y = keys.has('s') - keys.has('w'), [px, py] = C.screen(C.x[0], 0, C.z[0]); C.pointer = [px + x * innerWidth * .3, py + y * innerHeight * .22]; C.lastMove = C.t; };
@@ -112,7 +115,7 @@ const walk = () => { if (!keys.size || curId !== 'dormant') return; const x = ke
 /* get in touch */
 function letter() { const r = ui.route(), n = $('#kName').value.trim(), m = $('#kMsg').value.trim(); return { subject: `${r ? ROUTES[r][1] : 'Hello'}${n ? ` from ${n}` : ''}`, body: `Hi Matt,\n\n${m || 'I want to reach...'}\n\n${n}` }; }
 function mail() { const l = letter(); $('#kSend').href = `mailto:${EMAIL}?subject=${encodeURIComponent(l.subject)}&body=${encodeURIComponent(l.body)}`; }
-$('#bookForm').addEventListener('input', e => { mail(); if (e.target.name === 'route' && curId === 'book') S.book.show(e.target.value); });
+$('#bookForm').addEventListener('input', e => { mail(); if (e.target.name === 'route' && curId === 'book') S.book.show(); });
 $('#bookForm').onsubmit = e => e.preventDefault();
 $('#kCopy').onclick = e => { const l = letter(); copy(`To: ${EMAIL}\nSubject: ${l.subject}\n\n${l.body}`, e.currentTarget); }; mail();
 

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { solid, hex } from './people.js';
 import { calm, phone } from './crowd.js';
+import { R as GLOBE } from './sky.js';
 import { text, icon, bar, scatter, around, cards } from './shapes.js';
 import { stadium, seatAt, RISE, DEEP } from './stadium.js';
 import { sound } from './sound.js';
@@ -9,14 +10,17 @@ import { shared } from './people.js';
 import face from './face.json';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
+// One long day, from the dark to the dark. sun is how far a shadow falls for each metre of height, so big numbers mean a low sun.
 export const MOODS = {
-  chalk: { ground: 0xEDEFEC, tint: [.72, .8, .79], fg: '#0C1C1B', bg: '#EDEFEC' },
-  teal: { ground: 0x08786F, dark: 1, tint: [.62, .74, .74], fg: '#FFFFFF', bg: '#08786F' },
-  dusk: { ground: 0x0A857A, sky: 0x08786F, dark: 1, tint: [.62, .74, .74], fg: '#FFFFFF', bg: '#08786F' },
-  night: { ground: 0x071412, sky: 0x050F0E, dark: 1, tint: [.4, .45, .45], fg: '#EDF3F0', bg: '#050F0E', lit: .16 },
-  aqua: { ground: 0xA6DDD3, tint: [.66, .8, .8], fg: '#0C1C1B', bg: '#A6DDD3' },
-  ink: { ground: 0x0B1918, dark: 1, tint: [.4, .45, .45], fg: '#EDF3F0', bg: '#0B1918' },
-  orange: { ground: 0xFF5426, dark: 1, tint: [.8, .66, .62], fg: '#0C1C1B', bg: '#FF5426', you: 0xFFFFFF },
+  asleep: { ground: 0x15A396, sky: 0x020807, top: 0x010504, glow: 0x2A1206, dark: 1, space: 1, tint: [.5, .6, .62], sun: [1.25, .12], key: [1.7, 1.35, 1.05], amb: [.1, .2, .22], air: 0x2FD6C4, fg: '#F2F7F5', bg: '#020807', bloom: .8, cut: .55, blur: 0 },
+  sunrise: { ground: 0xE6E2DA, sky: 0xFFC79C, top: 0x9CCFD2, glow: 0xFF7A33, tint: [.6, .7, .76], sun: [2.1, 1.25], key: [1.16, .98, .82], amb: [.5, .62, .72], fg: '#0B1B1A', bg: '#F1E6DB', bloom: .35, cut: 1.0, blur: .9, dust: .5 },
+  mist: { ground: 0x0B7F76, sky: 0x4FB8A6, top: 0x04524F, glow: 0xFFA25E, dark: 1, tint: [.6, .74, .76], sun: [1.6, 2.4], key: [1.3, 1.05, .82], amb: [.36, .56, .58], fg: '#FFFFFF', bg: '#06605B', bloom: .55, cut: .95, blur: 1, dust: 1 },
+  morning: { ground: 0x0C847A, sky: 0xFFB27C, top: 0x0A5E5C, glow: 0xFF8A3C, dark: 1, tint: [.58, .7, .72], sun: [-.55, 5], key: [1.35, 1.04, .78], amb: [.36, .54, .56], fg: '#FFFFFF', bg: '#0A5E5C', bloom: .6, cut: .98, blur: .8, dust: .7 },
+  chalk: { ground: 0xF0F1EE, sky: 0xDDEFEC, top: 0x9FD4D0, glow: 0x3A2414, tint: [.7, .79, .8], sun: [.95, .55], key: [1.12, 1.05, .96], amb: [.52, .6, .64], fg: '#0B1B1A', bg: '#EFF1EE', bloom: .25, cut: 1.05, blur: .9 },
+  aqua: { ground: 0x9FDCD1, sky: 0xE4F6F0, top: 0x5CB9B0, glow: 0x4A2C14, tint: [.6, .77, .79], sun: [1.3, .7], key: [1.16, 1.05, .92], amb: [.48, .6, .64], fg: '#0B1B1A', bg: '#A3DDD3', bloom: .3, cut: 1.05, blur: .35 },
+  golden: { ground: 0x0A756D, sky: 0xFF9A5C, top: 0x07504E, glow: 0xFF6A26, dark: 1, tint: [.55, .68, .72], sun: [2.3, 1.1], key: [1.4, 1.0, .7], amb: [.34, .52, .56], fg: '#FFFFFF', bg: '#0A6962', bloom: .5, cut: 1, blur: .9 },
+  night: { ground: 0x071412, sky: 0x050F0E, top: 0x020706, dark: 1, tint: [.4, .45, .45], sun: [.5, .4], key: [1.05, 1.1, 1.06], amb: [.42, .5, .5], fg: '#EDF3F0', bg: '#040C0B', lit: .16, bloom: 1, cut: .86, blur: .55, dust: .35 },
+  awake: { ground: 0xF24A1C, sky: 0x020807, top: 0x010504, glow: 0x3A1406, dark: 1, space: 1, tint: [.72, .5, .5], sun: [1.3, -.75], key: [1.3, 1.08, .92], amb: [.24, .26, .28], air: 0xFF6A30, you: 0xFFFFFF, fg: '#F2F7F5', bg: '#020807', bloom: .7, cut: 1.12, blur: 0 },
 };
 // Where the crowd sits on screen: beside the words on a wide screen, above them on a tall one
 const tall = () => innerWidth < 820 || innerWidth / innerHeight < 1;
@@ -26,7 +30,7 @@ export function scenes(C, ui) {
   const N = C.n - 1, S = {};
   const say = (str, o = {}) => { const box = tall() ? { w: 84, h: 62 } : o.box || { w: 150, h: 60 }; return text(str, { ...box, n: Math.floor(N * (o.fill || 1)), gap: o.gap || .8, stretch: o.stretch || 1.28 }); };
   const bounds = p => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); c = Math.min(c, p[i + 1]); d = Math.max(d, p[i + 1]); } return { w: b - a + 3, d: d - c + 3 }; };
-  const spell = (str, { region = beside(), pitch = 58, secs = 1.8, ...o } = {}) => { const p = say(str, o), b = bounds(p); C.form(p, { out: [Math.max(b.w * .62, 70), 210], ...o }); C.look({ ...b, d: b.d + (tall() ? 18 : 0), pitch, region }, secs); if (tall()) C.youAt = [b.w * .3, b.d / 2 + 5]; return b; };
+  const spell = (str, { region = beside(), pitch = 58, secs = 1.8, ...o } = {}) => { const p = say(str, o), b = bounds(p); C.form(p, { out: [Math.max(b.w * .62, 70), 210], ...o }); C.look({ ...b, d: b.d + (tall() ? 18 : 0), pitch, region, fov: tall() ? 26 : 32 }, secs); if (tall()) C.youAt = [b.w * .3, b.d / 2 + 5]; return b; };
   const sign = (name, { region = beside(), size = 78, pitch = 62 } = {}) => { const p = icon(name, { size, n: N, gap: .84 }); C.form(p, { out: [85, 200] }); C.look({ w: size, d: size, pitch, region }); };
   // the play, acted out: the people who love that thing, asleep, then on their way to you
   const launch = (love, name) => { clearTimeout(launch.t); const p = icon(love, { size: 78, n: N, gap: .84 }); C.form(p, { out: [85, 200], awake: 0 }); C.look({ w: 78, d: 78, pitch: 62, region: beside() }, 1.4); if (tall()) C.youAt = [20, 44];
@@ -36,26 +40,33 @@ export function scenes(C, ui) {
   const eye = (x, y, z, up, fov, ox = 0, oy = 0) => ({ x, y: y + Math.sin(up) * 40, z: z - Math.cos(up) * 40, pitch: -up, yaw: 0, dist: 40, fov, ox, oy });
   const ease = (a, b, t) => { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+  // people spread evenly over a little planet, and somewhere to look at it from
+  const world = (o = {}) => { const p = []; for (let i = 0; i < N; i++) { const t = Math.acos(1 - 2 * (i + .5) / N) , a = i * 2.39996; p.push(Math.cos(a) * t * GLOBE, Math.sin(a) * t * GLOBE); } for (let i = 0; i < N; i++) C.send(i + 1, p[i * 2], p[i * 2 + 1], 2 + Math.random(), { awake: 0, size: rnd(1.5, 1.8), ...o }); };
+  const orbit = (dist, ox, oy, up = .16) => ({ x: 0, y: -GLOBE, z: 0, pitch: up, yaw: 0, dist, fov: 34, ox, oy });
+
   /* 1. Hello: from inside the crowd, up to where you can read it */
-  S.hello = { mood: 'chalk', region: () => tall() ? [.04, .11, .96, .5] : [.035, .115, .965, .64],
+  S.hello = { mood: 'sunrise', region: () => tall() ? [.04, .12, .96, .5] : [.03, .13, .97, .62],
+    name() { return say('MATT KING', { box: { w: 162, h: tall() ? 90 : 62 }, stretch: tall() ? 1.3 : 2.5 }); },
+    land(secs) {
+      const p = this.name(), b = bounds(p); C.curlTo = 0; C.youAt = tall() ? [0, b.d * .5 + 13] : [b.w * .36, b.d * .5 + 10]; C.path = null; C.push = 1; C.youSize = 0;
+      C.form(p, { time: secs ? 2.2 : 1.6, spread: secs ? 1.4 : .9, out: [100, 210] }); C.look({ ...b, d: b.d + (tall() ? 30 : 0), pitch: tall() ? 58 : 40, fov: tall() ? 26 : 32, swing: 0, region: this.region() }, secs);
+    },
     enter(first) {
-      const p = say('MATT KING', { box: { w: 162, h: tall() ? 90 : 48 }, stretch: tall() ? 1.25 : 1.95 }), b = bounds(p);
-      C.youAt = tall() ? [0, b.d * .5 + 13] : [b.w * .36, b.d * .5 + 9]; C.path = null; C.push = 1;
-      if (first && !calm && document.documentElement.classList.contains('intro')) {
-        for (let i = 1; i < C.n; i++) { C.x[i] = rnd(-90, 90); C.z[i] = rnd(-70, 60); C.aw[i] = C.ta[i] = 1; C.tx[i] = C.x[i]; C.tz[i] = C.z[i]; C.roam[i] = 1; C.max[i] = 1.6; C.wait[i] = rnd(-1, 2); }
-        C.x[0] = 1.5; C.z[0] = 42; C.youAt = [1, 40]; C.look({ at: [0, 36], y: 1.3, pitch: 7, dist: 17, yaw: 0 }, 0);
-        const t0 = C.t; let up = 0; this.tick = () => { const t = C.t - t0; if (!up && t > 1.3) { up = 1; C.youAt = tall() ? [0, b.d * .5 + 13] : [b.w * .36, b.d * .5 + 9]; C.form(p, { time: 1.8, spread: 1.6, out: [100, 210] }); C.look({ ...b, d: b.d + (tall() ? 30 : 0), pitch: 60, swing: 0, region: this.region() }, 4.2); } if (t > 3.1) { this.tick = null; ui.risen(); } };
-      } else { ui.risen(); C.form(p, { out: [100, 210] }); C.look({ ...b, d: b.d + (tall() ? 30 : 0), pitch: 60, swing: 0, region: this.region() }, first ? 0 : 1.8); }
-    }, leave() { this.tick = null; ui.risen(); } };
+      if (!(first && !calm && document.documentElement.classList.contains('intro'))) { ui.risen(); C.curl = first ? 0 : C.curl; return this.land(first ? 0 : 1.8); }
+      // a small dark planet, and everyone on it asleep
+      C.curl = C.curlTo = 1 / GLOBE; C.spinV = [0, .16]; world({ still: false }); for (let i = 1; i < C.n; i++) { C.x[i] = C.tx[i]; C.z[i] = C.tz[i]; C.size[i] = C.sz[i]; C.h[i] = C.th[i] = rnd(0, 6); } C.x[0] = C.z[0] = 0; C.youAt = [0, 0]; C.youSize = 3; C.size[0] = 3; ui.mood('asleep', true);
+      const far = tall() ? 330 : 172; let go = 0; const t0 = C.t; C.look({ swing: 0 }, 0, () => orbit(far - Math.min(26, (C.t - t0) * 5), 0, tall() ? .12 : -.02));
+      this.tick = () => { const t = C.t - t0; if (t > .7) ui.line(1); if (t > 2.9) ui.line(2); if (t > 5.1) ui.line(3); if (!go && t > 5) { go = 1; C.airRate = 1.1; ui.mood('sunrise'); this.land(4.6); } if (t > 9) { this.tick = null; C.airRate = 2.6; ui.risen(); } };
+    }, leave() { this.tick = null; C.airRate = 2.6; C.curlTo = 0; ui.risen(); } };
 
   /* 2. Dormant demand: you walk through an empty-looking place, and whoever you wake comes with you */
-  S.dormant = { mood: 'dusk', tint: [.8, .87, .87], enter() {
+  S.dormant = { mood: 'mist', enter() {
       const W = 176, H = 136, m = this.m = Math.min(N, phone ? 1500 : 2600), p = []; this.found = 0; this.next = []; this.done = 0; this.wide = 0; this.gang = []; this.slots = around(0, 0, m, 2.6, 1.25);
       while (p.length < m * 2) { const x = rnd(-W / 2, W / 2), z = rnd(-H / 2, H / 2); if (Math.hypot(x, z) > 7) p.push(x, z); }
       C.form(p, { awake: 0, time: 1.2, spread: .8, out: [130, 220] }); C.push = 0; C.youAt = [0, 0]; C.youSize = 1.12; C.pace = 11; C.bounds = [W / 2 - 6, H / 2 - 6]; C.fog = [34, 110];
       C.path = t => [Math.sin(t * .23) * W * .33, Math.sin(t * .37 + .6) * H * .3]; this.at = C.t + 1.4; sound.level(.03);
       // over your shoulder, pulling back as more people join you
-      C.look({ swing: 0 }, 2.6, () => { const w = this.wide, f = [36, 92]; C.fog = [f[0] + w * 1.6, f[1] + w * 4]; return { x: C.x[0], y: tall() ? 1.6 + w * .02 : 2.1 + w * .02, z: C.z[0], pitch: .2 + Math.min(.5, w * .0085), yaw: Math.sin(C.t * .07) * .3, dist: (tall() ? 25 : 17) + w * 1.5, ox: 0, oy: tall() ? -.02 : -.1, fov: 36 }; });
+      C.look({ swing: 0 }, 2.6, () => { const w = this.wide, f = [36, 92]; C.fog = [f[0] + w * 1.6, f[1] + w * 4]; return { x: C.x[0], y: tall() ? 1.6 + w * .02 : 2.1 + w * .02, z: C.z[0], pitch: .13 + Math.min(.52, w * .01), yaw: Math.sin(C.t * .07) * .3, dist: (tall() ? 25 : 17) + w * 1.5, ox: 0, oy: tall() ? -.02 : -.1, fov: 36 }; });
     },
     wake(i) { if (!i || i > this.m || C.ta[i]) return; C.ta[i] = 1; C.hop[i] = calm ? 0 : 1; C.th[i] = Math.atan2(C.x[0] - C.x[i], C.z[0] - C.z[i]); this.found++; this.gang.push([i, C.t + rnd(.5, 1)]); if (Math.random() < .3) sound.pop(); if (Math.random() < .56) this.next.push([C.t + rnd(.4, 1.3), i]); },
     tick(dt) {
@@ -68,17 +79,17 @@ export function scenes(C, ui) {
       this.gang.forEach(([i, t], q) => { if (C.t < t) return; C.tx[i] = x + this.slots[q * 2] + bx; C.tz[i] = z + this.slots[q * 2 + 1] + bz; C.max[i] = 9 + (i % 5) * .7; });
       this.wide += (Math.sqrt(this.found) - this.wide) * (1 - Math.exp(-dt * 1.2));
       if ((this.foot = (this.foot || 0) - dt) < 0 && v > 1.5) { this.foot = .3; sound.step(); } sound.level(.03 + Math.min(.4, this.found / this.m * .5));
-      if (!this.done && this.found > this.m * .97) { this.done = 1; sound.roar(.9, 2.6); for (const [i] of this.gang) { C.act[i] = 2; C.te[i] = calm ? 0 : 1; } }
+      if (!this.done && this.found > this.m * .97) { this.done = 1; sound.roar(.9, 2.6); if (!calm) C.sky.throw(x, 1, z, 30, .55); for (const [i] of this.gang) { C.act[i] = 2; C.te[i] = calm ? 0 : 1; } }
       ui.found(this.found, this.m);
     },
     all() { if (this.m) { sound.roar(.6, 2); C.wave(C.x[0], C.z[0], 46, i => this.wake(i)); } },
     leave() { C.path = null; C.push = 1; C.youSize = 0; C.pace = 0; C.bounds = null; C.fog = null; } };
 
   /* 3. The press conference: 300 views a person, queueing to scale. You stand at the front, then rise to see how far back it goes */
-  S.eala = { mood: 'dusk', tint: [.8, .87, .87], enter() {
+  S.eala = { mood: 'morning', enter() {
       const counts = [2253, 233, 217], deep = 8, g = 1.02, step = tall() ? 10 : 12.5, p = [];
       counts.forEach((c, i) => { const q = bar(c, deep, 0, (i - 1) * step, g); for (let k = 0; k < q.length; k += 2) p.push(q[k + 1], -q[k]); });
-      C.form(p, { out: [160, 300], time: 1.8, still: true }); this.q = ui.prog(); C.youAt = [step / 2, 3]; C.youSize = 1.12; C.pace = 12; C.fog = [150, 420]; C.push = .4; sound.level(.24);
+      C.form(p, { out: [160, 300], time: 1.8, still: true }); this.q = ui.prog(); C.youAt = [step / 2, 3]; C.youSize = 1.12; C.pace = 12; C.fog = [90, 330]; C.push = .4; sound.level(.24);
       C.look({ swing: 0 }, 2.6, () => { const q = this.q; return tall() ? eye(0, 6 + q * 30, 50 + q * 14, -.05 - q * .24, 52, 0, .62 - q * .1) : eye(0, 3.6 + q * 28, 48 + q * 5, -.01 - q * .28, 40, .43, -.02 + q * .12); });
       ui.pins(counts.map((c, i) => [(i - 1) * step, 0, tall() ? 5 : 3.4]));
     }, tick(dt) { this.q += (ease(.05, .85, ui.prog()) - this.q) * (1 - Math.exp(-dt * 4)); }, leave() { ui.pins(null); C.youSize = 0; C.pace = 0; C.fog = null; C.push = 1; } };
@@ -94,7 +105,7 @@ export function scenes(C, ui) {
   const flat = (w, d, x, z, col, y) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); const m = solid(g, hex(col), { shadow: false, flat: true }); m.position.set(x, y, z); G.add(m); parts.push(m); };
   flat(W, H, 0, 0, 0x0A8B80, 0); const L = 0xBFE6E0; for (const [w, d, x, z] of [[.5, 50, 0, 0], [78, .5, 0, -25], [78, .5, 0, 25], [.5, 50, -39, 0], [.5, 50, 39, 0], [.5, 26, -28, 0], [11, .5, -33.5, -13], [11, .5, -33.5, 13], [.5, 26, 28, 0], [11, .5, 33.5, -13], [11, .5, 33.5, 13]]) flat(w, d, x, z, L, .02);
   { const g = new THREE.RingGeometry(8, 8.5, 48); g.rotateX(-Math.PI / 2); const m = solid(g, hex(L), { shadow: false, flat: true }); m.position.y = .02; G.add(m); parts.push(m); }
-  S.door = { mood: 'chalk', sun: [.7, .4], enter() {
+  S.door = { mood: 'chalk', enter() {
       G.visible = true; this.rise = 0; this.up = true; this.in = 0; this.total = 0; this.open = new Set(); C.push = .8; C.youAt = [12, 47];
       const each = Math.floor(Math.min(N, 5400) * .148), front = Math.floor(each * .42); this.crowd = {}; let i = 1;
       for (const [k, x, z, side] of DOORS) {
@@ -122,10 +133,10 @@ export function scenes(C, ui) {
   /* 5. Idols sell, influencers inform */
   S.cast = { mood: 'aqua', enter() {
       const X = this.X = tall() ? 19 : 25, m = this.m = Math.min(N - 2, phone ? 1500 : 2800); this.saw = this.joined = 0; this.busy = 0; this.sent = {};
-      const p = []; while (p.length < m * 2) { const x = rnd(-X * 1.55, X * 1.55), z = rnd(-25, 25); if (Math.hypot(Math.abs(x) - X, z) > 6.4) p.push(x, z); }
+      const p = []; while (p.length < m * 2) { const x = rnd(-X * 1.55, X * 1.55), z = rnd(-25, 25); if (Math.hypot(Math.abs(x) - X, z) > 9) p.push(x, z); }
       C.form(p, { first: 3, awake: 0, time: 1.2, out: [105, 220] });
-      C.send(1, -X, 0, 1.5, { awake: 1, kit: 1, size: 11, still: true }); C.send(2, X, 0, 1.5, { awake: 1, kit: 1, size: 11, still: true });
-      C.look({ w: X * 3.1, d: 34, pitch: tall() ? 24 : 17, swing: .35, high: 20, region: tall() ? [.0, .1, 1, .54] : [.41, .1, .99, .96] }); C.youAt = [0, 22]; ui.stars([[-X, 21.4, 0], [X, 21.4, 0]]); ui.cast(0, 0, m, '');
+      C.send(1, -X, 0, 1.5, { awake: 1, kit: 1, size: 17, still: true }); C.send(2, X, 0, 1.5, { awake: 1, kit: 1, size: 17, still: true });
+      C.look({ w: X * 3, d: 30, pitch: tall() ? 20 : 11, swing: .35, high: 33, region: tall() ? [.0, .1, 1, .54] : [.41, .1, .99, .96] }); C.youAt = [0, 22]; ui.stars([[-X, 33, 0], [X, 33, 0]]); ui.cast(0, 0, m, '');
     },
     notice(x, then) { const seen = new Set(); C.hop[x < 0 ? 1 : 2] = 1; C.wave(x, 0, calm ? 9999 : 46, i => { if (i < 3 || i >= 3 + this.m || seen.has(i)) return; seen.add(i); if (C.ta[i] < .9) { this.saw++; C.ta[i] = 1; } C.th[i] = Math.atan2(x - C.x[i], -C.z[i]); C.hop[i] = calm ? 0 : .6; then?.(i); }); },
     send(k) {
@@ -137,8 +148,8 @@ export function scenes(C, ui) {
     leave() { ui.stars(null); C.sz[1] = C.sz[2] = 1; C.fog = null; for (let i = 1; i < C.n; i++) C.act[i] = 0; } };
 
   /* 6. The work, in people */
-  S.record = { mood: 'teal', enter() { this.i = -1; this.show(ui.stat()); }, show(i) { if (i === this.i) return; this.i = i; spell(ui.STATS[i][0], { box: { w: 112, h: 78 }, stretch: tall() ? 1.28 : 1.75, pitch: tall() ? 58 : 44, region: tall() ? [.08, .13, .92, .5] : [.42, .16, .96, .88] }); if (!tall()) C.youAt = [0, 42]; }, tick() { this.show(ui.stat()); } };
-  S.company = { mood: 'teal', sun: [.7, .4], tint: [.86, .91, .91], enter() { C.form(scatter(Math.floor(N * .3), 330, 190, 1), { time: 2, awake: 0, stay: true }); for (let i = 1; i < C.n; i++) C.roam[i] = 1; C.look({ w: 150, d: 90, pitch: 40, region: [0, 0, 1, 1] }); C.youAt = tall() ? [0, 160] : [66, 36]; } };
+  S.record = { mood: 'golden', enter() { this.i = -1; this.show(ui.stat()); }, show(i) { if (i === this.i) return; this.i = i; spell(ui.STATS[i][0], { box: { w: 112, h: 78 }, stretch: tall() ? 1.28 : 2.1, pitch: tall() ? 58 : 36, region: tall() ? [.08, .13, .92, .5] : [.42, .16, .96, .88] }); if (!tall()) C.youAt = [0, 42]; }, tick() { this.show(ui.stat()); } };
+  S.company = { mood: 'golden', tint: [.86, .91, .91], enter() { C.form(scatter(Math.floor(N * .3), 330, 190, 1), { time: 2, awake: 0, stay: true }); for (let i = 1; i < C.n; i++) C.roam[i] = 1; C.look({ w: 150, d: 90, pitch: 40, region: [0, 0, 1, 1] }); C.youAt = tall() ? [0, 160] : [66, 36]; } };
 
   /* 7. Matt, made of other people */
   S.me = { mood: 'chalk', sun: [.12, .08], enter() {
@@ -168,16 +179,23 @@ export function scenes(C, ui) {
       const s = this.lit ? C.t - this.t0 : 0, f = !this.lit ? 0 : calm || s > .9 ? 1 : s < .1 ? .5 : s < .3 ? .15 : s < .45 ? .8 : s < .6 ? .45 : 1;   // they flicker, then hold
       ST.on.value += (f - ST.on.value) * .5; C.litTo = .3 + .78 * f; sound.level(.12 + q * .3); sound.hum(.03 + ease(.15, .5, q) * .13);
       ST.gain.value += ((q > .3 && !calm ? .55 : 0) - ST.gain.value) * dt * 1.5;
-      if (q > .34 && !this.out) { this.out = true; sound.roar(1.1, 4); sound.chant(4); this.hold(ui.tifo(), true); ui.stage(true); }
+      if (q > .34 && !this.out) { this.out = true; sound.roar(1.1, 4); sound.chant(4); this.hold(ui.tifo(), true); ui.stage(true); if (!calm) C.sky.throw(0, 6, 34, 44, .7); }
       if (q < .1 && this.out) { this.out = false; ui.stage(false); for (let i = 1; i < C.n; i++) C.tc[i] = 0; }
       // the wave follows your pointer along the stand
       if (this.out && C.pointer && C.t - C.lastMove < .5 && !calm) { const [a] = C.screen(-ST.W / 2, 30, -20), [b] = C.screen(ST.W / 2, 30, -20), x = ((C.pointer[0] - a) / (b - a) - .5) * ST.W; for (let i = 1; i < C.n; i++) if (Math.abs(C.x[i] - x) < 1.3 && C.hop[i] <= 0) C.hop[i] = .9; }
       if (C.pointer) C.lean = 0;
     },
-    hold(str, first) { if (!this.on) return; const on = cards(str || ' ', cols, rows); for (let i = 1; i < C.n; i++) { const s = this.seat[i]; if (s == null) continue; const c = s % cols; if (first) C.card[i] = 0; const v = on[s] || 0; if (!first && C.cc[i] === v) continue; C.cd[i] = calm ? 0 : c / cols * .9 + Math.random() * .12; if (!first) C.card[i] = .05; C.cc[i] = v; C.tc[i] = 1; } if (!first) { sound.roar(.8, 2); sound.chant(2); } },
+    hold(str, first) { if (!this.on) return; const on = cards(str || ' ', cols, rows); for (let i = 1; i < C.n; i++) { const s = this.seat[i]; if (s == null) continue; const c = s % cols; if (first) C.card[i] = 0; const v = on[s] || 0; if (!first && C.cc[i] === v) continue; C.cd[i] = calm ? 0 : c / cols * .9 + Math.random() * .12; if (!first) C.card[i] = .05; C.cc[i] = v; C.tc[i] = 1; } if (!first) { sound.roar(.8, 2); sound.chant(2); if (!calm) C.sky.throw(0, 4, 24, 42, .7); } },
     leave() { C.push = 1; C.auto = false; C.youSize = 0; C.pace = 0; C.fog = null; sound.hum(0); ST.group.visible = false; C.litTo = 1; for (let i = 1; i < C.n; i++) { C.tc[i] = 0; C.cd[i] = 0; C.ty[i] = 0; C.act[i] = 0; } } };
 
-  /* 10. Your turn: your colour takes over the ground */
-  S.book = { mood: 'orange', enter() { this.show(ui.route()); if (!tall()) C.youAt = [46, 40]; }, show(k) { k ? sign(k, { size: 74, region: tall() ? [.1, .1, .9, .44] : [.5, .14, .96, .92] }) : spell('YOUR TURN', { box: { w: 92, h: 66 }, region: tall() ? [.08, .12, .92, .44] : [.48, .16, .96, .88] }); } };
+  /* 10. The same planet. Everyone's up, and it's your colour */
+  S.book = { mood: 'awake', enter() {
+      C.curlTo = 1 / GLOBE; C.curlRate = 1.3; C.lens.dip = 1; C.youAt = [0, 0]; C.youSize = 3.4; C.push = 0; C.auto = true; C.spinV = [0, .5]; sound.level(.3); sound.roar(.7, 3);
+      world({ awake: 1 }); for (let i = 1; i < C.n; i++) { C.act[i] = i % 5 ? 2 : 1; C.te[i] = calm ? 0 : Math.random() < .5 ? rnd(.3, 1) : 0; }
+      C.look({ swing: 0 }, 3, () => tall() ? orbit(360, 0, .52) : orbit(150, .44, .0, .2)); this.at = C.t + 2.4;
+    },
+    tick() { if (this.at && C.t > this.at) { this.at = 0; if (!calm) C.sky.throw(0, 2, 0, 34, 1.5); } },
+    show() { sound.roar(.6, 1.6); C.wave(0, 0, 60); if (!calm) C.sky.throw(0, 2, 0, 30, 1.4); },
+    leave() { C.curlTo = 0; C.curlRate = 3; C.auto = false; C.push = 1; C.youSize = 0; for (let i = 1; i < C.n; i++) { C.act[i] = 0; C.te[i] = 0; } } };
   return S;
 }

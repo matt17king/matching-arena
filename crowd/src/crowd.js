@@ -1,5 +1,7 @@
 // The crowd: where everyone is, where they're going, and the camera above them.
 import * as THREE from 'three';
+import { Lens } from './post.js';
+import { sky, R as GLOBE } from './sky.js';
 import { people, ground, shared, hex, NEAR } from './people.js';
 
 THREE.ColorManagement.enabled = false;
@@ -10,9 +12,9 @@ const FOV = 26, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.m
 export class Crowd {
   constructor(canvas, n) {
     this.n = n; this.canvas = canvas;
-    this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
+    this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, depth: false, powerPreference: 'high-performance' });
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.info.autoReset = true;
-    this.world = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(FOV, 1, 1, 3000);
+    this.gl.autoClear = false; this.lens = new Lens(this.gl); this.world = new THREE.Scene(); this.sky = sky(this.world); this.curl = this.curlTo = 0; this.curlRate = 1.5; this.spin = [0, 0]; this.spinV = [0, .06]; this.focus = null; this.blurry = .8; this.airRate = 2.6; this.moodTo = {}; this.cam = new THREE.PerspectiveCamera(FOV, 1, 1, 3000);
     this.p = people(n); this.world.add(ground(), this.p.group);
     const f = () => new Float32Array(n);
     Object.assign(this, { x: f(), z: f(), vx: f(), vz: f(), tx: f(), tz: f(), h: f(), th: f(), aw: f(), ta: f(), rate: f().fill(4), kit: f(), card: f(), tc: f(), cc: f(), cd: f(), size: f(), full: f(), sz: f(), hop: f(), y: f(), ty: f(), act: f(), en: f(), te: f(), ph: f(), st: f(), max: f().fill(3), wait: f(), roam: new Uint8Array(n), via: new Array(n).fill(null) });
@@ -21,17 +23,18 @@ export class Crowd {
     this.waves = []; this.t = 0; this.pointer = null; this.lastMove = -99; this.youAt = [0, 0]; this.push = 1; this.swing = 0; this.scroll = .5; this.turnY = 0; this.track = null; this.fog = null; this.youSize = 0; this.auto = false;
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     this.view = null; this.from = null; this.blend = 1; this.ray = new THREE.Raycaster(); this.plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); this.v3 = new THREE.Vector3(); this.here = [0, 0];
-    this.groundTo = hex(0xEDEFEC); this.skyTo = this.groundTo.clone(); this.litTo = 1; this.darkTo = 0; this.tintTo = new THREE.Vector3(.7, .78, .77); this.sunTo = new THREE.Vector2(.9, .5); this.youTo = hex(0xFF5426);
+    this.groundTo = hex(0xEDEFEC); this.litTo = 1; this.darkTo = 0; this.tintTo = new THREE.Vector3(.7, .78, .77); this.sunTo = new THREE.Vector2(.9, .5); this.youTo = hex(0xFF5426);
     this.resize();
   }
   resize() {
     this.w = this.canvas.clientWidth || innerWidth; this.hh = this.canvas.clientHeight || innerHeight;
-    this.gl.setPixelRatio(this.dpr); this.gl.setSize(this.w, this.hh, false); this.cam.aspect = this.w / this.hh; if (this.view) this.look(this.view, 0, this.track);
+    this.gl.setPixelRatio(this.dpr); this.gl.setSize(this.w, this.hh, false); this.lens.size(this.w * this.dpr, this.hh * this.dpr); this.cam.aspect = this.w / this.hh; if (this.view) this.look(this.view, 0, this.track);
   }
-  mood({ ground, sky = ground, dark = 0, tint, sun = [.9, .5], you = 0xFF5426, lit = 1 }, now) {
+  mood({ ground, sky = ground, top = sky, glow = 0, dark = 0, tint, sun = [.9, .5], key = [1.1, 1.06, 1], amb = [.55, .6, .64], air = 0x33CCBB, you = 0xFF5426, lit = 1, space = 0, dust = 0, bloom = .5, cut = .95, blur = .8 }, now) {
     const to = hex(ground); if (!to.equals(this.groundTo)) { shared.uWas.value.copy(this.groundTo); shared.uGround.value.copy(to); shared.uWipe.value.set(this.x[0], this.z[0], now || calm ? 9999 : 0, 1); }
-    this.groundTo = to; this.skyTo = hex(sky); this.litTo = lit; this.darkTo = dark; this.tintTo.set(...tint); this.sunTo.set(...sun); this.youTo = hex(you);
-    if (now) { shared.uGround.value.copy(to); shared.uSky.value.copy(this.skyTo); shared.uLit.value = lit; shared.uDark.value = dark; shared.uTint.value.copy(this.tintTo); shared.uSun.value.copy(this.sunTo); }
+    this.groundTo = to; this.litTo = lit; this.sunTo.set(...sun); this.blurry = blur;
+    this.moodTo = { uSky: hex(sky), uTop: hex(top), uGlow: glow ? hex(glow) : new THREE.Vector3(), uTint: new THREE.Vector3(...tint), uKey: new THREE.Vector3(...key), uAmb: new THREE.Vector3(...amb), uAir: hex(air), uYou: hex(you) }; this.numTo = { uDark: dark, uSpace: space, uDust: calm ? 0 : dust }; this.lensTo = { glow: bloom, night: dark * .6 + space * .4 }; this.cutTo = cut;
+    if (now) { for (const k in this.moodTo) shared[k].value.copy(this.moodTo[k]); for (const k in this.numTo) shared[k].value = this.numTo[k]; shared.uLit.value = lit; shared.uSun.value.copy(this.sunTo); }
   }
 
   /* ---------- where people go ---------- */
@@ -92,14 +95,19 @@ export class Crowd {
   step(dt) {
     this.t += dt; const { x, z, vx, vz, tx, tz, h, th, aw, ta, hop, ph, st, max, roam, via, wait, card, tc, cc, cd, size, n } = this, k = 1 - Math.exp(-dt * 7);
     // light and colour
-    const e = 1 - Math.exp(-dt * 3.2), wp = shared.uWipe.value; shared.uTime.value = calm ? 0 : this.t; shared.uSky.value.lerp(this.skyTo, e); shared.uLit.value = lerp(shared.uLit.value, this.litTo, 1 - Math.exp(-dt * 5)); if (wp.z < 9000) { wp.z += (this.D || 60) * dt * (.5 + wp.z / (this.D || 60) * 3); wp.w = Math.max(.6, wp.z * .04); if (wp.z > 3000) wp.z = 9999; } shared.uDark.value = lerp(shared.uDark.value, this.darkTo, e); shared.uTint.value.lerp(this.tintTo, e); shared.uSun.value.lerp(this.sunTo, e); shared.uYou.value.lerp(this.youTo, e);
+    const e = 1 - Math.exp(-dt * 3.2), wp = shared.uWipe.value; shared.uTime.value = calm ? 0 : this.t; const ea = 1 - Math.exp(-dt * this.airRate); for (const k in this.moodTo) shared[k].value.lerp(this.moodTo[k], ea); for (const k in this.numTo) shared[k].value = lerp(shared[k].value, this.numTo[k], ea); shared.uSun.value.lerp(this.sunTo, e); shared.uSunDir.value.set(-shared.uSun.value.x, 1, -shared.uSun.value.y).normalize(); const LU = this.lens.out.uniforms; for (const k in this.lensTo) LU[k].value = lerp(LU[k].value, this.lensTo[k], ea); this.lens.bright.uniforms.cut.value = this.cutTo; LU.time.value = this.t % 10; this.lens.dip = Math.max(0, this.lens.dip - dt * 1.5); this.sky.step(dt);
+    // the ground, curling up and turning
+    this.curl = calm ? this.curlTo : this.curlTo > this.curl ? Math.min(this.curlTo, this.curl + dt * this.curlRate / GLOBE) : Math.max(this.curlTo, this.curl - dt * this.curlRate / GLOBE * Math.max(.06, this.curl * GLOBE)); if (this.curl < .00008 && !this.curlTo) this.curl = 0; shared.uBend.value = this.curl;
+    if (!this.held && !calm) { this.spinV[0] *= Math.exp(-dt * 1.6); this.spinV[1] += (.07 - this.spinV[1]) * (1 - Math.exp(-dt * 1.2)); this.spin[0] += this.spinV[0] * dt; this.spin[1] += this.spinV[1] * dt; if (this.curlTo) this.spin[0] *= Math.exp(-dt * .5); } if (!this.curlTo) { this.spin[0] *= Math.exp(-dt * 3); this.spin[1] -= Math.round(this.spin[1] / 6.28319) * 6.28319; this.spin[1] *= Math.exp(-dt * 3); }
+    { const [a, b] = this.spin, m = new THREE.Matrix4().makeRotationX(a).multiply(new THREE.Matrix4().makeRotationY(b)); shared.uSpin.value.setFromMatrix4(m); }
+    shared.uLit.value = lerp(shared.uLit.value, this.litTo, 1 - Math.exp(-dt * 5)); if (wp.z < 9000) { wp.z += (this.D || 60) * dt * (.5 + wp.z / (this.D || 60) * 3); wp.w = Math.max(.6, wp.z * .04); if (wp.z > 3000) wp.z = 9999; } 
     // camera
     const Q = ['x', 'y', 'z', 'pitch', 'yaw', 'ox', 'oy', 'fov'], goal = this.track ? this.track() : this.goal;
     if (this.blend < 1) { this.blend = Math.min(1, this.blend + dt / this.secs); const b = this.blend, s = b < .5 ? 4 * b * b * b : 1 - Math.pow(-2 * b + 2, 3) / 2, c = this.now; for (const q of Q) c[q] = lerp(this.from[q], goal[q], s); c.dist = Math.exp(lerp(Math.log(this.from.dist), Math.log(goal.dist), s)); }
     else if (this.track) { const s = calm ? 1 : 1 - Math.exp(-dt * 4.5); for (const q of [...Q, 'dist']) this.now[q] = lerp(this.now[q], goal[q], s); }
     this.turnY += ((this.scroll - .5) * this.swing - this.turnY) * (1 - Math.exp(-dt * 4));
     const c = { ...this.now }; if (!calm) { c.yaw += Math.sin(this.t * .11) * .02 + this.turnY; c.pitch = Math.min(1.55, c.pitch + Math.sin(this.t * .08) * .006); }
-    this.place(c); const D = c.dist * Math.tan(c.fov * Math.PI / 360) / Math.tan(FOV * Math.PI / 360), fg = shared.uFog.value, F = this.fog || [c.dist * 1.35, c.dist * 2.5], fe = calm ? 1 : 1 - Math.exp(-dt * 3); fg.x = lerp(fg.x, F[0], fe); fg.y = lerp(fg.y, F[1], fe); this.D = D;
+    this.place(c); const LV = this.lens.out.uniforms.lens.value, fo = this.focus ?? c.dist; LV.x = lerp(LV.x, fo, 1 - Math.exp(-dt * 5)); LV.y = 1.5; LV.z = .22; LV.w = lerp(LV.w, this.lite ? 0 : this.blurry, 1 - Math.exp(-dt * 3)); const D = c.dist * Math.tan(c.fov * Math.PI / 360) / Math.tan(FOV * Math.PI / 360), fg = shared.uFog.value, F = this.fog || [c.dist * 1.35, c.dist * 2.5], fe = calm ? 1 : 1 - Math.exp(-dt * 3); fg.x = lerp(fg.x, F[0], fe); fg.y = lerp(fg.y, F[1], fe); this.D = D;
     // you: follow the pointer, or wander if nobody's driving
     const idle = this.t - this.lastMove > 5; let g = null;
     if (this.pointer && !idle && !this.auto) g = this.toGround(...this.pointer);
@@ -131,13 +139,13 @@ export class Crowd {
       const j = i * 4; A[j] = x[i]; A[j + 1] = z[i]; A[j + 2] = h[i]; A[j + 3] = Math.sin(hop[i] * Math.PI) * .8 * up + y[i];
       B[j] = aw[i]; B[j + 1] = ph[i]; B[j + 2] = st[i]; B[j + 3] = size[i]; C[j] = this.kit[i]; C[j + 1] = card[i]; C[j + 2] = cc[i]; C[j + 3] = Math.min(1, hop[i] * 2.5);
       y[i] += (ty[i] - y[i]) * (1 - Math.exp(-dt * 3)); en[i] += (te[i] - en[i]) * k; E[j] = act[i]; E[j + 2] = y[i]; E[j + 3] = en[i];
-      const cx = x[i] - cam.x, cy = y[i] + 1 - cam.y, cz = z[i] - cam.z, close = q0 < NEAR && size[i] > .05 && cx * cx + cy * cy + cz * cz < cut * size[i] * size[i]; E[j + 1] = close ? 1 : 0;
+      const cx = x[i] - cam.x, cy = y[i] + 1 - cam.y, cz = z[i] - cam.z, close = q0 < NEAR && !this.curl && size[i] > .05 && cx * cx + cy * cy + cz * cz < cut * size[i] * size[i]; E[j + 1] = close ? 1 : 0;
       if (close) { const o = q0++ * 4; for (let q = 0; q < 4; q++) { M.iA.array[o + q] = A[j + q]; M.iB.array[o + q] = B[j + q]; M.iC.array[o + q] = C[j + q]; M.iD.array[o + q] = E[j + q]; M.iS.array[o + q] = S[j + q]; } }
     }
     for (const q of ['iA', 'iB', 'iC', 'iD']) this.p.attr[q].needsUpdate = true;
     if (q0) for (const q in M) M[q].needsUpdate = true; this.p.close(q0);
   }
-  draw() { const g = shared.uSky.value; this.gl.setClearColor(new THREE.Color(g.x, g.y, g.z), 1); this.gl.render(this.world, this.cam); }
+  draw() { this.lens.draw(this.world, this.cam); }
   // If a device can't keep up, soften the picture before dropping people
   slower() { if (this.dpr > 1) { this.dpr = Math.max(1, this.dpr - .5); this.resize(); return true; } this.lite = 1; return false; }
 }

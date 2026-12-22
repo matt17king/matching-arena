@@ -98,13 +98,25 @@ const POSE = /* glsl */`
   }
   const vec4 GONE = vec4(2., 2., 2., 1.);`;
 
-// The ground changes colour from wherever you're standing
-const FOG = /* glsl */`
-  uniform vec2 uFog; uniform vec3 uGround, uWas, uSky; uniform vec4 uWipe;
-  float fog(vec4 view) { return smoothstep(uFog.x, uFog.y, length(view.xyz)); }
-  vec3 floorAt(vec2 p) { return mix(uGround, uWas, smoothstep(uWipe.z - uWipe.w, uWipe.z, distance(p, uWipe.xy))); }`;
+// The air everything sits in. The ground changes colour from wherever you're standing, and can curl up into a planet.
+export const AIR = /* glsl */`
+  uniform vec2 uFog; uniform vec3 uGround, uWas, uSky, uTop, uGlow, uSunDir, uKey, uAmb, uAir; uniform vec4 uWipe; uniform float uBend; uniform mat3 uSpin;
+  float fogAt(vec3 p) { return smoothstep(uFog.x, uFog.y, distance(p, cameraPosition)); }
+  vec3 floorAt(vec2 p) { return mix(uGround, uWas, smoothstep(uWipe.z - uWipe.w, uWipe.z, distance(p, uWipe.xy))); }
+  vec3 skyAt(vec3 d) { float s = max(dot(d, uSunDir), 0.), w = .5 + .5 * dot(normalize(d.xz + .0001), normalize(uSunDir.xz + .0001)), t = 1. - exp(-max(d.y, 0.) * 3.6); vec3 cool = mix(uTop, vec3(dot(uSky, vec3(.33))), .3), low = mix(cool, uSky, smoothstep(.86, .995, w));
+    return mix(low, uTop, t) + vec3(.16, .12, .15) * t * (1. - t) * min(1., uGlow.r) * w + uGlow * (pow(s, 6.) * .22 + pow(s, 90.) * .3) + (uGlow * .6 + .55) * smoothstep(.9972, .9984, s) * uGlow.r * .6; }
+  vec3 sheen() { return mix(uGlow, vec3(1., .92, .84) * uGlow.r, .62); }
+  vec3 airAt(vec3 c, vec3 p) { return mix(c, skyAt(normalize(p - cameraPosition)), fogAt(p)); }
+  float sunny(vec3 n) { return mix(1., .13 + 1.05 * smoothstep(-.18, .75, dot(n, uSunDir)), smoothstep(.2, 1., uBend * 34.)); }
+  // b is the spot on flat ground, p a point near it. Gives back where that lands once the ground is curled up.
+  void curl(inout vec3 p, inout vec3 n, vec2 b) {
+    if (uBend < .00002) return; float d = length(b) + .00001, r = 1. / uBend, t = min(d * uBend, 3.14159); vec2 u = b / d; vec3 up = vec3(u.x * sin(t), cos(t), u.y * sin(t)), er = vec3(u.x * cos(t), -sin(t), u.y * cos(t)), et = vec3(-u.y, 0., u.x), o = p - vec3(b.x, 0., b.y);
+    p = up * (r + o.y) + er * dot(o.xz, u) + et * dot(o.xz, vec2(-u.y, u.x)); n = up * n.y + er * dot(n.xz, u) + et * dot(n.xz, vec2(-u.y, u.x)); p = uSpin * p; n = uSpin * n; p.y -= r;
+  }`;
 
+const v3 = (...a) => ({ value: new THREE.Vector3(...a) });
 export const shared = {
+  uTop: v3(.7, .85, .85), uGlow: v3(0, 0, 0), uSunDir: v3(-.6, .6, -.4), uKey: v3(1.1, 1.05, 1), uAmb: v3(.5, .56, .62), uAir: v3(.2, .8, .74), uBend: { value: 0 }, uSpin: { value: new THREE.Matrix3() }, uSpace: { value: 0 }, uDust: { value: 0 },
   uGround: { value: rgb(0xEDEFEC) }, uWas: { value: rgb(0xEDEFEC) }, uSky: { value: rgb(0xEDEFEC) }, uWipe: { value: new THREE.Vector4(0, 0, 9999, 1) },
   uFog: { value: new THREE.Vector2(100, 400) }, uSun: { value: new THREE.Vector2(.9, .5) }, uTime: { value: 0 }, uGain: { value: 1 }, uLit: { value: 1 }, uCard: { value: new THREE.Vector3(0, 1.06, 1.06) },
   uTint: { value: new THREE.Vector3(.7, .78, .77) }, uDark: { value: 0 }, uYou: { value: rgb(0xFF5426) }, uKit: { value: rgb(0x08786F) },
@@ -112,8 +124,8 @@ export const shared = {
 
 const bodyMat = (close, own = {}) => new THREE.ShaderMaterial({
   uniforms: { ...shared, ...own },
-  vertexShader: POSE + FOG + /* glsl */`
-    uniform vec3 uYou, uKit; uniform float uDark, uLit; varying vec3 vC, vN, vV; varying float vFog, vAwake; varying vec3 vSleep;
+  vertexShader: POSE + AIR + /* glsl */`
+    uniform vec3 uYou, uKit; uniform float uDark, uLit; varying vec3 vC, vN, vW; varying float vAwake, vSunny, vTall; varying vec3 vSleep;
     // what people wear on a light ground, and on a dark one
     vec3 cloth(float r, float dark) {
       vec3 ink = vec3(.06,.13,.13), teal = vec3(.03,.54,.5), deep = vec3(.02,.35,.35), denim = vec3(.22,.35,.5), white = vec3(.98,.98,.96), aqua = vec3(.62,.88,.83), sand = vec3(.88,.79,.63);
@@ -142,17 +154,19 @@ const bodyMat = (close, own = {}) => new THREE.ShaderMaterial({
       else if (kit > .5) c = top && !sleeve ? uKit : c;
       float lit = mix(uLit, 1., step(2.5, kit) * .6); if (is(15.)) lit = 1.;
       if (!is(8.)) c *= mix(.8, 1., smoothstep(0., 1.1, position.y));
-      vec4 v = viewMatrix * vec4(p, 1.); vN = n; vV = cameraPosition - p; vC = c * lit; vSleep = floorAt(iA.xy); vAwake = iB.x; vFog = fog(v);
+      vSleep = floorAt(iA.xy); curl(p, n, iA.xy); vec3 q = vec3(0.), up = vec3(0., 1., 0.); q.xz = iA.xy; curl(q, up, iA.xy); vSunny = sunny(up);
+      vec4 v = viewMatrix * vec4(p, 1.); vN = n; vW = p; vC = c * lit; vAwake = iB.x; vTall = position.y;
       if (is(8.) || is(15.)) vN = vec3(0.);
       gl_Position = projectionMatrix * v;
     }`,
-  fragmentShader: /* glsl */`uniform vec3 uSky; uniform float uDark; varying vec3 vC, vN, vV, vSleep; varying float vFog, vAwake;
+  fragmentShader: AIR + /* glsl */`uniform float uDark; varying vec3 vC, vN, vW, vSleep; varying float vAwake, vSunny, vTall;
     void main() {
-      float flatOne = step(length(vN), .1); vec3 n = normalize(vN + vec3(0., .0001, 0.)); if (!gl_FrontFacing) n = -n;
-      float l = dot(n, normalize(vec3(-.55,.75,.45))) * .5 + .5, rim = pow(1. - abs(dot(n, normalize(vV))), 3.) * max(0., n.y * .5 + .5);
-      vec3 c = vC * mix(mix(vec3(.5,.56,.62), vec3(1.08,1.05,1.), l), vec3(1.), flatOne) + rim * mix(.1, .22, uDark) * (1. - flatOne) * (vC + .15);
-      vec3 z = vSleep * (.8 + .27 * l) + rim * .1;
-      gl_FragColor = vec4(mix(mix(z, c, vAwake), uSky, vFog), 1.);
+      float flatOne = step(length(vN), .1); vec3 n = normalize(vN + vec3(0., .0001, 0.)), e = normalize(cameraPosition - vW); if (!gl_FrontFacing) n = -n;
+      float key = smoothstep(-.35, 1., dot(n, uSunDir)), fill = dot(n, e) * .5 + .5, edge = pow(1. - max(dot(n, e), 0.), 3.), back = pow(max(dot(-e, uSunDir) * .5 + .5, 0.), 2.);
+      vec3 light = uAmb * (.62 + .5 * fill) + uKey * key * .82, halo = (uKey * .22 + uGlow * .75) * edge * back * (1. - flatOne);
+      vec3 bounce = vSleep * .16 * max(0., -n.y + .4) * (1. - flatOne);
+      vec3 c = vC * mix(light, vec3(1.), flatOne) + halo + bounce, z = vSleep * (.52 + .42 * key + .2 * fill) + halo * .55;
+      c = mix(z, c, vAwake) * vSunny; gl_FragColor = vec4(airAt(c, vW), 1.);
     }`, side: THREE.DoubleSide,
 });
 
@@ -160,14 +174,22 @@ const bodyMat = (close, own = {}) => new THREE.ShaderMaterial({
 const shadowOpts = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 0, stencilZPass: THREE.IncrementStencilOp, side: THREE.DoubleSide };
 const shadowFrag = `uniform vec3 uTint; varying float vFog; void main() { gl_FragColor = vec4(mix(uTint, vec3(1.), vFog), 1.); }`;
 const shadowMat = close => new THREE.ShaderMaterial({ ...shadowOpts, uniforms: shared, fragmentShader: shadowFrag,
-  vertexShader: POSE + FOG + /* glsl */`uniform vec2 uSun; varying float vFog;
-    void main() { vec3 p, n; if (${close ? '' : 'iD.y > .5 || '}iD.z > .3 || !pose(p, n)) { gl_Position = GONE; return; } p.xz += uSun * p.y; p.y = .02; vec4 v = viewMatrix * vec4(p, 1.); vFog = fog(v); gl_Position = projectionMatrix * v; }` });
+  vertexShader: POSE + AIR + /* glsl */`uniform vec2 uSun; varying float vFog;
+    void main() { vec3 p, n; if (${close ? '' : 'iD.y > .5 || '}iD.z > .3 || !pose(p, n)) { gl_Position = GONE; return; } p.xz += uSun * p.y * mix(1., .25, smoothstep(.002, .02, uBend)); p.y = .02 + min(.09, uBend * 4.); curl(p, n, iA.xy); vec4 v = viewMatrix * vec4(p, 1.); vFog = fogAt(p); gl_Position = projectionMatrix * v; }` });
 
 export function ground() {
-  const g = new THREE.PlaneGeometry(6000, 6000); g.rotateX(-Math.PI / 2);
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: shared, depthWrite: false,
-    vertexShader: `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
-    fragmentShader: FOG + `varying vec3 vP; void main() { gl_FragColor = vec4(mix(floorAt(vP.xz), uSky, smoothstep(uFog.x, uFog.y, distance(vP, cameraPosition))), 1.); }` }));
+  const A = 144, Q = 150, pos = [], idx = []; for (let i = 0; i <= Q; i++) { const r = Math.pow(i / Q, 3.2) * 9000; for (let j = 0; j < A; j++) { const a = j / A * Math.PI * 2; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); if (i < Q) { const p = i * A + j, q = i * A + (j + 1) % A; idx.push(p, q, p + A, q, q + A, p + A); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: shared, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 40,
+    vertexShader: AIR + `varying vec3 vP, vW, vN; void main() { vP = position; vec3 p = position, n = vec3(0., 1., 0.); if (uBend > .0001) { float d = length(p.xz), l = 3.14159 / uBend; if (d > l) p.xz *= l / d; vP = p; } curl(p, n, p.xz); vW = p; vN = n; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
+    fragmentShader: AIR + `uniform float uDark; varying vec3 vP, vW, vN;
+      float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+      void main() { vec3 n = normalize(vN), e = normalize(cameraPosition - vW), c = floorAt(vP.xz); float D = distance(cameraPosition, vW);
+        // light falls across the ground from where the sun is, and skims off it when you look towards the sun
+        float across = dot(vP.xz - cameraPosition.xz, normalize(uSunDir.xz + .0001)) / (cameraPosition.y * 1.2 + 14.); float flatly = 1. - smoothstep(.2, 1., uBend * 34.);
+        c *= 1. + flatly * .1 * clamp(across, -1.1, 1.); c += sheen() * flatly * .11 * smoothstep(-.6, 1.5, across); float sk = pow(max(dot(reflect(-e, n), uSunDir), 0.), 7.); c += (sheen() * .5 + uKey * .04) * sk * flatly;
+        c *= .97 + .06 * ns(vP.xz * .09) + .02 * ns(vP.xz * 1.7); 
+        float day = sunny(n); c = c * day + uAir * pow(1. - max(dot(n, e), 0.), 2.2) * (1. - flatly) * day * 1.25; gl_FragColor = vec4(airAt(c, vW), 1.); }` }));
   m.frustumCulled = false; m.renderOrder = -5; return m;
 }
 
@@ -176,12 +198,12 @@ export function solid(geo, color, { shadow = true, flat = false } = {}) {
   const u = { ...shared, uColor: { value: color.clone() }, uRise: { value: 1 }, uFade: { value: 1 } };
   const g = new THREE.Group();
   const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide,
-    vertexShader: FOG + `uniform float uRise; varying vec3 vN; varying float vFog; void main() { vN = normal; vec4 w = modelMatrix * vec4(position, 1.); w.y *= uRise; vec4 v = viewMatrix * w; vFog = fog(v); gl_Position = projectionMatrix * v; }`,
-    fragmentShader: `uniform vec3 uColor, uSky; uniform float uFade, uLit; varying vec3 vN; varying float vFog; void main() { float l = dot(vN, normalize(vec3(-.55,.75,.45))) * .5 + .5; vec3 c = uColor * ${flat ? '1.' : '(.62 + .44 * l)'}; gl_FragColor = vec4(mix(c * uLit, uSky, max(vFog, 1. - uFade)), 1.); }` }));
+    vertexShader: AIR + `uniform float uRise; varying vec3 vN, vW; void main() { vN = normal; vec4 w = modelMatrix * vec4(position, 1.); w.y *= uRise; vec4 v = viewMatrix * w; vW = w.xyz; gl_Position = projectionMatrix * v; }`,
+    fragmentShader: AIR + `uniform vec3 uColor; uniform float uFade, uLit; varying vec3 vN, vW; void main() { float l = smoothstep(-.5, 1., dot(vN, uSunDir)); vec3 c = uColor * ${flat ? '1.' : '(uAmb * .95 + uKey * l * .6)'}; vec3 a = skyAt(normalize(vW - cameraPosition)); gl_FragColor = vec4(mix(c * uLit, a, max(fogAt(vW), 1. - uFade)), 1.); }` }));
   if (flat) m.renderOrder = -1;
   g.add(m);
   if (shadow) { const s = new THREE.Mesh(geo, new THREE.ShaderMaterial({ ...shadowOpts, uniforms: u, fragmentShader: shadowFrag,
-    vertexShader: FOG + `uniform vec2 uSun; uniform float uRise; varying float vFog; void main() { vec4 w = modelMatrix * vec4(position, 1.); w.y = max(0., w.y * uRise); w.xz += uSun * w.y; w.y = .03; vec4 v = viewMatrix * w; vFog = fog(v); gl_Position = projectionMatrix * v; }` })); s.renderOrder = 2; g.add(s); }
+    vertexShader: AIR + `uniform vec2 uSun; uniform float uRise; varying float vFog; void main() { vec4 w = modelMatrix * vec4(position, 1.); w.y = max(0., w.y * uRise); w.xz += uSun * w.y; w.y = .03; vec4 v = viewMatrix * w; vFog = fogAt(w.xyz); gl_Position = projectionMatrix * v; }` })); s.renderOrder = 2; g.add(s); }
   g.traverse(o => { o.frustumCulled = false; });
   g.u = u; return g;
 }
