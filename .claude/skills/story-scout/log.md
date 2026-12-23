@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-23 (morning run)
+- Suggested 1: Liga MX Femenil final draws 74,095 to the Azteca (Estadio Banorte), Tue 22 Dec: Club America 3-3 Monterrey, 7-5 on aggregate; old league record 58,156 (America v Pachuca, Clausura 2023); tickets from 117 pesos, sold out by about 16-17 Dec; Mexican outlets say it beat the crowd for the men's final first leg, Cruz Azul v Chivas (ESPN Deportes, Yahoo 23 Dec). Flagged: "most-attended women's league match in history" is only from an X account
+- Suggested 2: Red Panda (Rong "Krystal" Niu), unicycle and bowls half-time act, nominated for the Naismith Basketball Hall of Fame class of 2027 as a contributor (Tue 22 Dec); same list as Diana Taurasi and Derrick Rose; first NBA show 1993; finalists 3 April, induction 20 August (The Athletic, Yahoo 22 Dec)
+- Suggested 3: LEGO reveals Lamine Yamal as the blue-hooded mystery player from its April "Everyone Wants a Piece" World Cup film, with a 430-piece set out 1 Jan at GBP 24.99, full of hidden references such as 304 (LEGO newsroom, LBB 22 Dec)
+- Runner-up: Chipotle answers Nathan Fielder's 2013 tweet with "You Can See Every Gift Card", by GUT Miami, out Christmas Eve (Marketing Dive ~17 Dec); Elton John and CMAT's "Step Into Christmas" reaches number 1 after 53 years, breaking Kate Bush's record (NME, chart of 18 Dec); Jalen Brunson's Nike Christmas ad (Yahoo 22 Dec)
+- X pack: plain post on the Azteca record ("The crowd was always there."); replies to @AllFutbolMX (record), @BleacherReport (Red Panda) and @BrickFanatics (Yamal set)
+- Avoided: Durant and Nike (dispute); Ally Pally offensive costume row; Roblox lawsuit; Christmas number one odds (betting)
+
 ## 2026-12-22 (morning run)
 - Suggested 1: Liverpool x Kodansha project AKIRA onto Anfield (Sat 19 Dec, before the 2-1 win over Tottenham): scenes from the 1988 film across the club crest and stadium roof, from 4pm until an hour after the match, free to see at the Main Stand corner and Paisley Square; Kodansha published the original manga and is the club's official publication partner (liverpoolfc.com 18 Dec, VERSUS 21 Dec)
 - Suggested 2: Jay-Z's Super Bowl half-time trailer "The Distance" (Mon 21 Dec), narrated by daughter Rumi Carter, nine; black and white, filmed at Marcy Projects, directed by Melina Matsoukas, released by Apple Music; show is 14 Feb 2027 (Billboard, Variety 22 Dec). Outlets differ on whether it is the first or second trailer
