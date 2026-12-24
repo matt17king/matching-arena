@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-24 (morning run)
+- Suggested 1: Glasto World, a free 3D map of the whole Glastonbury site as it was in June 2025, built by web developer Ben Sandison in his spare time from official maps, photos and Glastopedia; unofficial; fans on eFestivals suggest changes and want multiplayer; festival back 23-27 June 2027 after a fallow year, tickets sold out in 42 minutes (NME, DJ Mag 23 Dec). Sources differ on his base: NME says Manchester, DJ Mag says Southampton
+- Suggested 2: Toyota "The Legend of Mr. Toyotathon", crochet film narrated by Eli Manning, built on the fan joke that Toyota-sponsored NFL players get better during its sales event; real dolls of Jordan Love and Brock Purdy; Saatchi & Saatchi; 15-second "Thonspiracy" in Netflix's Packers v Bears game on Christmas Day (LBB 22 Dec, ContentGrip 23 Dec)
+- Suggested 3: TheBurntPeanut, a streamer who appears as a 3D peanut, is the most-watched US and Canadian streamer of 2026: 248.5m hours, Jynxzi second on 144.3m, IShowSpeed fourth on about 90m (Streams Charts, ~21-22 Dec). Figures from one tracking firm
+- Runner-up: Club America Femenil's first bespoke adidas shirt, for the team's 10th anniversary, shown at the title celebrations (Footy Headlines 22 Dec; pairs with 23 Dec pick 1); Cleveland Monsters teddy bear toss, 41,858 toys from 18,652 fans (Sat 19 Dec); Firefox documentary "What Happened to the Internet?" with early viral stars (Ad Age 23 Dec)
+- X pack: plain post on Glasto World ("That's a brief."); replies to @AdamSchefter (Toyotathon), @StreamsCharts (peanut) and @FOS (teddy bear toss, 20 Dec)
+- Avoided: Roma centenary retro kit, Germany Nike logo and Barcelona pre-match shirt (leaks); Durant and Nike (dispute); Travis Scott GTA VI video (artist covered twice); Netflix NFL rights
+
 ## 2026-12-23 (morning run)
 - Suggested 1: Liga MX Femenil final draws 74,095 to the Azteca (Estadio Banorte), Tue 22 Dec: Club America 3-3 Monterrey, 7-5 on aggregate; old league record 58,156 (America v Pachuca, Clausura 2023); tickets from 117 pesos, sold out by about 16-17 Dec; Mexican outlets say it beat the crowd for the men's final first leg, Cruz Azul v Chivas (ESPN Deportes, Yahoo 23 Dec). Flagged: "most-attended women's league match in history" is only from an X account
 - Suggested 2: Red Panda (Rong "Krystal" Niu), unicycle and bowls half-time act, nominated for the Naismith Basketball Hall of Fame class of 2027 as a contributor (Tue 22 Dec); same list as Diana Taurasi and Derrick Rose; first NBA show 1993; finalists 3 April, induction 20 August (The Athletic, Yahoo 22 Dec)
