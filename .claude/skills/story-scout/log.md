@@ -9,6 +9,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Runner-up: Club America Femenil's first bespoke adidas shirt, for the team's 10th anniversary, shown at the title celebrations (Footy Headlines 22 Dec; pairs with 23 Dec pick 1); Cleveland Monsters teddy bear toss, 41,858 toys from 18,652 fans (Sat 19 Dec); Firefox documentary "What Happened to the Internet?" with early viral stars (Ad Age 23 Dec)
 - X pack: plain post on Glasto World ("That's a brief."); replies to @AdamSchefter (Toyotathon), @StreamsCharts (peanut) and @FOS (teddy bear toss, 20 Dec)
 - Avoided: Roma centenary retro kit, Germany Nike logo and Barcelona pre-match shirt (leaks); Durant and Nike (dispute); Travis Scott GTA VI video (artist covered twice); Netflix NFL rights
+- **Matt's pick: 3** (TheBurntPeanut), written as `2026-12-24-burnt-peanut-most-watched-streamer.js`, on the preview
 
 ## 2026-12-23 (morning run)
 - Suggested 1: Liga MX Femenil final draws 74,095 to the Azteca (Estadio Banorte), Tue 22 Dec: Club America 3-3 Monterrey, 7-5 on aggregate; old league record 58,156 (America v Pachuca, Clausura 2023); tickets from 117 pesos, sold out by about 16-17 Dec; Mexican outlets say it beat the crowd for the men's final first leg, Cruz Azul v Chivas (ESPN Deportes, Yahoo 23 Dec). Flagged: "most-attended women's league match in history" is only from an X account
