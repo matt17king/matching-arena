@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-25 (morning run)
+- Suggested 1: the Jamie O'Hara mask: talkSPORT Sports Bar in-joke worn by Hull's Matt Crooks and Oli McBurnie after scoring v Spurs (Mon 14 Dec, 2-0), then by Luke Littler for his Ally Pally walk-on (Sun 20 Dec); co-host Jason Cundy supplied it; Coventry's Jack Rudoni now wants a Cundy mask if he scores v Chelsea on Sun 27 Dec (talkSPORT 23 Dec, ESPN 15 and 20 Dec). Flagged: main moments are older than 72 hours; McBurnie was booked and Hull's manager wasn't happy; Rudoni is a fitness doubt
+- Suggested 2: Jaylen Brown and ANTA (Thu 24 Dec): multiyear deal to take his own brand 741 global while he keeps 100% ownership, plus chief innovation officer of ANTA Basketball; first products mid-2027; 741 said in 2024 he had passed on more than $50m in endorsement offers (ESPN, Hypebeast, Front Office Sports). Flagged: from sources, and House of Heat says final terms still being worked out
+- Suggested 3: Jalen Williams and BAPE give every Oklahoma City Thunder player custom BAPE STAs for Christmas (24 Dec), shirt number on the heel, two colourways from the home and away kits; reported as BAPE's first player exclusives for a whole NBA team (Nice Kicks, Sneaker Bar Detroit, House of Heat, Sole Retriever)
+- Runner-up: Etihad Rail turns a real passenger train into a Dune sandworm (Dezeen 18 Dec); Coca-Cola Japan sends VTubers a locked suitcase to open live on Christmas Eve (Dexerto 23-24 Dec); NFL quarterbacks' Christmas gifts to their linemen (Fox News, Yahoo 24 Dec)
+- X pack: plain post on the O'Hara mask ("They made a prop anyone could pick up."); replies to @seppchelsea (Rudoni mask), @brkicks (Brown and ANTA) and @nicekicks (BAPE STA)
+- Avoided: Durant and Nike, LeBron and Futures League (dispute); Persiraja tsunami shirt (tragedy); Frank Ocean album (rumour); adidas, Barcelona and Roma kit leaks
+
 ## 2026-12-24 (morning run)
 - Suggested 1: Glasto World, a free 3D map of the whole Glastonbury site as it was in June 2025, built by web developer Ben Sandison in his spare time from official maps, photos and Glastopedia; unofficial; fans on eFestivals suggest changes and want multiplayer; festival back 23-27 June 2027 after a fallow year, tickets sold out in 42 minutes (NME, DJ Mag 23 Dec). Sources differ on his base: NME says Manchester, DJ Mag says Southampton
 - Suggested 2: Toyota "The Legend of Mr. Toyotathon", crochet film narrated by Eli Manning, built on the fan joke that Toyota-sponsored NFL players get better during its sales event; real dolls of Jordan Love and Brock Purdy; Saatchi & Saatchi; 15-second "Thonspiracy" in Netflix's Packers v Bears game on Christmas Day (LBB 22 Dec, ContentGrip 23 Dec)
