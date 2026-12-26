@@ -7,7 +7,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Suggested 2: Wham!'s "Last Christmas" is UK Christmas No 1 for a record third time (Fri 25 Dec): first act to do it with the same recording; runner-up in 1984, 2022 and 2025; 19.8m streams in the week; ninth spell at number 1; 10 years to the day since George Michael died (Official Charts, Guardian 25 Dec)
 - Suggested 3: Mike Tomlin's Minecraft city, episode 4 "Academic Campus and Collegiate Nightlife" (Thu 24 Dec), with a nightclub called Concussion by the stadium; former Steelers coach, now NBC analyst; reported 12 years of building (Awful Announcing 25 Dec, Bleacher Report 24 Dec). Flagged: first-episode view counts (3m-plus) come from social posts only; the club name is a joke about head injuries
 - Runner-up: HBO Max reskins its app for Harry Potter, 3.2m subscribers pick a house (Variety 24 Dec); LeBron and Bronny James first father and son to face each other in an NBA game (25 Dec); Shai Gilgeous-Alexander and Levi's Tunnel Vision, students design his pregame outfits (SI 26 Dec, launched November)
-- **Matt's pick: 1** (Inter sciure), written as `2026-12-26-inter-sciure-christmas-campaign.js`, on the preview
+- **Matt's pick: 1** (Inter sciure), written as `2026-12-26-inter-sciure-christmas-campaign.js`, live 26 December
 - X pack: plain post on Last Christmas ("Sometimes the good one just needs longer."); replies to @officialcharts (Wham!), @TheAthletic (LeBron and Bronny) and @cptdankkk (Tomlin)
 - Avoided: Frank Ocean album (rumour); Durant and Nike (dispute); kit and boot leaks; Netflix NFL rights
 

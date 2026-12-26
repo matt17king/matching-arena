@@ -74,7 +74,7 @@ for (const k of ['raven', 'sky', 'poppy', 'ice', 'glow']) root.style.setProperty
 root.style.setProperty('--bronze-c', hex(L.bronze || L.sky).map(v => Math.round(v * 255)).join(' '));
 document.querySelector('meta[name="theme-color"]')?.setAttribute('content', L.raven);
 root.dataset.look = look;
-if (!live || params.has('look')) addEventListener('DOMContentLoaded', () => {
+if (params.has('look') || params.has('looks')) addEventListener('DOMContentLoaded', () => {
   const el = document.createElement('aside'); el.className = 'looks'; el.setAttribute('aria-label', 'Try a look');
   el.innerHTML = `<button type="button" data-fold>Looks · hide</button><p>Preview only</p>` + Object.entries(LOOKS).map(([k, v]) => `<button type="button" data-look="${k}" aria-pressed="${k === look}"><i>${['raven', 'sky', 'poppy', 'glow'].map(c => `<b style="background:${v[c]}"></b>`).join('')}</i>${v.name}</button>`).join('');
   el.addEventListener('click', e => {
@@ -142,3 +142,6 @@ export function smear(el) {
   const step = now => { const t = clamp((now - t0) / dur), sd = from * (1 - outExpo(t)); if (t >= 1 || sd < 0.25) { el.style.filter = ''; f.remove(); return; } b.setAttribute('stdDeviation', `${sd.toFixed(2)} 0`); requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
+
+/* the header gets a solid ground once the page has moved (styles/refine.css) */
+const moved = () => root.classList.toggle('moved', scrollY > 40); addEventListener('scroll', moved, { passive: true }); moved();
