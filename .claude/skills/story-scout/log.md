@@ -7,7 +7,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Suggested 2: River Plate have the world's highest average attendance for a fourth year, 85,018; 100 sold-out home games in a row reached Feb 2026; about 350,000 members; 101,000 capacity planned by 2029 (ESPN 26 Dec, Transfermarkt figures)
 - Suggested 3: Dirk van Duijvenbode's walk-on at Ally Pally with Radical Redemption, the hardstyle DJ behind "Just Like You", in the crowd filming it; social sources only, first clip about a week old
 - Runner-up: Newtown v Caersws, 1,562 on Boxing Day against 538 for last season's Boxing Day home game (Y Clwb Pel-droed, County Times 26 Dec); Kodak Black in a Toti Wolves shirt in the "Picture Me" video; Nike Shai 002 Christmas Day debut, out 12 March 2027
-- **Matt's pick: 2** (River Plate), written as `2026-12-27-river-plate-world-highest-attendance.js` around the 2027 no-show season ticket rules, on the preview
+- **Matt's pick: 2** (River Plate), written as `2026-12-27-river-plate-world-highest-attendance.js` around the 2027 no-show season ticket rules, live 27 December
 - X pack: plain post on Dani ("Make it good first. Then tell them it's you."); replies to @ESPNsoccer (River Plate), @ONENESS (Shai 002) and @NewtownAFC (derby day)
 - Avoided: LeBron Polymarket ad (betting); Durant and Nike (dispute); Wayne Mardle and Santa (thin); Twix birthdays (campaign from 7 Dec, too old); boot and kit leaks
 
