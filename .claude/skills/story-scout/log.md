@@ -2,12 +2,21 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-27 (morning run)
+- Suggested 1: YouTuber Dani secretly made Megabonk as "Vedinad" (Danidev backwards) after a commenter said his games were only popular because he was famous; 1m sold in two weeks, 4m by his count; revealed Fri 18 Dec; his free 2021 Crab Game then hit a record 84,647 on Steam at Christmas (SteamCharts, GGRecon 26 Dec, Eurogamer 20 Dec). Some players suspect bots
+- Suggested 2: River Plate have the world's highest average attendance for a fourth year, 85,018; 100 sold-out home games in a row reached Feb 2026; about 350,000 members; 101,000 capacity planned by 2029 (ESPN 26 Dec, Transfermarkt figures)
+- Suggested 3: Dirk van Duijvenbode's walk-on at Ally Pally with Radical Redemption, the hardstyle DJ behind "Just Like You", in the crowd filming it; social sources only, first clip about a week old
+- Runner-up: Newtown v Caersws, 1,562 on Boxing Day against 538 for last season's Boxing Day home game (Y Clwb Pel-droed, County Times 26 Dec); Kodak Black in a Toti Wolves shirt in the "Picture Me" video; Nike Shai 002 Christmas Day debut, out 12 March 2027
+- **Matt's pick: 2** (River Plate), written as `2026-12-27-river-plate-world-highest-attendance.js` around the 2027 no-show season ticket rules, on the preview
+- X pack: plain post on Dani ("Make it good first. Then tell them it's you."); replies to @ESPNsoccer (River Plate), @ONENESS (Shai 002) and @NewtownAFC (derby day)
+- Avoided: LeBron Polymarket ad (betting); Durant and Nike (dispute); Wayne Mardle and Santa (thin); Twix birthdays (campaign from 7 Dec, too old); boot and kit leaks
+
 ## 2026-12-26 (morning run)
 - Suggested 1: Inter put the sciure, Milan's elegant older women, at the centre of their Christmas campaign beside Lautaro Martinez, Marcus Thuram, Federico Dimarco, John Stones and Haley Bugeja; "Sciura Rules" social series; brand and marketing director Luca Adornato on standing apart from the other club in Milan (Forbes 24 Dec, Inter posts from 2 Dec). Flagged: campaign launched 20 November (Inter's own page; Forbes says early December), only the Forbes interview is fresh; at least one post (Rule 4) is labelled "Made with AI"
 - Suggested 2: Wham!'s "Last Christmas" is UK Christmas No 1 for a record third time (Fri 25 Dec): first act to do it with the same recording; runner-up in 1984, 2022 and 2025; 19.8m streams in the week; ninth spell at number 1; 10 years to the day since George Michael died (Official Charts, Guardian 25 Dec)
 - Suggested 3: Mike Tomlin's Minecraft city, episode 4 "Academic Campus and Collegiate Nightlife" (Thu 24 Dec), with a nightclub called Concussion by the stadium; former Steelers coach, now NBC analyst; reported 12 years of building (Awful Announcing 25 Dec, Bleacher Report 24 Dec). Flagged: first-episode view counts (3m-plus) come from social posts only; the club name is a joke about head injuries
 - Runner-up: HBO Max reskins its app for Harry Potter, 3.2m subscribers pick a house (Variety 24 Dec); LeBron and Bronny James first father and son to face each other in an NBA game (25 Dec); Shai Gilgeous-Alexander and Levi's Tunnel Vision, students design his pregame outfits (SI 26 Dec, launched November)
-- **Matt's pick: 1** (Inter sciure), written as `2026-12-26-inter-sciure-christmas-campaign.js`, on the preview
+- **Matt's pick: 1** (Inter sciure), written as `2026-12-26-inter-sciure-christmas-campaign.js`, live 26 December
 - X pack: plain post on Last Christmas ("Sometimes the good one just needs longer."); replies to @officialcharts (Wham!), @TheAthletic (LeBron and Bronny) and @cptdankkk (Tomlin)
 - Avoided: Frank Ocean album (rumour); Durant and Nike (dispute); kit and boot leaks; Netflix NFL rights
 
