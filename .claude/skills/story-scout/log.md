@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-27 (morning run)
+- Suggested 1: YouTuber Dani secretly made Megabonk as "Vedinad" (Danidev backwards) after a commenter said his games were only popular because he was famous; 1m sold in two weeks, 4m by his count; revealed Fri 18 Dec; his free 2021 Crab Game then hit a record 84,647 on Steam at Christmas (SteamCharts, GGRecon 26 Dec, Eurogamer 20 Dec). Some players suspect bots
+- Suggested 2: River Plate have the world's highest average attendance for a fourth year, 85,018; 100 sold-out home games in a row reached Feb 2026; about 350,000 members; 101,000 capacity planned by 2029 (ESPN 26 Dec, Transfermarkt figures)
+- Suggested 3: Dirk van Duijvenbode's walk-on at Ally Pally with Radical Redemption, the hardstyle DJ behind "Just Like You", in the crowd filming it; social sources only, first clip about a week old
+- Runner-up: Newtown v Caersws, 1,562 on Boxing Day against 538 for last season's Boxing Day home game (Y Clwb Pel-droed, County Times 26 Dec); Kodak Black in a Toti Wolves shirt in the "Picture Me" video; Nike Shai 002 Christmas Day debut, out 12 March 2027
+- X pack: plain post on Dani ("Make it good first. Then tell them it's you."); replies to @ESPNsoccer (River Plate), @ONENESS (Shai 002) and @NewtownAFC (derby day)
+- Avoided: LeBron Polymarket ad (betting); Durant and Nike (dispute); Wayne Mardle and Santa (thin); Twix birthdays (campaign from 7 Dec, too old); boot and kit leaks
+
 ## 2026-12-26 (morning run)
 - Suggested 1: Inter put the sciure, Milan's elegant older women, at the centre of their Christmas campaign beside Lautaro Martinez, Marcus Thuram, Federico Dimarco, John Stones and Haley Bugeja; "Sciura Rules" social series; brand and marketing director Luca Adornato on standing apart from the other club in Milan (Forbes 24 Dec, Inter posts from 2 Dec). Flagged: campaign launched 20 November (Inter's own page; Forbes says early December), only the Forbes interview is fresh; at least one post (Rule 4) is labelled "Made with AI"
 - Suggested 2: Wham!'s "Last Christmas" is UK Christmas No 1 for a record third time (Fri 25 Dec): first act to do it with the same recording; runner-up in 1984, 2022 and 2025; 19.8m streams in the week; ninth spell at number 1; 10 years to the day since George Michael died (Official Charts, Guardian 25 Dec)
