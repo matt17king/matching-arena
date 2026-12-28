@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-28 (morning run)
+- Suggested 1: FC United of Manchester 3-5 Bury, Boxing Day: first competitive meeting between two fan-owned clubs; Bury let FC United play at Gigg Lane 2005-14; Broadhurst Park record 4,501 (old record 4,232 v Benfica, May 2015), 1,200 from Bury; 824 pies against a usual 235, 3,167 pints against 1,292, shop GBP 3,928 against 1,650 (fc-utd.co.uk, Football Ground Guide 27 Dec). Flagged: both origin stories involve ownership rows; second attendance story after River Plate
+- Suggested 2: Beau Greaves first woman to reach the last 16 of the PDC World Championship (Sun 27 Dec, 4-2 v Jack Drayton); now sure of a top-64 ranking, so no longer eligible for the PDC Women's Series, where she has won 63 of 100 events; can still play the Women's World Matchplay; faces Rob Cross next (BBC, Sky Sports 27 Dec). Flagged: story still moving
+- Suggested 3: Bing Crosby's "Ultimate Christmas" is number 1 on the Billboard 200, his first since January 1958 and a record gap of nearly 69 years; 113,000 units, 109,000 from streaming, about 4,000 album sales; eight holiday albums in the top 10 (Billboard 27 Dec). Flagged: close to the Wham! idea of 26 Dec
+- Runner-up: IShowSpeed's seven-hour Seoul stream with K-pop stars, and a stage slot at MBC's New Year's Eve music show (26 Dec, social and YouTube sources); Frank Ocean's first new music in nearly seven years, Instagram only, comments off (The FADER 27 Dec); Colts mascot Blue walks down the tunnel with four minutes left at 41-16 down (26 Dec; same mascot as in the peanut article)
+- X pack: quote post of @FCUnitedMcr ("A shared story sells out the pies."); replies to @NonLeagueCrowd (Boxing Day crowds), @TargetDarts (Greaves) and @chartdata (Bing Crosby)
+- Avoided: Man United green and gold protest (ownership row); Travis Kelce gesture; Durant and Nike (dispute); Marbles on Stream AI row; kit leaks
+
 ## 2026-12-27 (morning run)
 - Suggested 1: YouTuber Dani secretly made Megabonk as "Vedinad" (Danidev backwards) after a commenter said his games were only popular because he was famous; 1m sold in two weeks, 4m by his count; revealed Fri 18 Dec; his free 2021 Crab Game then hit a record 84,647 on Steam at Christmas (SteamCharts, GGRecon 26 Dec, Eurogamer 20 Dec). Some players suspect bots
 - Suggested 2: River Plate have the world's highest average attendance for a fourth year, 85,018; 100 sold-out home games in a row reached Feb 2026; about 350,000 members; 101,000 capacity planned by 2029 (ESPN 26 Dec, Transfermarkt figures)
