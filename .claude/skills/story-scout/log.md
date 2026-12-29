@@ -2,6 +2,23 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-29 (morning run)
+- Suggested 1: Atletico Nacional (Medellin) leave Nike on 31 December and make their own shirts from 2027, their 80th year; reported split was 78% Nike, 22% club on each shirt (El Colombiano 18 Sept, 365Scores 27 Dec); made in Colombia, four match kits, retro shirt on sale 1 January; club teased a shirt "from the fan, for the fan" (Footy Headlines 28 Dec). Flagged: the designer link (@ManoAlzada97) comes from an X user; 100% of sales is not 100% profit; sources say 13 or 14 years with Nike; close to the 19 Dec Barcelona article
+- Suggested 2: Pop-Tarts Bowl, Clemson v Oklahoma State, Tue 29 Dec, 10.30pm UK: mascots eat each other for the first time, six edible mascots, trophies are working toasters built by GE Appliances in Louisville; about 21m more Pop-Tarts sold in the eight weeks after the first game in 2023 (Weber Shandwick, Front Office Sports; AP 27 Dec, Bleacher Report, Courier Journal 28 Dec). Flagged: result due tonight; sales figure is the brand's and agency's own
+- Suggested 3: Chicago Bears film "Monsters Across the Pond" (Mon 28 Dec) on 40 years of UK fans since Wembley 1986; Da UK Grand Tour reached all four UK countries in 2026, a year with no international game; the Manchester flag league grew from 6 teams to 24 (chicagobears.com, YouTube). Flagged: mostly the club's own claims
+- Runner-up: The Onion's first Holiday Bowl as sponsor, fake streakers, wrestling and a "Firm Handshake Cam" (Mon 28 Dec; Yahoo, NY Post, Times of San Diego); My Hero Academia with all 60 J.League clubs, 700,000 cards from February 2027 (Essential Japan ~22 Dec); StableRonaldo's 72 hours in an all-white room to end 2026 (Dexerto 28 Dec)
+- **Matt's pick: 1** (Atletico Nacional), written as `2026-12-29-atletico-nacional-own-brand-shirts.js`, on the preview, awaiting go-live
+- X pack: plain post on Atletico Nacional ("should probably have your name on it"); replies to @ChicagoBears (UK film), @OfficialPDC (Gurney) and @courierjournal (toaster trophy)
+- Avoided: Punch the monkey statue (sad story); Scientology and pyramid stunts (crime); Rotherham music apology (medical emergency); Argentina, Germany and Nike kit leaks; Kings giveaway mistake (thin)
+
+## 2026-12-28 (morning run)
+- Suggested 1: FC United of Manchester 3-5 Bury, Boxing Day: first competitive meeting between two fan-owned clubs; Bury let FC United play at Gigg Lane 2005-14; Broadhurst Park record 4,501 (old record 4,232 v Benfica, May 2015), 1,200 from Bury; 824 pies against a usual 235, 3,167 pints against 1,292, shop GBP 3,928 against 1,650 (fc-utd.co.uk, Football Ground Guide 27 Dec). Flagged: both origin stories involve ownership rows; second attendance story after River Plate
+- Suggested 2: Beau Greaves first woman to reach the last 16 of the PDC World Championship (Sun 27 Dec, 4-2 v Jack Drayton); now sure of a top-64 ranking, so no longer eligible for the PDC Women's Series, where she has won 63 of 100 events; can still play the Women's World Matchplay; faces Rob Cross next (BBC, Sky Sports 27 Dec). Flagged: story still moving
+- Suggested 3: Bing Crosby's "Ultimate Christmas" is number 1 on the Billboard 200, his first since January 1958 and a record gap of nearly 69 years; 113,000 units, 109,000 from streaming, about 4,000 album sales; eight holiday albums in the top 10 (Billboard 27 Dec). Flagged: close to the Wham! idea of 26 Dec
+- Runner-up: IShowSpeed's seven-hour Seoul stream with K-pop stars, and a stage slot at MBC's New Year's Eve music show (26 Dec, social and YouTube sources); Frank Ocean's first new music in nearly seven years, Instagram only, comments off (The FADER 27 Dec); Colts mascot Blue walks down the tunnel with four minutes left at 41-16 down (26 Dec; same mascot as in the peanut article)
+- X pack: quote post of @FCUnitedMcr ("A shared story sells out the pies."); replies to @NonLeagueCrowd (Boxing Day crowds), @TargetDarts (Greaves) and @chartdata (Bing Crosby)
+- Avoided: Man United green and gold protest (ownership row); Travis Kelce gesture; Durant and Nike (dispute); Marbles on Stream AI row; kit leaks
+
 ## 2026-12-27 (morning run)
 - Suggested 1: YouTuber Dani secretly made Megabonk as "Vedinad" (Danidev backwards) after a commenter said his games were only popular because he was famous; 1m sold in two weeks, 4m by his count; revealed Fri 18 Dec; his free 2021 Crab Game then hit a record 84,647 on Steam at Christmas (SteamCharts, GGRecon 26 Dec, Eurogamer 20 Dec). Some players suspect bots
 - Suggested 2: River Plate have the world's highest average attendance for a fourth year, 85,018; 100 sold-out home games in a row reached Feb 2026; about 350,000 members; 101,000 capacity planned by 2029 (ESPN 26 Dec, Transfermarkt figures)
@@ -35,7 +52,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Runner-up: Club America Femenil's first bespoke adidas shirt, for the team's 10th anniversary, shown at the title celebrations (Footy Headlines 22 Dec; pairs with 23 Dec pick 1); Cleveland Monsters teddy bear toss, 41,858 toys from 18,652 fans (Sat 19 Dec); Firefox documentary "What Happened to the Internet?" with early viral stars (Ad Age 23 Dec)
 - X pack: plain post on Glasto World ("That's a brief."); replies to @AdamSchefter (Toyotathon), @StreamsCharts (peanut) and @FOS (teddy bear toss, 20 Dec)
 - Avoided: Roma centenary retro kit, Germany Nike logo and Barcelona pre-match shirt (leaks); Durant and Nike (dispute); Travis Scott GTA VI video (artist covered twice); Netflix NFL rights
-- **Matt's pick: 3** (TheBurntPeanut), written as `2026-12-24-burnt-peanut-most-watched-streamer.js`, on the preview
+- **Matt's pick: 3** (TheBurntPeanut), written as `2026-12-24-burnt-peanut-most-watched-streamer.js`, live 27 December
 
 ## 2026-12-23 (morning run)
 - Suggested 1: Liga MX Femenil final draws 74,095 to the Azteca (Estadio Banorte), Tue 22 Dec: Club America 3-3 Monterrey, 7-5 on aggregate; old league record 58,156 (America v Pachuca, Clausura 2023); tickets from 117 pesos, sold out by about 16-17 Dec; Mexican outlets say it beat the crowd for the men's final first leg, Cruz Azul v Chivas (ESPN Deportes, Yahoo 23 Dec). Flagged: "most-attended women's league match in history" is only from an X account
