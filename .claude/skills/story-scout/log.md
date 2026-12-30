@@ -2,6 +2,16 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-30 (morning run)
+- Suggested 1: Popcaan's first US concerts, "No Borders", two sold-out nights at Barclays Center, Brooklyn (Sun 27 and Mon 28 Dec), about 11 weeks after his first US visa was reported (11-12 Oct); both sold out in under an hour, 100,000+ in the first online queue and 350,000+ across both (Reggae Fest CEO CJ Milan, via REVOLT 29 Dec, Oneness/Complex 24 Dec); pay-per-view stream from $14.99. Flagged: queue figures come from the promoter; mixed reactions to the first night's production; keep off visa politics
+- Suggested 2: amateur goalkeepers with cameras in the goal (BBC Sport 29 Dec): Shea Woodsford, released by Eastleigh at 19, ex gas engineer, New Milton Town under-23s, 2m followers and 300m views a month; Marty McDevitt, 36, Ardmore FC, dispatch manager, 500,000+ followers; both post their mistakes; idea came from Ben Foster. Flagged: a BBC feature, not a news event; other coverage repeats the BBC; follower figures not checked separately
+- Suggested 3: the NFL's Christmas Day Santa coats (25 Dec): 22 oversized coats made to fit over pads, for the winning Bills and Bears, including child sizes; Ella Titus, 27, and Alexia Gonzales; 100+ yards of rhinestone velvet, 50+ lb of stuffing (HOLA! 28 Dec, People 29 Dec). Flagged: hours differ, 300+ or 400+; keep off broadcast rights
+- Runner-up: Kofi Mole's "Balotelli (Supa)", used by Ligue 1, Marseille and Monaco on 12-13 Nov, performed in a Balotelli shirt around 27 Dec (Modern Ghana 11 Dec); Pop-Tarts Bowl update, Oklahoma State won 44-21 and TV viewers missed the mascot ceremony (Awful Announcing 30 Dec); McLaren's fan marketing playbook (Forbes 29 Dec, not opened)
+- X pack: quote post of @barclayscenter on Popcaan ("Who's waiting for you?"); replies to @BBCNews (goalkeepers), @dancehallmag (Popcaan) and @OfficialPDC (Cross v Greaves, second use this week)
+- Update to 28 Dec story 2: Beau Greaves lost 4-2 to Rob Cross in the last 16 (Tue 29 Dec)
+- Checked and too old: New Balance and the Dallas Mavericks (announced 9-10 Nov)
+- Avoided: ESPN paywall row as a main story (broadcast rights); WWE and AI report; Germany, Brazil, Marseille and Liverpool kit leaks; Aldershot sacking; Barnet drum row
+
 ## 2026-12-29 (morning run)
 - Suggested 1: Atletico Nacional (Medellin) leave Nike on 31 December and make their own shirts from 2027, their 80th year; reported split was 78% Nike, 22% club on each shirt (El Colombiano 18 Sept, 365Scores 27 Dec); made in Colombia, four match kits, retro shirt on sale 1 January; club teased a shirt "from the fan, for the fan" (Footy Headlines 28 Dec). Flagged: the designer link (@ManoAlzada97) comes from an X user; 100% of sales is not 100% profit; sources say 13 or 14 years with Nike; close to the 19 Dec Barcelona article
 - Suggested 2: Pop-Tarts Bowl, Clemson v Oklahoma State, Tue 29 Dec, 10.30pm UK: mascots eat each other for the first time, six edible mascots, trophies are working toasters built by GE Appliances in Louisville; about 21m more Pop-Tarts sold in the eight weeks after the first game in 2023 (Weber Shandwick, Front Office Sports; AP 27 Dec, Bleacher Report, Courier Journal 28 Dec). Flagged: result due tonight; sales figure is the brand's and agency's own
