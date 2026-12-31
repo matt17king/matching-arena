@@ -14,38 +14,62 @@ Every article gets a carousel Matt can post on his own Instagram. He asked for t
 - **What did best:** one surprising story told simply. McDonald's leather drink tray, 4,040 likes, against 98 to 407 for the four brand identity posts. A profile of two directors got 1,877 and a list of calendars 1,628. The dense text series got 193 and 716.
 - **Where they're weak:** body text is about 32px and list slides go far smaller. Too small on a phone. The last slide gives nobody a reason to act.
 
-## Matt's version
+## Matt's version: Long exposure (his choice, 31 December 2026)
 
-1. **Long exposure.** The cover photo melts into streaks of light made from its own colours, and the headline sits in them. The last slide is the same light. This is the signature, taken from his site. Every post has it.
-2. **His type.** Inter Tight, with Instrument Serif italic on the one to three words that carry the meaning. Sentence case, like the site.
-3. **Colours from the story.** Pick a deep `ground` and a bright `pop` out of the pictures. His red appears once, as the dot after his name.
-4. **Bigger text.** Nothing people need to read is under 40px. Only credits are smaller.
-5. **It ends in "Steal this"**, then one line worth sharing, his name and bymattking.com.
-6. **Draw the number.** If a figure is a share of something, the slide is split in that proportion.
+He picked this from three directions (`exposure/social/style-options/`). The page covers sport, fashion and culture. His brief: people should know it's his post at a glance, but never feel they've already seen it.
 
-## The slides (7 to 9)
+**Always the same**
+1. **Light made from the picture.** The subject stays sharp and its own colours stretch into streaks. Never use a colour that isn't in the photo. The streaks must be obvious at phone size.
+2. **The light runs through the whole carousel.** One ribbon leaves slide 1 and carries on across every swipe, joined at the edges.
+3. **His type.** Inter Tight, with Instrument Serif italic on the few words that carry the meaning. Sentence case.
+4. **"Matt King" and the red dot**, bottom right on the cover and on the last slide. That's the only place his red appears.
+5. **Big text.** Nothing people need to read is under 40px. Only credits are smaller.
 
-| # | Type | Job |
-| --- | --- | --- |
-| 1 | `cover` | The surprise, in under 12 words. It has to work alone in a feed. |
-| 2 | `facts` | Four rows: who, before, after, why. |
-| 3 | `split` | The number that makes the point. Two shares that add up to 100. |
-| 4 | `photo` | Full picture, a short headline and one paragraph. |
-| 5 | `card` | The human twist: a person, a post, a detail. |
-| 6 | `say` | The honest bit. Four short sentences in two shades. |
-| 7 | `steal` | Three things to steal, from the article. |
-| 8 | `end` | The article's best line, his name, the site. |
+**Always different from the last post**
+- Which way the light goes: right, left, up, down. Look at the last three posts and pick another.
+- The `ground` and `pop` colours, taken from the story's pictures.
+- Headline at the top or the bottom, and how big the subject is.
+- The path of the ribbon and the order of the slides.
 
-Drop or repeat 3 to 6 to suit the story. Don't force a `split` when there's no real share. Never put the same type side by side.
+**Rules learned the hard way**
+- Never run words across the bright streaks. Move the ribbon, not the words.
+- Cut-outs need a clean edge. Check at full size for halos and holes.
+- One flat slide in the `pop` colour, about two thirds through, stops it feeling samey.
+
+## Two formats
+
+- **Carousel (7 to 9 slides)** for every article.
+- **Quick update (one image)** for news that doesn't need an article: one `light` slide. See `exposure/social/quick-examples/`. It needs a true headline, a source and a credit just the same.
+
+## The slides
+
+| Type | Job |
+| --- | --- |
+| `light` | The cover, or a quick update. Under 12 words. It has to work alone in a feed. |
+| `cover` | Use when the subject can't be cut out. The photo melts downwards. |
+| `facts` | Three or four rows: what, where, why. Three if the ribbon crosses the slide. |
+| `card` | Picture on top, words below. `low: true` puts the words at the bottom. |
+| `side` | Tall picture on the right, words on the left. |
+| `split` | Two shares that add up to 100, drawn to size. Only for real shares. |
+| `photo` | Full picture with a headline and a paragraph. |
+| `words` | One strong line. With `ground: pop` it's the honest bit. `sign: true` makes it the last slide. |
+| `say` | Four short sentences in two shades. |
+| `steal` | Three things to steal, from the article. |
+| `end` | Last slide for a `cover` post. |
+
+Never put the same type side by side.
 
 ## Making one
 
 1. Finish the article first. Every fact, number and quote on a slide must already be in it. Keep "reportedly" and the source on the slide when the article has them.
-2. Copy `exposure/social/2026-12-29-atletico-nacional/` to `exposure/social/<date-slug>/` and rewrite `carousel.mjs` and `caption.txt`. `*Stars*` set words in the serif.
+2. Copy `exposure/social/2026-12-18-ikea-storage-jacket/` to `exposure/social/<date-slug>/` and rewrite `carousel.mjs` and `caption.txt`. `*Stars*` set words in the serif.
 3. Use the article's pictures from `exposure/public/photos/`, with the same credit on the slide. No Getty or press agency pictures. For Creative Commons, name the licence and say if it was cropped.
-4. From `exposure/`: `node tools/carousel/build.mjs social/<date-slug>`. It fails if text runs off or overlaps. Fix the words before shrinking the type.
-5. Look at `overview.jpg` and then every slide at full size. Check faces aren't covered, the picture isn't soft and the credit can be read. Then read slide 1 at phone size.
-6. Write the caption in Matt's voice: two or three short paragraphs with an opinion, one real question, "Full story at bymattking.com", picture credits, three to five hashtags, then alt text for each slide.
-7. Commit the folder and send Matt the slides in order with the caption. Never post it for him. The article must be live before the carousel goes up, because the last slide sends people to it.
+4. Cut the subject out as a PNG the same size as the photo. ImageMagick `matte x,y floodfill` with `-fuzz` works on plain backgrounds. Never change the person or the product itself.
+5. Set the ribbon: `beam.column` is `[x, top, bottom]` in the photo, so pick a column with several colours. `beam.path` is `[top, height]` where each slide meets the next, one entry per slide.
+6. For light going up, down or left on a single image, use `trail` (see the quick examples).
+7. From `exposure/`: `node tools/carousel/build.mjs social/<date-slug>`. It fails if text runs off or overlaps other text. It can't see words crossing the ribbon, so check that by eye.
+8. Look at `overview.jpg` and then every slide at full size. Then read slide 1 at phone size.
+9. Write the caption in Matt's voice: two or three short paragraphs with an opinion, one real question, "Full story at bymattking.com", picture credits, three to five hashtags, then alt text for each slide.
+10. Commit the folder and send Matt the slides in order with the caption. Never post it for him. The article must be live before the carousel goes up, because the last slide sends people to it.
 
 If the story may date quickly, say so when you send it.
