@@ -435,5 +435,6 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Decathlon (light down, deep blue/gold): posted 31 Dec, https://www.instagram.com/p/DhnV_F8oK3F/
 - Cheesecake Factory (light left, teal/red/yellow): posted 31 Dec, https://www.instagram.com/p/DhnV_D-oS_k/
 - TheBurntPeanut (light right, brown/orange/pink): posted 31 Dec, https://www.instagram.com/p/DhnV_HIIIIO/
+- Intro (about-matt) posted 31 Dec: https://www.instagram.com/p/DhnZevvIPdb/ (he pins it himself)
 - 26 article carousels: he said "post the rest" on 31 Dec, but the captions file sent to him was blank by mistake. Slides are live on the site, captions resent, waiting for his OK on them. Order: speed-balun, river-plate, como-rhude, heat-vice-city, porsche-card, messi-hogwarts, dodgers-murakami, gus-burton, clash-royale, nike-grip-socks, 2026-12-29-atletico-nacional, spotify-twin, best-kits-2026, hypervenom, zara-deportivo, percival-darts, barcelona-shirts, retro-shirts, louis-vuitton-squad, fyre-2027, psg-jordan, google-maps, kit-wordle, city-cp-company, tiktok-shop, f1-nike
 - I LOVE NY: dropped by Matt, don't publish or suggest again.
