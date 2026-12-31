@@ -1,6 +1,6 @@
 # Instagram carousel style
 
-Every article gets a carousel Matt can post on his own Instagram. He asked for the feel of @behindthe_brief with his own twist. Take their technique, never their words, pictures, logo or upright-serif Title Case headlines.
+Every article gets a carousel for Matt's Instagram, @by.mattking. He asked for the feel of @behindthe_brief with his own twist. Take their technique, never their words, pictures, logo or upright-serif Title Case headlines.
 
 ## What makes @behindthe_brief work (99 slides from 12 posts, looked at on 31 December 2026)
 
@@ -70,6 +70,21 @@ Never put the same type side by side.
 7. From `exposure/`: `node tools/carousel/build.mjs social/<date-slug>`. It fails if text runs off or overlaps other text. It can't see words crossing the ribbon, so check that by eye.
 8. Look at `overview.jpg` and then every slide at full size. Then read slide 1 at phone size.
 9. Write the caption in Matt's voice: two or three short paragraphs with an opinion, one real question, "Full story at bymattking.com", picture credits, three to five hashtags, then alt text for each slide.
-10. Commit the folder and send Matt the slides in order with the caption. Never post it for him. The article must be live before the carousel goes up, because the last slide sends people to it.
+10. Commit the folder and send Matt every slide in order with the exact caption, and ask if he's happy for it to go up on @by.mattking.
+
+## Posting it (Matt asked for this on 31 December 2026)
+
+**Nothing is posted until Matt confirms that post, in his own words, after seeing the final slides and caption.** A scheduled task, a notification or silence is not a yes. If a slide or a word of the caption changes afterwards, show him again.
+
+- "Go live" on an article sent with its carousel means both: the article first, then the carousel. "Post it" means Instagram only. If it isn't clear which post he means, ask.
+- Account: `@by.mattking`, Composio account `instagram_hilly-ziffs`, publishing id `17841437308933936`. Pass that account on every call. The other connected account, `higherhighsacademy`, is his academy. Never post there.
+
+1. The article must be live and return 200 first.
+2. Instagram fetches the slides from a public link, and the preview is private. Copy the approved `01.jpg` onwards to `exposure/public/social/<slug>/` and put them live with the usual release. Nothing links to them. Check each one returns 200 as `image/jpeg`.
+3. Look at the account's latest posts (`INSTAGRAM_GET_IG_USER_MEDIA`) to be sure it isn't already up.
+4. `INSTAGRAM_POST_IG_USER_MEDIA` once per slide with `image_url`, `is_carousel_item: true` and that slide's `alt_text`. Keep the ids in order.
+5. `INSTAGRAM_CREATE_CAROUSEL_CONTAINER` with the ordered `children` and the caption. Leave the ALT TEXT section out of the caption. A quick update is one `INSTAGRAM_POST_IG_USER_MEDIA` with `image_url`, `caption` and `alt_text`.
+6. `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with the parent id, once. If it errors or times out, list the latest posts before trying again, so it never goes up twice.
+7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it in `log.md`.
 
 If the story may date quickly, say so when you send it.
