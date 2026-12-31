@@ -436,5 +436,32 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Cheesecake Factory (light left, teal/red/yellow): posted 31 Dec, https://www.instagram.com/p/DhnV_D-oS_k/
 - TheBurntPeanut (light right, brown/orange/pink): posted 31 Dec, https://www.instagram.com/p/DhnV_HIIIIO/
 - Intro (about-matt) posted 31 Dec: https://www.instagram.com/p/DhnZevvIPdb/ (he pins it himself)
-- 26 article carousels: he said "post the rest" on 31 Dec, but the captions file sent to him was blank by mistake. Slides are live on the site, captions resent, waiting for his OK on them. Order: speed-balun, river-plate, como-rhude, heat-vice-city, porsche-card, messi-hogwarts, dodgers-murakami, gus-burton, clash-royale, nike-grip-socks, 2026-12-29-atletico-nacional, spotify-twin, best-kits-2026, hypervenom, zara-deportivo, percival-darts, barcelona-shirts, retro-shirts, louis-vuitton-squad, fyre-2027, psg-jordan, google-maps, kit-wordle, city-cp-company, tiktok-shop, f1-nike
+- 26 article carousels posted 31 Dec, on his "Post all 26 now":
+  - speed-balun: https://www.instagram.com/p/DhnaYpkIJA7/
+  - river-plate: https://www.instagram.com/p/DhnaYxEoTVs/
+  - como-rhude: https://www.instagram.com/p/DhnaYo-IX2n/
+  - heat-vice-city: https://www.instagram.com/p/DhnaYorof16/
+  - porsche-card: https://www.instagram.com/p/DhnaYr6IaCx/
+  - messi-hogwarts: https://www.instagram.com/p/DhnaYouIGT9/
+  - dodgers-murakami: https://www.instagram.com/p/DhnaYoeoNMz/
+  - gus-burton: https://www.instagram.com/p/DhnaYoMoNYB/
+  - clash-royale: https://www.instagram.com/p/DhnaYn4oTHR/
+  - nike-grip-socks: https://www.instagram.com/p/DhnbArSIWaT/
+  - 2026-12-29-atletico-nacional: https://www.instagram.com/p/Dhna_8CoXYd/
+  - spotify-twin: https://www.instagram.com/p/Dhna_PbIcGl/
+  - best-kits-2026: https://www.instagram.com/p/Dhna-aEoMQ-/
+  - hypervenom: https://www.instagram.com/p/Dhna9tloPDc/
+  - zara-deportivo: https://www.instagram.com/p/Dhna8Niob_S/
+  - percival-darts: https://www.instagram.com/p/Dhna7i6IEm9/
+  - barcelona-shirts: https://www.instagram.com/p/Dhna6yOILqz/
+  - retro-shirts: https://www.instagram.com/p/Dhna6GioAD3/
+  - louis-vuitton-squad: https://www.instagram.com/p/Dhna5ZhIL5T/
+  - fyre-2027: https://www.instagram.com/p/Dhna4OHIFbv/
+  - psg-jordan: https://www.instagram.com/p/Dhna3iuoUlT/
+  - google-maps: https://www.instagram.com/p/Dhna2xUoPSb/
+  - kit-wordle: https://www.instagram.com/p/Dhna2HlICkN/
+  - city-cp-company: https://www.instagram.com/p/Dhna1cYoeFD/
+  - tiktok-shop: https://www.instagram.com/p/Dhna0xVobaw/
+  - f1-nike: https://www.instagram.com/p/Dhna0EbIeBx/
+- Posting many at once: upload slides 10 at a time, but make carousels ONE at a time. Too fast gives a blank id "0" and uses the slides up.
 - I LOVE NY: dropped by Matt, don't publish or suggest again.
