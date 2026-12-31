@@ -89,7 +89,7 @@ const PENTHOUSE = [
         photo: ['f1-miami.jpg', 'Matt at F1 Miami in a Represent tee'], link: ['Read the idea', '../thinking/the-side-door/'] },
       { at: [64, 80], label: 'The bags', k: 'The Couture Club × Man City', t: 'Fashion meets football',
         p: 'Carrying The Couture Club into the Manchester City training ground.',
-        stat: ['+41%', 'Online sales from a rebuilt e-commerce strategy'], photo: ['man-city-couture.jpg', 'Matt carrying Couture Club bags into the Manchester City training ground'], link: ['See the record', '../#record'] },
+        stat: ['+41%', 'Online sales from a rebuilt e-commerce strategy'], photo: ['man-city-couture.jpg', 'Two bags of Couture Club being carried into the Manchester City training ground'], link: ['See the record', '../#record'] },
       { at: [64.6, 19.8], label: 'The spotlit pair', k: 'Tennis × sneakers', t: 'Alcaraz × Travis Scott × Nike',
         p: "The shoe Carlos Alcaraz wore on court. A sneaker drop travels further than a match report: it put a tennis player in front of the sneaker world, on that world's terms.",
         photo: ['alcaraz.jpg', 'Carlos Alcaraz walking on court in a brown Nike kit and the white and brown shoes'], link: ['Read the play', '../writing/alcaraz-travis-scott-nike/'] },
