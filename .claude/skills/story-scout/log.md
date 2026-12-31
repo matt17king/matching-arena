@@ -430,3 +430,5 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 
 ## Instagram posts (@by.mattking)
 - 31 Dec 2026: IKEA storage jacket, 8-slide carousel, light to the right, blue and yellow. https://www.instagram.com/p/DhnSCxMIY_U/
+- 31 Dec 2026: I LOVE NY dropped by Matt ("not a fan of the story anymore"). Article and carousel stay unpublished. Don't suggest it again.
+- 31 Dec 2026: he asked for posts from articles already live. Made, waiting for his yes: Decathlon (light down, deep blue and gold), Cheesecake Factory (light left, teal, red, yellow), TheBurntPeanut (light right, brown, orange, pink).

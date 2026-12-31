@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url)), dir = resolve(process.argv
 const { default: C } = await import(pathToFileURL(dir + '/carousel.mjs'));
 const photo = f => `../../public/photos/${f}`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const t = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'); // *words* are set in the serif
+const t = s => esc(s).replace(/\*([\s\S]+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'); // *words* are set in the serif
 const paras = a => [].concat(a).map(x => `<p class="p">${t(x)}</p>`).join('');
 const cr = s => s.credit ? `<p class="cr" data-t>${esc(s.credit)}</p>` : '';
 const mark = '<span class="mark">Matt King<i></i></span>';
@@ -40,7 +40,7 @@ const L = {
   photo: s => `<img class="ph" src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'}">
     <div class="shade" style="background:linear-gradient(${s.at === 'bottom' ? 0 : 180}deg,rgb(9 3 3 / .84),rgb(9 3 3 / .5) 28%,transparent 50%),linear-gradient(0deg,rgb(9 3 3 / .9),rgb(9 3 3 / .6) 7%,transparent 18%)"></div>
     <div class="in ${s.at === 'bottom' ? 'bot' : 'top'}" data-t><h2 class="h" style="font-size:${s.size ?? 88}px;margin-bottom:30px">${t(s.title)}</h2>${s.text ? paras(s.text) : ''}</div>${cr(s)}`,
-  card: s => `<div class="card" style="left:var(--m);right:0;top:var(--m);height:${s.height ?? 690}px;border-radius:26px 0 0 26px"><img src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'}"></div>
+  card: s => `<div class="card" style="left:var(--m);right:0;top:var(--m);height:${s.height ?? 690}px;border-radius:26px 0 0 26px"><img src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'};${s.img ?? ''}"></div>
     <div class="in${s.low ? ' bot' : ''}"${s.low ? '' : ` style="top:${(s.height ?? 690) + 116}px"`} data-t><h2 class="h" style="font-size:${s.size ?? 88}px;margin-bottom:30px">${t(s.title)}</h2>${paras(s.text)}</div>${cr(s)}`,
   say: s => `<div class="in top" data-t><p class="say"${s.size ? ` style="font-size:${s.size}px"` : ''}>${s.lines.map(([x, c]) => `<span style="color:${c}">${t(x)}</span>`).join(' ')}</p></div>${cr(s)}`,
   steal: s => `<div class="in top" data-t><h2 class="h" style="font-size:168px">${t(s.title ?? 'Steal *this*')}</h2></div>
