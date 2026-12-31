@@ -9,7 +9,7 @@ export default {
     { type: 'words', size: 150, title: 'It wasn’t selling. *Then they wore it, and it sold out.*' },
     { type: 'photo', photo: 'super-bowl.jpg', pos: '50% 88%', size: 120, title: 'Now I work in football. *Not this kind.*' },
     { type: 'grid', size: 120, top: 330, title: 'The rest of the time, *I’m here.*', photos: [['f1-miami.jpg', '50% 45%'], ['paris-marathon.jpg', '50% 60%'], ['radio.jpg', '50% 35%'], ['goodwood.jpg', '50% 45%']] },
-    { type: 'grid', size: 140, top: 330, title: 'This is *what you’ll get.*', photos: [['../../social/2026-12-18-ikea-storage-jacket/01.jpg', '50% 0%'], ['../../social/2026-12-16-cheesecake-merch/01.jpg', '50% 0%'], ['../../social/2026-12-24-peanut/01.jpg', '50% 0%'], ['../../social/2026-12-05-decathlon-gold/01.jpg', '50% 0%']] },
+    { type: 'grid', size: 120, top: 330, title: 'This is *what you’ll get.*', photos: [['../../social/2026-12-18-ikea-storage-jacket/01.jpg', '50% 0%'], ['../../social/2026-12-16-cheesecake-merch/01.jpg', '50% 0%'], ['../../social/2026-12-24-peanut/01.jpg', '50% 0%'], ['../../social/2026-12-05-decathlon-gold/01.jpg', '50% 0%']] },
     { type: 'words', size: 124, cta: '@by.mattking', title: 'I post about why things sell out. *Hi, I’m Matt.*', sign: true },
   ],
 };
