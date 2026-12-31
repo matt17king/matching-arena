@@ -1,23 +1,17 @@
 // Article: /writing/atletico-nacional-own-brand-shirts/
 export default {
   ground: '#0b2a1c', pop: '#8fe3a8',
+  beam: { photo: 'atletico-nacional-nike-renewal-feb-2026.jpg', column: [700, 250, 760], sat: 1.5, path: [[690, 170], [740, 180], [500, 150], [440, 170], [430, 190], [-40, 640]] },
   slides: [
-    { type: 'cover', photo: 'atletico-nacional-nike-renewal-feb-2026.jpg', x: .49, photoHeight: 900, title: 'Atlético Nacional are *leaving Nike* to make their own shirts.', credit: 'Photo: Atlético Nacional. The club president with the head of Nike Colombia, February 2026.' },
-    { type: 'facts', title: 'The *short* version', rows: [
-      ['Who', 'Atlético Nacional, from Medellín in Colombia.'],
-      ['Until now', 'Nike have made the kit since 2013.'],
-      ['From 2027', 'The club makes its own shirts.'],
-      ['Why', 'Price is “definitely” what stops fans buying, says the president.'],
-    ] },
-    { type: 'split', parts: [[78, 'of each shirt sale goes to Nike, *reportedly.*'], [22, 'goes to the club on the badge.']], credit: 'Source: Valora Analitik. Neither side has published the contract.' },
-    { type: 'photo', photo: 'atanasio-girardot-2024.jpg', pos: '30% 50%', title: 'A home shirt costs *£92.*', size: 104, text: 'On Colombia’s minimum wage, that’s nearly a quarter of a month’s pay. For a lot of people singing in the stands, it’s out of the question.', credit: 'Atanasio Girardot, Medellín. Photo: Oo. Denis .oO, CC BY 4.0, cropped and darkened.' },
-    { type: 'card', photo: 'atletico-nacional-kit-sketches-teaser.jpg', pos: '50% 62%', title: 'Then a fan said “it’s *official*”.', text: ['The club teased hand-drawn kits. Six minutes later Le Barrientos, a fan who has posted their own designs for years, shared it with those words.', 'The club hasn’t named a designer yet.'], credit: 'Picture: Atlético Nacional, via Footy Headlines. Quote translated from Spanish.' },
-    { type: 'say', ground: '#8fe3a8', lines: [['It’s a gamble.', '#090303'], ['Nobody has seen a price.', '#0f6b3f'], ['Fabric, factories and unsold stock become the club’s problem.', '#090303'], ['Southampton made their own kit in 2014. A season later they were back with adidas.', '#0f6b3f']] },
+    { type: 'cover', photo: 'atletico-nacional-nike-renewal-feb-2026.jpg', x: .49, photoHeight: 900, title: 'Atlético Nacional are *leaving Nike* to make their own shirts.', credit: 'Photo: Atlético Nacional.' },
+    { type: 'card', low: true, height: 572, photo: 'atanasio-girardot-2024.jpg', pos: '30% 50%', title: 'A home shirt costs *£92.*', size: 96, text: 'That’s nearly a quarter of a month’s pay on Colombia’s minimum wage.', credit: 'Photo: Oo. Denis .oO, CC BY 4.0, cropped' },
+    { type: 'words', at: 'top', ground: '#8fe3a8', ink: '#0b2a1c', size: 116, title: 'Nike gets *78% of it.*', text: 'That’s what’s been reported. The club gets the other 22%.' },
+    { type: 'card', low: true, height: 572, size: 96, photo: 'atletico-nacional-kit-sketches-teaser.jpg', pos: '50% 62%', title: 'Then a fan said “it’s *official*”.', text: 'Le Barrientos has drawn their own kits for years, and shared the club’s teaser with those words. No designer’s been named.', credit: 'Picture: Atlético Nacional, via Footy Headlines. Quote translated from Spanish.' },
     { type: 'steal', steps: [
-      ['Name the thing that stops people', 'The president said it out loud: it’s the price. Most brands guess, or hide it.'],
-      ['Find the fan already doing the job', 'Somebody is designing your product for fun. Look for them before you brief an agency.'],
-      ['Share the saving in public', 'Show customers what they got from it, or it looks like you kept the money.'],
+      ['Name the thing that stops people', 'The president said it out loud. It’s the price.'],
+      ['Find the fan already doing the job', 'Somebody’s designing your product for fun.'],
+      ['Share the saving in public', 'Or it looks like you kept the money.'],
     ] },
-    { type: 'end', photo: 'atletico-nacional-nike-renewal-feb-2026.jpg', line: 'They don’t need to persuade anybody to love the shirt. They need to let the people who already love it *afford one.*', size: 104 },
+    { type: 'words', size: 116, title: 'They already love the shirt. *Now let them afford it.*', sign: true },
   ],
 };

@@ -432,3 +432,8 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - 31 Dec 2026: IKEA storage jacket, 8-slide carousel, light to the right, blue and yellow. https://www.instagram.com/p/DhnSCxMIY_U/
 - 31 Dec 2026: I LOVE NY dropped by Matt ("not a fan of the story anymore"). Article and carousel stay unpublished. Don't suggest it again.
 - 31 Dec 2026: he asked for posts from articles already live. Made, waiting for his yes: Decathlon (light down, deep blue and gold), Cheesecake Factory (light left, teal, red, yellow), TheBurntPeanut (light right, brown, orange, pink).
+- Decathlon (light down, deep blue/gold): posted 31 Dec, https://www.instagram.com/p/DhnV_F8oK3F/
+- Cheesecake Factory (light left, teal/red/yellow): posted 31 Dec, https://www.instagram.com/p/DhnV_D-oS_k/
+- TheBurntPeanut (light right, brown/orange/pink): posted 31 Dec, https://www.instagram.com/p/DhnV_HIIIIO/
+- Made 31 Dec, waiting for Matt's yes, not posted: about-matt (the intro, he pins it himself), then in this order: speed-balun, river-plate, como-rhude, heat-vice-city, porsche-card, messi-hogwarts, dodgers-murakami, gus-burton, clash-royale, nike-grip-socks, 2026-12-29-atletico-nacional, spotify-twin, best-kits-2026, hypervenom, zara-deportivo, percival-darts, barcelona-shirts, retro-shirts, louis-vuitton-squad, fyre-2027, psg-jordan, google-maps, kit-wordle, city-cp-company, tiktok-shop, f1-nike
+- I LOVE NY: dropped by Matt, don't publish or suggest again.

@@ -18,26 +18,26 @@ const cr = s => s.credit ? `<p class="cr" data-t>${esc(s.credit)}</p>` : '';
 const mark = '<span class="mark">Matt King<i></i></span>';
 
 // the photo and its cut-out drawn in the same place, with the light between them. s.box = [x, y, scale] of the whole photo on the slide
-const lit = s => `<canvas data-lit='${JSON.stringify({ src: photo(s.photo), cut: s.cut && pathToFileURL(dir + '/' + s.cut).href, box: s.box, trail: s.trail, veil: s.veil, fill: s.fill, bare: s.bare, beamFrom: s.beamFrom, floor: s.floor })}'></canvas>`;
+const lit = s => `<canvas data-lit='${JSON.stringify({ src: photo(s.photo), cut: s.cut && pathToFileURL(dir + '/' + s.cut).href, box: s.box, trail: s.trail, veil: s.veil, fill: s.fill, bare: s.bare, flat: s.flat, beamFrom: s.beamFrom, floor: s.floor })}'></canvas>`;
 const L = {
   // tile: ['logo.png', width] puts a small picture in the top left, headline beside it
   // the subject cut out in front of the light. Works alone (a quick update) or as slide 1
-  light: s => `${lit(s)}<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="color:${s.ink ?? 'inherit'}${s.tile ? ';left:' + (100 + s.tile[1]) + 'px' : ''}"><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>${s.tile ? `<img src="${pathToFileURL(dir + '/' + s.tile[0]).href}" style="position:absolute;left:var(--m);top:var(--m);width:${s.tile[1]}px;border-radius:26px">` : ''}
-    <p class="cr" data-t style="right:330px;color:${s.ink ?? 'inherit'}">${esc(s.credit)}</p><div data-t style="right:var(--m);bottom:40px;color:${s.ink ?? 'inherit'}">${mark.replace('class="mark"', 'class="mark" style="font-size:34px"')}</div>`,
+  light: s => `${lit(s)}<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="${s.at === 'top' ? '' : 'bottom:122px;'}color:${s.ink ?? 'inherit'}${s.tile ? ';left:' + (100 + s.tile[1]) + 'px' : ''}"><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>${s.tile ? `<img src="${pathToFileURL(dir + '/' + s.tile[0]).href}" style="position:absolute;left:var(--m);top:var(--m);width:${s.tile[1]}px;border-radius:26px">` : ''}
+    <p class="cr" data-t style="right:330px;color:${s.creditInk ?? s.ink ?? 'inherit'}">${esc(s.credit)}</p><div data-t style="right:var(--m);bottom:40px;color:${s.creditInk ?? s.ink ?? 'inherit'}">${mark.replace('class="mark"', 'class="mark" style="font-size:34px"')}</div>`,
   words: s => `<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="color:${s.ink ?? 'inherit'}${s.sign ? ';bottom:176px' : ''}"><p class="h" style="font-size:${s.size ?? 128}px">${t(s.title)}</p>${s.text ? `<div style="margin-top:36px">${paras(s.text)}</div>` : ''}</div>${s.sign ? `<div class="in" style="bottom:var(--m);display:flex;justify-content:space-between;align-items:baseline" data-t>${mark}<span style="font-size:36px">Full story at bymattking.com</span></div>` : ''}`,
   // a tall picture on one side, words on the other
   side: s => `<div class="card" style="right:0;top:var(--m);height:${s.height ?? 1222}px;width:${s.width ?? 600}px;border-radius:26px 0 0 26px"><img src="${photo(s.photo)}" style="${s.img ?? ''}"></div>
     <div class="in top" style="right:${(s.width ?? 600) + 36}px" data-t><h2 class="h" style="font-size:${s.size ?? 88}px;margin-bottom:30px">${t(s.title)}</h2>${paras(s.text)}</div>${cr(s)}`,
   // photo on top, its own colours melting into light behind the headline
   cover: s => `<canvas data-melt='${JSON.stringify({ src: photo(s.photo), y: s.photoHeight ?? 860, x: s.x ?? .5, zoom: s.zoom ?? 1, sat: s.sat ?? 1.5 })}'></canvas>
-    <div class="in bot" data-t><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>${cr(s)}`,
+    <div class="in bot" data-t style="bottom:122px"><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>${cr(s)}<div data-t style="right:var(--m);bottom:40px">${mark.replace('class="mark"', 'class="mark" style="font-size:34px"')}</div>`,
   facts: s => `<div class="in top" data-t><h2 class="h" style="font-size:132px">${t(s.title)}</h2></div>
     <div class="in facts" style="bottom:44px" data-t>${s.rows.map(([a, b]) => `<div><b>${esc(a)}</b><span>${t(b)}</span></div>`).join('')}</div>`,
   split: s => { const [a, b] = s.parts, h = 1350 * a[0] / (a[0] + b[0]); return `
     <div class="split" style="top:0;height:${h}px;background:var(--raven)" data-t><span class="n" style="font-size:540px;padding-top:34px">${a[0]}%</span><span class="t" style="margin-top:66px;max-width:860px">${t(a[1])}</span></div>
     <p class="cr" data-t style="bottom:${1350 - h + 40}px">${esc(s.credit)}</p>
     <div class="split" style="top:${h}px;bottom:0;background:var(--pop);color:var(--raven);display:flex;gap:44px;align-items:center;padding-block:0" data-t><span class="n" style="font-size:236px">${b[0]}%</span><span class="t">${t(b[1])}</span></div>`; },
-  photo: s => `<img class="ph" src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'}">
+  photo: s => `<img class="ph" src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'};${s.img ?? ''}">
     <div class="shade" style="background:linear-gradient(${s.at === 'bottom' ? 0 : 180}deg,rgb(9 3 3 / .84),rgb(9 3 3 / .5) 28%,transparent 50%),linear-gradient(0deg,rgb(9 3 3 / .9),rgb(9 3 3 / .6) 7%,transparent 18%)"></div>
     <div class="in ${s.at === 'bottom' ? 'bot' : 'top'}" data-t><h2 class="h" style="font-size:${s.size ?? 88}px;margin-bottom:30px">${t(s.title)}</h2>${s.text ? paras(s.text) : ''}</div>${cr(s)}`,
   card: s => `<div class="card" style="left:var(--m);right:0;top:var(--m);height:${s.height ?? 690}px;border-radius:26px 0 0 26px"><img src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'};${s.img ?? ''}"></div>
@@ -90,7 +90,7 @@ try {
       const o = JSON.parse(c.dataset.lit), im = await load(o.src), cut = o.cut && await load(o.cut), [bx, by, k] = o.box, g = c.getContext('2d'); c.width = 1080; c.height = 1350;
       const put = i => g.drawImage(i, bx, by, im.width * k, im.height * k);
       if (o.fill) { g.fillStyle = o.fill; g.fillRect(0, 0, 1080, 1350); }
-      if (!o.bare) { put(im); const e = by + im.height * k; if (by > 0) g.drawImage(im, 0, 0, im.width, 3, bx, 0, im.width * k, by + 1); if (e < 1350) g.drawImage(im, 0, im.height - 4, im.width, 3, bx, e - 1, im.width * k, 1351 - e); }
+      if (!o.bare) { put(im); const e = by + im.height * k; if (by > 0 && !o.flat) g.drawImage(im, 0, 0, im.width, 3, bx, 0, im.width * k, by + 1); if (e < 1350) g.drawImage(im, 0, im.height - 4, im.width, 3, bx, e - 1, im.width * k, 1351 - e); }
       for (const T of [].concat(o.trail ?? [])) { // every strip of the picture is dragged up, down, left or right from its own starting point
         const { dir, at, jit = 160, src = at, sj = 40, from = 0, to = 1e4, sat = 1.4 } = T, was = document.createElement('canvas'), S = document.createElement('canvas');
         for (const x of [was, S]) { x.width = 1080; x.height = 1350; } was.getContext('2d').drawImage(c, 0, 0);
