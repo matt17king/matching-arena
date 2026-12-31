@@ -20,8 +20,9 @@ const mark = '<span class="mark">Matt King<i></i></span>';
 // the photo and its cut-out drawn in the same place, with the light between them. s.box = [x, y, scale] of the whole photo on the slide
 const lit = s => `<canvas data-lit='${JSON.stringify({ src: photo(s.photo), cut: s.cut && pathToFileURL(dir + '/' + s.cut).href, box: s.box, trail: s.trail, veil: s.veil, fill: s.fill, bare: s.bare, beamFrom: s.beamFrom, floor: s.floor })}'></canvas>`;
 const L = {
+  // tile: ['logo.png', width] puts a small picture in the top left, headline beside it
   // the subject cut out in front of the light. Works alone (a quick update) or as slide 1
-  light: s => `${lit(s)}<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="color:${s.ink ?? 'inherit'}"><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>
+  light: s => `${lit(s)}<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="color:${s.ink ?? 'inherit'}${s.tile ? ';left:' + (100 + s.tile[1]) + 'px' : ''}"><h1 class="h"${s.size ? ` style="font-size:${s.size}px"` : ''}>${t(s.title)}</h1></div>${s.tile ? `<img src="${pathToFileURL(dir + '/' + s.tile[0]).href}" style="position:absolute;left:var(--m);top:var(--m);width:${s.tile[1]}px;border-radius:26px">` : ''}
     <p class="cr" data-t style="right:330px;color:${s.ink ?? 'inherit'}">${esc(s.credit)}</p><div data-t style="right:var(--m);bottom:40px;color:${s.ink ?? 'inherit'}">${mark.replace('class="mark"', 'class="mark" style="font-size:34px"')}</div>`,
   words: s => `<div class="in ${s.at === 'top' ? 'top' : 'bot'}" data-t style="color:${s.ink ?? 'inherit'}${s.sign ? ';bottom:176px' : ''}"><p class="h" style="font-size:${s.size ?? 128}px">${t(s.title)}</p>${s.text ? `<div style="margin-top:36px">${paras(s.text)}</div>` : ''}</div>${s.sign ? `<div class="in" style="bottom:var(--m);display:flex;justify-content:space-between;align-items:baseline" data-t>${mark}<span style="font-size:36px">Full story at bymattking.com</span></div>` : ''}`,
   // a tall picture on one side, words on the other

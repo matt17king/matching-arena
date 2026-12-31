@@ -32,6 +32,7 @@ He picked this from three directions (`exposure/social/style-options/`). The pag
 - The path of the ribbon and the order of the slides.
 
 **Rules learned the hard way**
+- Show the thing the story is about. If it's a logo, shirt or product, it goes on slide 1, and in the article. For a before and after, show both. If no picture exists, make a mock-up and label it as one. (Matt, 31 December: the first I LOVE NY version never showed the logo.)
 - Never run words across the bright streaks. Move the ribbon, not the words.
 - Cut-outs need a clean edge. Check at full size for halos and holes.
 - One flat slide in the `pop` colour, about two thirds through, stops it feeling samey.
