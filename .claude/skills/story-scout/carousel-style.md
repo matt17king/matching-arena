@@ -82,9 +82,9 @@ Never put the same type side by side.
 1. The article must be live and return 200 first.
 2. Instagram fetches the slides from a public link, and the preview is private. Copy the approved `01.jpg` onwards to `exposure/public/social/<slug>/` and put them live with the usual release. Nothing links to them. Check each one returns 200 as `image/jpeg`.
 3. Look at the account's latest posts (`INSTAGRAM_GET_IG_USER_MEDIA`) to be sure it isn't already up.
-4. `INSTAGRAM_POST_IG_USER_MEDIA` once per slide with `image_url`, `is_carousel_item: true` and that slide's `alt_text`. Keep the ids in order.
+4. `INSTAGRAM_POST_IG_USER_MEDIA` once per slide with `image_url`, `is_carousel_item: true` and that slide's `alt_text`. Keep the ids in order. If one fails with "please try to re-create media", send that slide again; nothing is public yet.
 5. `INSTAGRAM_CREATE_CAROUSEL_CONTAINER` with the ordered `children` and the caption. Leave the ALT TEXT section out of the caption. A quick update is one `INSTAGRAM_POST_IG_USER_MEDIA` with `image_url`, `caption` and `alt_text`.
 6. `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with the parent id, once. If it errors or times out, list the latest posts before trying again, so it never goes up twice.
-7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it in `log.md`.
+7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it under "Instagram posts" at the end of `log.md`, with the light's direction and colours, so the next post looks different.
 
 If the story may date quickly, say so when you send it.
