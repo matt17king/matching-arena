@@ -80,13 +80,15 @@ Then **"Also worth a look"**: two or three runners-up, one line each with a link
 
 Then add **"Your X for today"**: a post of the day and three real X posts to reply to, each with a suggested reply. Follow `x-style.md` in this folder for how to find them, write them and lay them out.
 
-End with: **"Reply with 1, 2 or 3 (or a mix) and I'll write it up for the preview."**
+End with: **"Reply with 1, 2 or 3 (or a mix) and I'll write it up for the preview, with an Instagram carousel to match."**
 
 Keep it tight, scannable and in plain words: no jargon, short sentences, British spelling.
 
 ## After sending
 
 Append today's date and the headlines you suggested (top three and runners-up) to `.claude/skills/story-scout/log.md`, so nothing is suggested twice. When Matt picks one, write it as an article following `exposure/posts/README.md` (around 700 to 1,000 words, headed sections, a pull quote, a numbered "Steal this"), put it on the preview, and wait for his go-ahead before it goes live.
+
+**Then turn the same article into an Instagram carousel**, every time, without being asked. Follow `carousel-style.md` in this folder. Send him the finished slides and the caption along with the article preview, so he can approve both together. Once he confirms, post it to @by.mattking by following "Posting it" in that file. Never post without his yes.
 
 When the story is partly about how people reacted online, show a few of the real posts with the `social` block (see `exposure/posts/README.md`): word for word, never invented or tidied up, always with the article or page you found them in. Note the handles and wording while researching so they're ready. Always add each account's real profile picture: save it to `exposure/public/photos/avatar-<handle>.jpg` (about 160px square) and set `avatar` on the post. https://unavatar.io/x/<handle> returns an X account's picture; for other platforms use the picture from the account's own page. Use the picture from the same platform as the post where you can, and say so if you had to use another one.
 

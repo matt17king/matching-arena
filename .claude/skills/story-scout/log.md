@@ -2,12 +2,32 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2026-12-31 (morning run)
+- Suggested 1: the NBA is wearing a WNBA player's shoe: Nike Sabrina 3 (Sabrina Ionescu) was third most-worn in the NBA in 2025-26, 26,125 minutes, ahead of every active player's shoe (Kix Stats via SI 14 Apr); her line was second again in November 2026, 6,821 minutes against 28,543 for Kobe Bryant and 3,974 for LeBron James (Kix Stats via social posts); fresh hook is Sneaker History's State of Sneakers 2026 (30 Dec). Unisex from the first shoe (The Athletic, Feb 2024). Flagged: season figure is from April; keep off Durant and Nike
+- Suggested 2: Lidl Spain's joke product for Dia de los Santos Inocentes (28 Dec), "Lidl Pleasure" at EUR 19.69; reported 9m+ views on X by the next day (WeRSM 30 Dec); its 2021 joke heels went on sale 14 Dec 2022 at EUR 19.99 and sold out in under 48 hours (elEconomista, ABC, El Periodico Dec 2022). Flagged: the product is a sex toy joke; view count is outlet-reported; no sign it will be made
+- Matt picked 3 (31 Dec): article written, on preview, with carousel; awaiting go live
+- Suggested 3: I LOVE NY logo turns 50 in 2027 (amNewYork 30 Dec): Milton Glaser sketched it in a taxi in 1976, worked for free and expected it to last a couple of months (MoMA, Gothamist). Flagged: an anniversary, not news; sources differ on envelope or napkin
+- Runner-up: Stephen Bunting's "Titanium" walk-on at Ally Pally before beating Raymond van Barneveld 4-1 (29 Dec); NHL Winter Classic themed arrivals, Utah v Colorado, tonight (NHL.com); Devin Booker's NBA Jam "On Fire" Nike Book 2, player exclusive (30 Dec)
+- X pack: plain post on the Sabrina 3 ("Make it for everyone and everyone turns up."); replies to @The_Kitsman (Penarol), @luketaylorfc (best kits of 2026) and @TheShadeBorough (Lidl)
+- Checked and too old: Barilla spaghetti New Year ad (2010, reposted)
+- Avoided: Pop-Tarts Bowl TV row (broadcast rights, already suggested); Oakland Roots closing; Littler and crowd boos (row); Atletico Nacional shirt (due 1 January, already covered); kit leaks
+
+## 2026-12-30 (morning run)
+- Suggested 1: Popcaan's first US concerts, "No Borders", two sold-out nights at Barclays Center, Brooklyn (Sun 27 and Mon 28 Dec), about 11 weeks after his first US visa was reported (11-12 Oct); both sold out in under an hour, 100,000+ in the first online queue and 350,000+ across both (Reggae Fest CEO CJ Milan, via REVOLT 29 Dec, Oneness/Complex 24 Dec); pay-per-view stream from $14.99. Flagged: queue figures come from the promoter; mixed reactions to the first night's production; keep off visa politics
+- Suggested 2: amateur goalkeepers with cameras in the goal (BBC Sport 29 Dec): Shea Woodsford, released by Eastleigh at 19, ex gas engineer, New Milton Town under-23s, 2m followers and 300m views a month; Marty McDevitt, 36, Ardmore FC, dispatch manager, 500,000+ followers; both post their mistakes; idea came from Ben Foster. Flagged: a BBC feature, not a news event; other coverage repeats the BBC; follower figures not checked separately
+- Suggested 3: the NFL's Christmas Day Santa coats (25 Dec): 22 oversized coats made to fit over pads, for the winning Bills and Bears, including child sizes; Ella Titus, 27, and Alexia Gonzales; 100+ yards of rhinestone velvet, 50+ lb of stuffing (HOLA! 28 Dec, People 29 Dec). Flagged: hours differ, 300+ or 400+; keep off broadcast rights
+- Runner-up: Kofi Mole's "Balotelli (Supa)", used by Ligue 1, Marseille and Monaco on 12-13 Nov, performed in a Balotelli shirt around 27 Dec (Modern Ghana 11 Dec); Pop-Tarts Bowl update, Oklahoma State won 44-21 and TV viewers missed the mascot ceremony (Awful Announcing 30 Dec); McLaren's fan marketing playbook (Forbes 29 Dec, not opened)
+- X pack: quote post of @barclayscenter on Popcaan ("Who's waiting for you?"); replies to @BBCNews (goalkeepers), @dancehallmag (Popcaan) and @OfficialPDC (Cross v Greaves, second use this week)
+- Update to 28 Dec story 2: Beau Greaves lost 4-2 to Rob Cross in the last 16 (Tue 29 Dec)
+- Checked and too old: New Balance and the Dallas Mavericks (announced 9-10 Nov)
+- Avoided: ESPN paywall row as a main story (broadcast rights); WWE and AI report; Germany, Brazil, Marseille and Liverpool kit leaks; Aldershot sacking; Barnet drum row
+
 ## 2026-12-29 (morning run)
 - Suggested 1: Atletico Nacional (Medellin) leave Nike on 31 December and make their own shirts from 2027, their 80th year; reported split was 78% Nike, 22% club on each shirt (El Colombiano 18 Sept, 365Scores 27 Dec); made in Colombia, four match kits, retro shirt on sale 1 January; club teased a shirt "from the fan, for the fan" (Footy Headlines 28 Dec). Flagged: the designer link (@ManoAlzada97) comes from an X user; 100% of sales is not 100% profit; sources say 13 or 14 years with Nike; close to the 19 Dec Barcelona article
 - Suggested 2: Pop-Tarts Bowl, Clemson v Oklahoma State, Tue 29 Dec, 10.30pm UK: mascots eat each other for the first time, six edible mascots, trophies are working toasters built by GE Appliances in Louisville; about 21m more Pop-Tarts sold in the eight weeks after the first game in 2023 (Weber Shandwick, Front Office Sports; AP 27 Dec, Bleacher Report, Courier Journal 28 Dec). Flagged: result due tonight; sales figure is the brand's and agency's own
 - Suggested 3: Chicago Bears film "Monsters Across the Pond" (Mon 28 Dec) on 40 years of UK fans since Wembley 1986; Da UK Grand Tour reached all four UK countries in 2026, a year with no international game; the Manchester flag league grew from 6 teams to 24 (chicagobears.com, YouTube). Flagged: mostly the club's own claims
 - Runner-up: The Onion's first Holiday Bowl as sponsor, fake streakers, wrestling and a "Firm Handshake Cam" (Mon 28 Dec; Yahoo, NY Post, Times of San Diego); My Hero Academia with all 60 J.League clubs, 700,000 cards from February 2027 (Essential Japan ~22 Dec); StableRonaldo's 72 hours in an all-white room to end 2026 (Dexerto 28 Dec)
-- **Matt's pick: 1** (Atletico Nacional), written as `2026-12-29-atletico-nacional-own-brand-shirts.js`, on the preview, awaiting go-live
+- **Matt's pick: 1** (Atletico Nacional), written as `2026-12-29-atletico-nacional-own-brand-shirts.js`, live 29 December
 - X pack: plain post on Atletico Nacional ("should probably have your name on it"); replies to @ChicagoBears (UK film), @OfficialPDC (Gurney) and @courierjournal (toaster trophy)
 - Avoided: Punch the monkey statue (sad story); Scientology and pyramid stunts (crime); Rotherham music apology (medical emergency); Argentina, Germany and Nike kit leaks; Kings giveaway mistake (thin)
 
@@ -407,3 +427,13 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Runner-up: Athletes warning their form will dip when GTA VI drops
 - Runner-up: The Internet Invitational creator golf event (12M views)
 - Written: Central Cee, GTA VI and the song you have to find (Culture)
+
+## Instagram posts (@by.mattking)
+- 31 Dec 2026: IKEA storage jacket, 8-slide carousel, light to the right, blue and yellow. https://www.instagram.com/p/DhnSCxMIY_U/
+- 31 Dec 2026: I LOVE NY dropped by Matt ("not a fan of the story anymore"). Article and carousel stay unpublished. Don't suggest it again.
+- 31 Dec 2026: he asked for posts from articles already live. Made, waiting for his yes: Decathlon (light down, deep blue and gold), Cheesecake Factory (light left, teal, red, yellow), TheBurntPeanut (light right, brown, orange, pink).
+- Decathlon (light down, deep blue/gold): posted 31 Dec, https://www.instagram.com/p/DhnV_F8oK3F/
+- Cheesecake Factory (light left, teal/red/yellow): posted 31 Dec, https://www.instagram.com/p/DhnV_D-oS_k/
+- TheBurntPeanut (light right, brown/orange/pink): posted 31 Dec, https://www.instagram.com/p/DhnV_HIIIIO/
+- Made 31 Dec, waiting for Matt's yes, not posted: about-matt (the intro, he pins it himself), then in this order: speed-balun, river-plate, como-rhude, heat-vice-city, porsche-card, messi-hogwarts, dodgers-murakami, gus-burton, clash-royale, nike-grip-socks, 2026-12-29-atletico-nacional, spotify-twin, best-kits-2026, hypervenom, zara-deportivo, percival-darts, barcelona-shirts, retro-shirts, louis-vuitton-squad, fyre-2027, psg-jordan, google-maps, kit-wordle, city-cp-company, tiktok-shop, f1-nike
+- I LOVE NY: dropped by Matt, don't publish or suggest again.

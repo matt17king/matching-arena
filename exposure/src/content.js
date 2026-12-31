@@ -49,7 +49,7 @@ export const FRAMES = [
   { id: 'side-door', n: '02', title: ['Culture is', 'the <em>side door.</em>'], intro: 'Reach people through what they already love. Then put the sport in that world.',
     photo: ['super-bowl.jpg', 'Super Bowl LV', 'I was in the building. The halftime show is part of the product.', 'Matt at Super Bowl LV, in the stands above the field'] },
     { id: 'fit', n: '03', title: ['Fit beats', '<em>size.</em>'], intro: "The right voice for the idea beats the biggest name that doesn't fit it. These are the eleven rules I cast talent by.",
-    photo: ['man-city-couture.jpg', 'The Couture Club × Man City', 'Fashion meets football.', 'Matt carrying Couture Club bags into the Manchester City training ground'] },
+    photo: ['man-city-couture.jpg', 'The Couture Club × Man City', 'Fashion meets football.', 'Two bags of Couture Club being carried into the Manchester City training ground'] },
   { id: 'format', n: '04', title: ['The format is', 'the <em>product.</em>'], intro: 'Change the format and you change who turns up. Split surfaces, handicapped courts, smaller courts with walls, one-point shoot-outs: the sport stays, the door gets wider.',
     photo: ['padel.jpg', 'On court — padel', "I play it too. Four players, one small court, walls in play: it's built to be social.", 'Matt playing padel'] },
   { id: 'story', n: '05', title: ['Story before', '<em>sport.</em>'], intro: 'Drive to Survive turned box-set watchers into F1 fans. They came for the people and stayed for the racing.',
