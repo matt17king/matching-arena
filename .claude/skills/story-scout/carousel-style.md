@@ -89,3 +89,5 @@ Never put the same type side by side.
 7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it under "Instagram posts" at the end of `log.md`, with its colours, so the next post looks different.
 
 If the story may date quickly, say so when you send it.
+
+**Light posts:** set `ink` beside `ground` for dark words on a pale background (see `exposure/social/inter-sciure/`). Use one now and then so the page isn't all dark.

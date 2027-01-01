@@ -6,7 +6,7 @@
 :root { --raven: #090303; --ice: #f3f8fc; --poppy: #e20b21; --m: 64px; }
 * { box-sizing: border-box; margin: 0; }
 body { background: #555; }
-.s { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); color: var(--ice); font: 460 40px/1.2 Tight; letter-spacing: -.012em; }
+.s { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); color: var(--ink, var(--ice)); font: 460 40px/1.2 Tight; letter-spacing: -.012em; }
 .s > * { position: absolute; }
 em { font-family: Instrument; font-style: italic; font-weight: 400; font-size: 1.14em; line-height: 0; letter-spacing: -.025em; }
 .h { font-weight: 500; font-size: 98px; line-height: .98; letter-spacing: -.043em; text-wrap: balance; }

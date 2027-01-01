@@ -476,3 +476,4 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Posting many at once: upload slides 10 at a time, but make carousels ONE at a time. Too fast gives a blank id "0" and uses the slides up.
 - I LOVE NY: dropped by Matt, don't publish or suggest again.
 - CDs (ribbon to the right, deep purple/orange): posted 1 Jan 2027, https://www.instagram.com/p/DhpgDbzlfe9/
+- Inter sciure (cream, navy and Inter blue; ribbon to the right): made 1 Jan 2027, waiting for Matt's yes.

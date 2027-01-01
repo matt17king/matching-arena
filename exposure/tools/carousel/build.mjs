@@ -52,8 +52,8 @@ const L = {
     <div class="in" style="bottom:var(--m);display:flex;justify-content:space-between;align-items:baseline" data-t>${mark}<span style="font-size:36px">${esc(s.cta ?? 'Full story at bymattking.com')}</span></div>`,
 };
 
-const page$ = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>:root{--ground:${C.ground};--pop:${C.pop}}</style>
-${C.slides.map((s, i) => `<section class="s"${s.ground ? ` style="background:${s.ground}"` : ''}>${C.beam && i ? `<canvas data-beam="${i}"></canvas>` : ''}${L[s.type](s)}<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg></section>`).join('\n')}`;
+const page$ = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>:root{--ground:${C.ground};--pop:${C.pop}${C.ink ? `;--ink:${C.ink}` : ''}}</style>
+${C.slides.map((s, i) => `<section class="s"${s.ground ? ` style="background:${s.ground};--ink:${s.ink ?? 'var(--ice)'}"` : ''}>${C.beam && i ? `<canvas data-beam="${i}"></canvas>` : ''}${L[s.type](s)}<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg></section>`).join('\n')}`;
 const tmp = here + '/.page-' + process.pid + '.html'; writeFileSync(tmp, page$);
 const browser = await pw.chromium.launch({ args: ['--allow-file-access-from-files'] });
 try {
