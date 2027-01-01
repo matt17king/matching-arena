@@ -1,7 +1,6 @@
 // The virtual world, place by place. The penthouse is the first; the others are listed in LOCATIONS at the bottom, each
 // with its own rooms. Room ids are unique across every place: the address keeps the room (world.bymattking.com/#casino).
 //
-// `glow` [across, down, size] is firelight: a soft flicker over the picture.
 // Each room is one picture (public/rooms, 2000 × 1116) and a list of things in it.
 // A thing sits `at` [across, down] as a percentage of the picture, and opens a card: `k` the small line above, `t` the title,
 // `p` the words, and optionally `stat` [number, what], `photo` [file in public/photos, alt text] and `link` [label, where to].
@@ -24,7 +23,7 @@
 // `arrows` moves the side arrows down the screen (a percentage) in a room where they would sit on top of something.
 // `focus` is the part of the picture a narrow screen starts on. Photos are shown whole, at their own shape, never cropped.
 const PENTHOUSE = [
-  { id: 'living', name: 'Living room', img: 'living.webp', focus: [47, 58], glow: [76.5, 49, 20], alt: 'The living room: dark leather sofas around a black marble table, a marble fireplace, tall windows over London',
+  { id: 'living', name: 'Living room', img: 'living.webp', focus: [47, 58], alt: 'The living room: dark leather sofas around a black marble table, a marble fireplace, tall windows over London',
     sky: { lights: [[71.5, 50, 17, 1.1, [1, 0.62, 0.3]], [47, 28, 20, 0.75, [1, 0.82, 0.6]], [88, 42, 12, 0.5, [1, 0.8, 0.58]], [70, 23, 9, 0.3, [0.6, 0.72, 1]], [40, 62, 26, 0.4, [1, 0.84, 0.66]]] },
     screens: [{ video: 'tv.mp4', poster: 'tv.jpg', label: 'the TV', quad: [[63.45, 8.9], [76.4, 22.0], [76.4, 38.2], [63.45, 24.9]] }],
     things: [
@@ -89,7 +88,7 @@ const PENTHOUSE = [
         photo: ['f1-miami.jpg', 'Matt at F1 Miami in a Represent tee'], link: ['Read the idea', '../thinking/the-side-door/'] },
       { at: [64, 80], label: 'The bags', k: 'The Couture Club × Man City', t: 'Fashion meets football',
         p: 'Carrying The Couture Club into the Manchester City training ground.',
-        stat: ['+41%', 'Online sales from a rebuilt e-commerce strategy'], photo: ['man-city-couture.jpg', 'Two bags of Couture Club being carried into the Manchester City training ground'], link: ['See the record', '../#record'] },
+        stat: ['+41%', 'Online sales from a rebuilt e-commerce strategy'], photo: ['man-city-couture.jpg', 'Matt carrying Couture Club bags into the Manchester City training ground'], link: ['See the record', '../#record'] },
       { at: [64.6, 19.8], label: 'The spotlit pair', k: 'Tennis × sneakers', t: 'Alcaraz × Travis Scott × Nike',
         p: "The shoe Carlos Alcaraz wore on court. A sneaker drop travels further than a match report: it put a tennis player in front of the sneaker world, on that world's terms.",
         photo: ['alcaraz.jpg', 'Carlos Alcaraz walking on court in a brown Nike kit and the white and brown shoes'], link: ['Read the play', '../writing/alcaraz-travis-scott-nike/'] },
