@@ -39,3 +39,4 @@ canvas, .ph { inset: 0; width: 100%; height: 100%; }
 .steal i { font: italic 400 170px/.72 Instrument; letter-spacing: -.04em; color: var(--pop); padding-top: 12px; }
 .steal b { display: block; font-size: 66px; line-height: 1; font-weight: 560; letter-spacing: -.035em; margin-bottom: 14px; text-wrap: balance; }
 .steal span { display: block; font-size: 42px; line-height: 1.18; text-wrap: pretty; }
+.steal.short{gap:24px}.steal.short>div{align-items:center}.steal.short i{font-size:118px;line-height:.9}

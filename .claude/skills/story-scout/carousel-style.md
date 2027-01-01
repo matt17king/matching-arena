@@ -20,16 +20,15 @@ He picked this from three directions (`exposure/social/style-options/`). The pag
 
 **Always the same**
 1. **Light made from the picture.** The subject stays sharp and its own colours stretch into streaks. Never use a colour that isn't in the photo. The streaks must be obvious at phone size.
-2. **The light runs through the whole carousel.** One ribbon leaves slide 1 and carries on across every swipe, joined at the edges.
+2. **The light runs through the whole carousel.** One ribbon leaves the subject on slide 1, always **to the right**, and carries on left to right across every swipe, joined at the edges and at about the same height all the way. Never up, down or left, and no climbing between slides. (Matt, 1 January.)
 3. **His type.** Inter Tight, with Instrument Serif italic on the few words that carry the meaning. Sentence case.
 4. **"Matt King" and the red dot**, bottom right on the cover and on the last slide. That's the only place his red appears.
 5. **Big text.** Nothing people need to read is under 40px. Only credits are smaller.
 
 **Always different from the last post**
-- Which way the light goes: right, left, up, down. Look at the last three posts and pick another.
 - The `ground` and `pop` colours, taken from the story's pictures.
 - Headline at the top or the bottom, and how big the subject is.
-- The path of the ribbon and the order of the slides.
+- The order of the slides, and the height the ribbon sits at.
 
 **Rules learned the hard way**
 - Pick stories with a picture that stops you and a hook you get in one second. Matt dropped I LOVE NY because the post didn't sell the story. Six to eight slides, two lines of small text at most.
@@ -68,7 +67,7 @@ Never put the same type side by side.
 3. Use the article's pictures from `exposure/public/photos/`, with the same credit on the slide. No Getty or press agency pictures. For Creative Commons, name the licence and say if it was cropped.
 4. Cut the subject out as a PNG the same size as the photo. ImageMagick `matte x,y floodfill` with `-fuzz` works on plain backgrounds. Never change the person or the product itself.
 5. Set the ribbon: `beam.column` is `[x, top, bottom]` in the photo, so pick a column with several colours. `beam.path` is `[top, height]` where each slide meets the next, one entry per slide.
-6. For light going up, down or left on a single image, use `trail` (see the quick examples).
+6. Start the ribbon behind the subject on slide 1 with `beamFrom: { x, at: [top, height] }`, wide at the subject and narrowing to `path[0]`. Keep every `path` entry within about 100px. Put words above or below it. A `steal` slide with empty second lines goes compact, so it fits under a ribbon at 700. Don't use `trail` (up, down or left) for new posts.
 7. From `exposure/`: `node tools/carousel/build.mjs social/<date-slug>`. It fails if text runs off or overlaps other text. It can't see words crossing the ribbon, so check that by eye.
 8. Look at `overview.jpg` and then every slide at full size. Then read slide 1 at phone size.
 9. Write the caption in Matt's voice: two or three short paragraphs with an opinion, one real question, "Full story at bymattking.com", picture credits, three to five hashtags, then alt text for each slide.
@@ -87,6 +86,6 @@ Never put the same type side by side.
 4. `INSTAGRAM_POST_IG_USER_MEDIA` once per slide with `image_url`, `is_carousel_item: true` and that slide's `alt_text`. Keep the ids in order. If one fails with "please try to re-create media", send that slide again; nothing is public yet.
 5. `INSTAGRAM_CREATE_CAROUSEL_CONTAINER` with the ordered `children` and the caption. Leave the ALT TEXT section out of the caption. A quick update is one `INSTAGRAM_POST_IG_USER_MEDIA` with `image_url`, `caption` and `alt_text`.
 6. `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with the parent id, once. If it errors or times out, list the latest posts before trying again, so it never goes up twice.
-7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it under "Instagram posts" at the end of `log.md`, with the light's direction and colours, so the next post looks different.
+7. Read the post back with `INSTAGRAM_GET_IG_MEDIA`: caption, hashtags and slide count. Send Matt the link and note it under "Instagram posts" at the end of `log.md`, with its colours, so the next post looks different.
 
 If the story may date quickly, say so when you send it.

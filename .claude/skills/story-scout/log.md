@@ -10,6 +10,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - X pack: quote post of @cricinfo ("Give fans a date, a time and a grudge."); replies to @nacionaloficial (GESTA), @zerobarkthirty (O'Leary) and @footballshirt (Yokohama FC)
 - Checked and too old: Billings girl's Packers extra credit sign (game 13 Dec); Riley Green duet sign (October); Kia Times Square numerals the public could light (17-22 Dec); BABYMETAL in Fortnite (19 Dec)
 - Avoided: Depay badge video (dispute); AI Demon Slayer film (copyright); IShowSpeed Malaysia rows; Black Caps ball row; Women's World Cup kit leaks; Winter Classic arrivals (already suggested)
+- Matt picked 3 (1 Jan): article written, on preview, with a 7-slide carousel (deep purple/orange; light to the right on every slide, his rule from now on); awaiting go live.
 
 ## 2026-12-31 (morning run)
 - Suggested 1: the NBA is wearing a WNBA player's shoe: Nike Sabrina 3 (Sabrina Ionescu) was third most-worn in the NBA in 2025-26, 26,125 minutes, ahead of every active player's shoe (Kix Stats via SI 14 Apr); her line was second again in November 2026, 6,821 minutes against 28,543 for Kobe Bryant and 3,974 for LeBron James (Kix Stats via social posts); fresh hook is Sneaker History's State of Sneakers 2026 (30 Dec). Unisex from the first shoe (The Athletic, Feb 2024). Flagged: season figure is from April; keep off Durant and Nike

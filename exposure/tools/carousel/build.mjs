@@ -45,8 +45,8 @@ const L = {
   card: s => `<div class="card" style="left:var(--m);right:0;top:var(--m);height:${s.height ?? 690}px;border-radius:26px 0 0 26px"><img src="${photo(s.photo)}" style="object-position:${s.pos ?? 'center'};${s.img ?? ''}"></div>
     <div class="in${s.low ? ' bot' : ''}"${s.low ? '' : ` style="top:${(s.height ?? 690) + 116}px"`} data-t><h2 class="h" style="font-size:${s.size ?? 88}px;margin-bottom:30px">${t(s.title)}</h2>${paras(s.text)}</div>${cr(s)}`,
   say: s => `<div class="in top" data-t><p class="say"${s.size ? ` style="font-size:${s.size}px"` : ''}>${s.lines.map(([x, c]) => `<span style="color:${c}">${t(x)}</span>`).join(' ')}</p></div>${cr(s)}`,
-  steal: s => `<div class="in top" data-t><h2 class="h" style="font-size:168px">${t(s.title ?? 'Steal *this*')}</h2></div>
-    <div class="in steal" style="bottom:var(--m)" data-t>${s.steps.map(([a, b], i) => `<div><i>${i + 1}</i><p><b>${t(a)}</b><span>${t(b)}</span></p></div>`).join('')}</div>`,
+  steal: s => `<div class="in top" data-t><h2 class="h" style="font-size:${s.size ?? 168}px">${t(s.title ?? 'Steal *this*')}</h2></div>
+    <div class="in steal${s.steps.some(x => x[1]) ? '' : ' short'}" style="bottom:var(--m)" data-t>${s.steps.map(([a, b], i) => `<div><i>${i + 1}</i><p><b>${t(a)}</b>${b ? `<span>${t(b)}</span>` : ''}</p></div>`).join('')}</div>`,
   end: s => `<canvas data-melt='${JSON.stringify({ src: photo(s.photo), y: 0, x: s.x ?? .5, zoom: s.zoom ?? 1, sat: s.sat ?? 1.5 })}'></canvas>
     <div class="in top" data-t><p class="h" style="font-size:${s.size ?? 92}px">${t(s.line)}</p></div>
     <div class="in" style="bottom:var(--m);display:flex;justify-content:space-between;align-items:baseline" data-t>${mark}<span style="font-size:36px">${esc(s.cta ?? 'Full story at bymattking.com')}</span></div>`,
