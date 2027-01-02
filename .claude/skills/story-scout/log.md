@@ -2,6 +2,14 @@
 
 Stories already suggested, so the morning scout never repeats one. Newest first.
 
+## 2027-01-02 (morning run)
+- Suggested 1: Jannik Sinner sends Northampton Town fans a New Year video on the club's X account (Thu 31 Dec), about 13 seconds, 100,000+ views within hours (SportMediaset via Italian outlets); club caption was a 2026 bingo card joke (Tennis365 1 Jan). Likely link: ex-Milan striker Alexandre Pato, whose consortium bought control on 30 Sept 2026; Sinner is a Milan fan and Pato shared the clip. Flagged: nobody has confirmed the Pato link or who filmed it
+- Suggested 2: bbno$ and Ironmouse's free New Year's Eve show in VRChat passed 200,000 people by VRChat's count (old record 158,192) and knocked the servers over for about an hour; "my bad" (Dexerto, VR.org 1 Jan). Flagged: independent trackers peaked just over 197,000
+- Suggested 3: AS Roma x adidas Anniversary Collection (revealed 1 Jan, on sale and worn v Frosinone 2 Jan): pique shirt from the 1927 original, wolf over the heart, cardigan and Handball Spezial (asroma.com). Flagged: no price found; shirt leaked months ago
+- Runner-up: Liverpool's New Year greeting as an Indonesian pantun, read by Alexis Mac Allister (CNN Indonesia 1 Jan); Veganuary's "No Biggie" posters (not opened); Barrow's one-match FA Cup shirt for Coventry on 10 Jan (Footy Headlines 16 Dec)
+- X pack: quote post of @ntfc (Sinner, "who'd do you a favour"); replies to @AdamAddicott (Sinner), @VRChat (servers) and @RomaSpace_eu (Roma kit)
+- Avoided: Lisandro Martinez and Enzo Fernandez photo (pile-on); Clavicular (altercation); Fanatics merch thread (complaints); Nike and On boot leaks; Winter Classic arrivals and LEGO Yamal (already suggested)
+
 ## 2027-01-01 (morning run)
 - Suggested 1: "Justice for Jordie": at 2.50pm on Mon 28 Dec New Zealand fans at the MCG downed their drinks to mark the time security threw Jordie Barrett out of the 2019 Boxing Day Test; The Alternative Commentary Collective put the call out on Facebook that day; Barrett joined in from home, then turned up at the MCG on Tue 29 Dec (Planet Rugby, SA Rugby magazine 28 Dec, Cricinfo on X, Stuff and Nine headlines 29 Dec). Flagged: "thousands" is SA Rugby magazine's word, no count; Stuff and Nine articles could not be opened; drinking is the whole story
 - Suggested 2: Ryanair's Michael O'Leary worked the gate on his own holiday flight, FR5555 Dublin to Tenerife, Tue 29 Dec; passenger Ryan Morrissey says he turned away four bags and told him he needed a haircut (PYOK, One Mile at a Time 30 Dec). He has done it in 2013, 2015 and 2022 (Aviation A2Z 31 Dec). Flagged: one passenger's account plus a photo, no Ryanair comment found; the "Go Daddy" reply is from 2022, not this week; staff bag bonus EUR 2.50 is from secondary reports
