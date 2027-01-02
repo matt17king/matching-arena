@@ -486,3 +486,4 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - I LOVE NY: dropped by Matt, don't publish or suggest again.
 - CDs (ribbon to the right, deep purple/orange): posted 1 Jan 2027, https://www.instagram.com/p/DhpgDbzlfe9/
 - Inter sciure (cream, navy and Inter blue; ribbon to the right): posted 1 Jan 2027, https://www.instagram.com/p/Dhpu3QIIJR_/
+- 2 January 2027: Sinner and Northampton Town, 8 slides, slide 2 a video (claret and amber, dark). https://www.instagram.com/p/Dhr9PsVD_rf/
