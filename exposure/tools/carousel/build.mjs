@@ -5,6 +5,7 @@ import { writeFileSync, unlinkSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
@@ -19,6 +20,10 @@ const mark = '<span class="mark">Matt King<i></i></span>';
 
 // the photo and its cut-out drawn in the same place, with the light between them. s.box = [x, y, scale] of the whole photo on the slide
 const lit = s => `<canvas data-lit='${JSON.stringify({ src: photo(s.photo), cut: s.cut && pathToFileURL(dir + '/' + s.cut).href, box: s.box, trail: s.trail, veil: s.veil, fill: s.fill, bare: s.bare, flat: s.flat, beamFrom: s.beamFrom, floor: s.floor })}'></canvas>`;
+const over = (s, words) => `<div class="shade" style="background:linear-gradient(0deg,rgb(9 3 3 / .78),rgb(9 3 3 / .42) 13%,transparent 30%)"></div>${words ? `<p class="in sub" data-t>${t(words)}</p>` : ''}${cr(s)}`;
+const clip = s => resolve(here, '../../public/video', s.src), fit = s => `crop=${[s.crop[2], s.crop[3], s.crop[0], s.crop[1]].join(':')},scale=1080:1350:flags=lanczos,setsar=1`;
+const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a.map(String)]);
+for (const [i, s] of C.slides.entries()) if (s.type === 'video') { s.stillFile = `${here}/.still-${process.pid}-${i}.png`; ff('-ss', s.still, '-i', clip(s), '-frames:v', 1, '-vf', fit(s), s.stillFile); }
 const L = {
   // tile: ['logo.png', width] puts a small picture in the top left, headline beside it
   // the subject cut out in front of the light. Works alone (a quick update) or as slide 1
@@ -47,6 +52,8 @@ const L = {
   say: s => `<div class="in top" data-t><p class="say"${s.size ? ` style="font-size:${s.size}px"` : ''}>${s.lines.map(([x, c]) => `<span style="color:${c}">${t(x)}</span>`).join(' ')}</p></div>${cr(s)}`,
   steal: s => `<div class="in top" data-t><h2 class="h" style="font-size:${s.size ?? 168}px">${t(s.title ?? 'Steal *this*')}</h2></div>
     <div class="in steal${s.steps.some(x => x[1]) ? '' : ' short'}" style="bottom:var(--m)" data-t>${s.steps.map(([a, b], i) => `<div><i>${i + 1}</i><p><b>${t(a)}</b>${b ? `<span>${t(b)}</span>` : ''}</p></div>`).join('')}</div>`,
+  // a clip cropped to 4:5, with subtitles. src sits in public/video, crop is [x, y, w, h] in the clip, still is the second used for NN.jpg, subs are [from, to, words]. Also writes NN.mp4
+  video: s => `<img class="ph" src="${pathToFileURL(s.stillFile).href}">${over(s, s.subs.findLast(([a]) => a <= s.still)?.[2])}`,
   end: s => `<canvas data-melt='${JSON.stringify({ src: photo(s.photo), y: 0, x: s.x ?? .5, zoom: s.zoom ?? 1, sat: s.sat ?? 1.5 })}'></canvas>
     <div class="in top" data-t><p class="h" style="font-size:${s.size ?? 92}px">${t(s.line)}</p></div>
     <div class="in" style="bottom:var(--m);display:flex;justify-content:space-between;align-items:baseline" data-t>${mark}<span style="font-size:36px">${esc(s.cta ?? 'Full story at bymattking.com')}</span></div>`,
@@ -115,8 +122,18 @@ try {
     return out; }));
   const els = await page.$$('.s'); let n = 0;
   for (const e of els) await e.screenshot({ path: `${dir}/${String(++n).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 93 });
+  for (const [i, s] of C.slides.entries()) if (s.type === 'video') { // lay each subtitle over the cropped clip
+    const o = await browser.newPage({ viewport: { width: 1080, height: 1350 } }), f = [];
+    for (const [j, x] of [[0, 0, ''], ...s.subs].entries()) {
+      writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>body,.s{background:none!important}</style><section class="s">${over(s, x[2])}</section>`);
+      await o.goto(pathToFileURL(tmp).href); await o.evaluate(() => document.fonts.ready);
+      f.push(`${here}/.sub-${process.pid}-${i}-${j}.png`); await o.screenshot({ path: f[j], omitBackground: true }); }
+    // the first layer shows whenever nobody is talking
+    const talk = s.subs.map(([a, b]) => `between(t,${a},${b})`), g = [`[0:v]${fit(s)}[v0]`, ...f.map((_, j) => `[v${j}][${j + 1}:v]overlay=enable='${j ? talk[j - 1] : `not(${talk.join('+')})`}'[v${j + 1}]`)].join(';');
+    ff('-i', clip(s), ...f.flatMap(x => ['-i', x]), '-filter_complex', g, '-map', `[v${f.length}]`, '-map', '0:a?', '-c:v', 'libx264', '-profile:v', 'high', '-crf', 18, '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', 30, '-c:a', 'aac', '-b:a', '128k', '-ar', 48000, '-movflags', '+faststart', '-map_metadata', -1, `${dir}/${String(i + 1).padStart(2, '0')}.mp4`);
+    f.forEach(x => unlinkSync(x)); await o.close(); }
   await page.setViewportSize({ width: 2250, height: 1400 });
   await page.addStyleTag({ content: 'body{zoom:.5;display:grid;grid-template-columns:repeat(4,1080px);gap:28px;padding:28px;width:max-content;background:#ddd}' });
   await (await page.$('body')).screenshot({ path: `${dir}/overview.jpg`, type: 'jpeg', quality: 88 });
   if (bad.length || errs.length) { console.error([...bad, ...errs].join('\n')); process.exitCode = 1; } else console.log(`${n} slides in ${dir}`);
-} finally { await browser.close(); unlinkSync(tmp); }
+} finally { await browser.close(); unlinkSync(tmp); C.slides.forEach(s => s.stillFile && unlinkSync(s.stillFile)); }

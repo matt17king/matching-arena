@@ -9,6 +9,7 @@ Stories already suggested, so the morning scout never repeats one. Newest first.
 - Runner-up: Liverpool's New Year greeting as an Indonesian pantun, read by Alexis Mac Allister (CNN Indonesia 1 Jan); Veganuary's "No Biggie" posters (not opened); Barrow's one-match FA Cup shirt for Coventry on 10 Jan (Footy Headlines 16 Dec)
 - X pack: quote post of @ntfc (Sinner, "who'd do you a favour"); replies to @AdamAddicott (Sinner), @VRChat (servers) and @RomaSpace_eu (Roma kit)
 - Avoided: Lisandro Martinez and Enzo Fernandez photo (pile-on); Clavicular (altercation); Fanatics merch thread (complaints); Nike and On boot leaks; Winter Classic arrivals and LEGO Yamal (already suggested)
+- Matt picked 1 (2 Jan), and asked for the video in both the article and the carousel: article written, on preview, with an 8-slide carousel (Northampton claret and restaurant amber; slide 2 is the clip cropped to 4:5 with subtitles). Waiting for his yes.
 
 ## 2027-01-01 (morning run)
 - Suggested 1: "Justice for Jordie": at 2.50pm on Mon 28 Dec New Zealand fans at the MCG downed their drinks to mark the time security threw Jordie Barrett out of the 2019 Boxing Day Test; The Alternative Commentary Collective put the call out on Facebook that day; Barrett joined in from home, then turned up at the MCG on Tue 29 Dec (Planet Rugby, SA Rugby magazine 28 Dec, Cricinfo on X, Stuff and Nine headlines 29 Dec). Flagged: "thousands" is SA Rugby magazine's word, no count; Stuff and Nine articles could not be opened; drinking is the whole story

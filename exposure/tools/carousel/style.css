@@ -40,3 +40,6 @@ canvas, .ph { inset: 0; width: 100%; height: 100%; }
 .steal b { display: block; font-size: 66px; line-height: 1; font-weight: 560; letter-spacing: -.035em; margin-bottom: 14px; text-wrap: balance; }
 .steal span { display: block; font-size: 42px; line-height: 1.18; text-wrap: pretty; }
 .steal.short{gap:24px}.steal.short>div{align-items:center}.steal.short i{font-size:118px;line-height:.9}
+
+/* subtitles on a video slide */
+.sub { bottom: 104px; text-align: center; font-size: 58px; line-height: 1.06; font-weight: 560; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 2px 18px rgb(9 3 3 / .55); }
